@@ -1,33 +1,49 @@
-# El Vuelo del Cóndor en Bicicleta
+# Ruta Diaria: Partida
 
-El sol de otoño pintaba las calles con arpegios dorados. Oscar 'Oscar' Gacha se sentía como un cóndor alargando sus alas antes de aterrizar en el empuje inicial hacia la universidad.
+Oscar Gacha 'Oscar' estaba a punto de perder la paciencia. Era un día de esos que hacen que te desearas un portal descomunal para llegar de inmediato al trabajo. La casa se tambaleaba un poco, pero no tanto como sus huesos si seguía así.
 
-—Qué lindo día para hacer mi rutina matutina —susurró, ajustándose el casco mientras doblaba la rueda al estacionar frente al edificio donde vivía su perro perdido, Runt.
+—Mañana, mañana —masculló en tono cansado, abriendo la puerta y dejando entrar una ola de calor más pesada que cualquier estufa de la casa. Un café bien cargado y unas manzanas reventadas no parecían quitar el sudor de la frente.
 
-Un ligero viento movía las hojas de las acacias a su paso, creando un suspiro que acompañaba a los ladridos lejanos de otros canes. Oscar se inclinó para revisar las tarjetas identificadas del bolsillo del vestido de Runt.
+—Ahora mismo es tan buena idea salir como hacerme un tatuaje en cinta adhesiva —gruñó, ajustando el casco en su pelo desalimentado. La bici ya estaba lista, pero Oscar sabía que esa tarde iba a necesitar un par de dedos libres.
 
-—Supongo que te ha dado calor, amigo —dedujo por la mugre en su pata izquierda.
+El portón abrió con un chasquido y una muela metálica quejumbrosa. Oscar se agachó para evitar una gran puerta reventada a sus espaldas, mientras el jardín abandonado gritaba por la atención de un pobre vecino al otro lado del ladrillo soltando.
 
-Su semblante cambio a uno más serio al toparse con una huella roja y un bocado desgarrado. La fatiga golpeó sus huesos como una manta ligera. Un sonido interrumpió sus pensamientos: un zarpazo en su muñeca derecha.
+—¡Aquí el portón! —exclamó con exagerado dramatismo, como si esperara que alguien se levantara y gritara asombrado. Como respuesta obtuvo un zumbido molesto de una mosca aterida en la puerta del frigorífico.
 
-Oscar gritó de dolor, soltando el perro al darse cuenta de que la mano estaba enganchada en algo. Estiró el brazo y sintió la resistencia del pico metálico dentro del estuche lleno de herramientas guardado junto a esos objetos olvidados.
+Cinco minutos después, se subió a la bicicleta para el tramo más corto pero no menos caótico: cruzar el puente peatonal que conectaba su casa con las afueras que él evitaba.
 
-El eco de su grito resonó por los edificios de piedra, seguido por un zarpazo repetido que no conoce de truce ni pausa. Oscar abrió los ojos y sintió algo agitándolo. Miró para ver al perro mordiéndole fuertemente en el brazo.
+—¡Aquí va lo ineludible! —anunció Oscar antes de dar un empujón hacia adelante y sumergirse en la carretera a dos secciones.
 
-—¡Runt! —rugió mientras intentaba liberarse.
+El puente peatonal, una estatua vertical flotando entre el aire, siempre parecía acogerlos con su luz cálida y el olor a café recién hecho. Era como un faro para los ciclistas trastornados por la hora punta urbana.
 
-El perro rugía un aullido de victoria mientras Oscar luchaba, desesperado por escapar y entender qué diablos estaba pasando. Sus dedos encontraron una palanca metálica y la acercó a Runt, quien retrocedió al golpe. 
+—¡Ojalá pudiera entrar a ese edificio encantado! —murmuró Oscar, sacudiendo en falso una bolsa que parecía estar atrapada entre el cielo y el suelo. Se detuvo momentáneamente antes de darse cuenta y lanzar un gruñido mientras la deshacía.
 
-Los ladridos desesperados se intensificaban con cada zarpazo, presionando los nervios de Oscar. Por un momento sintió pánico latente junto con la necesidad apremiante de escapar.
+—¡Pues no! —dijo con un tono de derrota.
 
-Oscar derramó su sudor a la luz del día mientras luchaba por el control, arrancándole las botas al perro en el intento por desprenderse, pero ya no sabía si merecía tanto esfuerzo. Apretó los dientes y volvió a buscar la palanca.
+Entonces, una imagen deslizó entre los contornos de la maquinaria metálica y del suelo de piedra. Una hazaña cómica que sólo una vez se le ocurrió a Oscar: un grupo de turistas, sin duda, había tomado la bicicleta por la puerta principal.
 
-Con un rugido final, Oscar liberó su muñeca y estiró el brazo lejos del peligro que aún se agitaba y abría hocico. Mientras observaba a Runt, quien se sentó en silencio con una mirada de respeto, la calma retornó a su mente.
+—¡Turismo flotante! —gritó para sí mismo, apreciando el humor malévolo de ser confundido con un artefacto exótico. Pero pronto se dio cuenta del susto real en su bolsa y se dio vuelta con una velocidad que ni siquiera las caídas acostumbradas afrontaban.
 
-—Buen perro —susurró, limpiándose el sudor con una mano lastimada que no dejaba de sangrar.
+El puente estaba cerrado, pero los turistas estaban dentro, subiendo al autobús de vuelo cercano. Y allí, a punto de cairse en el asiento de atrás antes de llegar al próximo relleno, se encontraron a Oscar.
 
-La puerta del edificio estaba al otro lado del patio y sus manos se notaban cansadas de tanto esfuerzo. La fatiga acumulada en cada uno de esos músculos ya le había arrancado una mueca, pero la fuerza persistía en su voluntad antes de que el terror se hiciera cargo.
+—¡Un minuto! —exclamó Oscar—. ¿De verdad creen que el río está lleno de tesoros? No digo que no lo esté, pero... si te vas metiendo en el agua.
 
-El piso estaba frío bajo sus pies al cruzar los escalones del edificio y la respiración de Oscar, empapada en agitación, apenas alcanzaba a empujar un suspiro al cielo mientras buscaba las llaves guardadas entre las paredes de su vestuario.
+Las personas lo miraban con esa mezcla divertida y asustada que suele tener sólo al turista urbano. Oscar vio a su oportunidad y se adelantó.
 
-Si no se daba prisa, el perro podría volver. Si Runt lo atacaba de nuevo, no estaría tan afortunado como ahora. ¿Adónde conduciría aquel vuelo en bicicleta si le pasara algo?
+—Esperen, permítanme —dijo apresuradamente, arrebatar la bicicleta de las manos más grandes. Las voces incomprensibles se volvieron preguntas confusas hasta quedarse en alivio.
+
+—¡Gracias! —le gritaron antes de darle vueltas a sus cabezas por el espacio vacío entre ellos y los límites del puente.
+
+Oscar puso bien la bicicleta, recogió su bolsa con una mano (la otra sosteniendo la bici) y agarró el asidero para subir al lado del tráfico. 
+
+—Algo que no ha cambiado —reflexionó por tercera vez aquella semana.
+
+Atravesó la avenida, más agobiada ahora que el traqueteo de la bicicleta. Con los nervios revueltos con los asientos del autobús recién subidos y un cierto dolor en las costillas (se habían inclinado hacia él cuando intentaban deshacerse), Oscar se agarró a su casaca para recuperar algo de humo.
+
+—¡Todavía no! —exclamó, estirando un brazo con una ligera mueca en el rincón.
+
+El mar inmóvil y los edificios que parecían moverse al aire lo recibían como testigos del fin de su pequeño abuso. Oscar inspiró con fuerza, notando la caída de calor sobre sus hombros. Con una risa tímida, se acomodó sobre el poyo de bicicleta y sintió cómo las molestias desaparecían en un suspiro.
+
+—Venganza —concluyó, mientras se ponía una nueva capa y sonreía al aire libre. No parecía tan trágico vivir eso cada día cuando podía ver el sol, y el mar, y los pequeños errores que le recordaban la vida no tiene realmente un manual.
+
+¿Verano o invierno? Año 2023: El reloj se vuelve imposible de leer.

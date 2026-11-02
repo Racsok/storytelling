@@ -1,51 +1,44 @@
 [
     {
         "numero_escena": 1,
-        "fragmento_texto": "El sol de otoño pintaba las calles con arpegios dorados. Oscar 'Oscar' Gacha se sentía como un cóndor alargando sus alas antes de aterrizar en el empuje inicial hacia la universidad.",
-        "descripcion_visual": "Pansorama de una ciudad de otoño bajo sol, las calles acaban pintadas con arpegios dorados por la luz. Oscar Gacha, un joven de tez morena y ropa ligera, se prepara para su viaje matutino con actitud soñadora.",
-        "personajes_en_escena": ["Oscar 'Oscar' Gacha"],
-        "prompt_ingles": "A youthful figure in casual clothes with a touch of tanned skin is standing on his bicycle in golden autumn streetlights, preparing for his morning journey. His eyes reflect the hopefulness and strength of early mornings."
+        "fragmento_texto": "Oscar Gacha 'Oscar' estaba a punto de perder la paciencia. Era un día de esos que hacen que te desearas un portal descomunal para llegar de inmediato al trabajo.",
+        "descripcion_visual": "Close-up of Oscar's face showing frustration and sweat glistening on his forehead. Neat background with the living room setting.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A close-up of a frustrated young man named Oscar, sitting on a couch in a messy living room. He looks like he's about to lose his patience."
     },
     {
         "numero_escena": 2,
-        "fragmento_texto": "—Qué lindo día para hacer mi rutina matutina —susurró, ajustándose el casco mientras doblaba la rueda al estacionar frente al edificio donde vivía su perro perdido, Runt.",
-        "descripcion_visual": "Oscar Gacha stopping his bike in front of a building, looking at the address on the gate with determination. He adjusts his helmet while addressing his lost dog, Runt, from inside the building.",
-        "personajes_en_escena": ["Oscar 'Oscar' Gacha", "Runt"],
-        "prompt_ingles": "A young man tightening his bike helmet as he parks in front of a brick building. In the background, a dog named Runt can be seen at an address sign inside."
+        "fragmento_texto": "La bici ya estaba lista, pero Oscar sabía que esa tarde iba a necesitar un par de dedos libres.",
+        "descripcion_visual": "Medium shot of Oscar standing in his cluttered kitchen with a bike helmet partially on his head, trying to prepare coffee and adjust his helmet at the same time.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A medium shot of a young man named Oscar, preparing breakfast and trying to fix his helmet right in the background."
     },
     {
         "numero_escena": 3,
-        "fragmento_texto": "Un ligero viento movía las hojas de las acacias a su paso, creando un suspiro que acompañaba a los ladridos lejanos de otros canes. Oscar se inclinó para revisar las tarjetas identificadas del bolsillo del vestido de Runt.",
-        "descripcion_visual": "A figure walking down the street being carried by gentle wind moving leaves of acacia trees, behind him dog barking in the distance. The protagonist bending to check identification cards from his lost puppy’s vest.",
-        "personajes_en_escena": ["Oscar 'Oscar' Gacha", "Runt"],
-        "prompt_ingles": "A young man walking down a leafy street with wind and distant dog sounds, checking ID tags on a lost dog's vest."
+        "fragmento_texto": "El puente peatonal, una estatua vertical flotando entre el aire, siempre parecía acogerlos con su luz cálida y el olor a café recién hecho.",
+        "descripcion_visual": "Over-the-shoulder shot of Oscar as he cycles onto an arched bridge. Soft lighting with warm hues and streetlights on the side illuminating him in profile.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "An over-the-shoulder view of a young man named Oscar cycling onto a lit-up arched bridge, with a warm glow in the background."
     },
     {
         "numero_escena": 4,
-        "fragmento_texto": "—Supongo que te ha dado calor, amigo —dedujo por la mugre en su pata izquierda.",
-        "descripcion_visual": "Oscar crouching to look at his lost dog 'Runt' with a worn-out demeanor. A spot on the dog's left paw is clearly dirty and wet with sweat.",
-        "personajes_en_escena": ["Oscar 'Oscar' Gacha", "Runt"],
-        "prompt_ingles": "A young man kneeling to inspect Runt, his lost dog, showing a visibly soiled spot on its left paw."
+        "fragmento_texto": "Una hazaña cómica que sólo una vez se le ocurrió a Oscar: un grupo de turistas, sin duda, había tomado la bicicleta por la puerta principal.",
+        "descripcion_visual": "Long shot of the bridge entrance with Oscar standing near it, suddenly looking at a group of confused tourists holding his bike like it was any normal object.",
+        "personajes_en_escena": ["Oscar", "Turistas"],
+        "prompt_ingles": "A long shot from afar showing a young man named Oscar standing next to an entrance bridge with a surprised tourist group mistaken for him and his bicycle."
     },
     {
-        "numero_escena": 5,
-        "fragmento_texto": "Su semblante cambiaría a uno más serio al toparse con una huella roja y un bocado desgarrado en la pata de Runt. La fatiga golpeó sus huesos como una manta ligera, y el eco de su grito resonó por los edificios de piedra.",
-        "descripcion_visual": "Close-up of Oscar's face shifting from carefree to worried, noticing blood and a severe bite on his lost dog 'Runt'. A sound effects track with echoing screams reverberating through stone buildings in the background.",
-        "personajes_en_escena": ["Oscar 'Oscar' Gacha", "Runt"],
-        "prompt_ingles": "A close-up of a young man's face showing concern as he notices blood and severe bite marks on his lost dog, Runt, with echoing screams reverberating through the stone buildings."
+        "numero Escena": 5,
+        "fragmento_texto": "Con los nervios revueltos con los asientos del autobús recién subidos y un cierto dolor en las costillas, Oscar se agarró a su casaca para recuperar algo de humo.",
+        "descripcion_visual": "Medium shot of Oscar struggling in heavy traffic on his way. He’s leaning slightly and has a tired expression with dust clouds around him from nearby vehicles. Strong shadows around due to evening light.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A medium shot of young man named Oscar struggling through heavy city traffic, trying hard to hold his bike up as he rides past other cars and trucks."
     },
     {
-        "numero_escena": 6,
-        "fragmento_texto": "Oscar abrió los ojos y sintió algo agitándolo. Miró para ver al perro mordiéndole fuertemente en el brazo.",
-        "descripcion_visual": "A disoriented Oscar Gacha, wide-eyed and shaken, turns to look at his dog Runt who is biting him fiercely on the arm.",
-        "personajes_en_escena": ["Oscar 'Oscar' Gacha", "Runt"],
-        "prompt_ingles": "An open-eyed man, disoriented, turning around to face a ferocious bite from his lost dog named Runt on his upper arm."
-    },
-    {
-        "numero_escena": 7,
-        "fragmento_texto": "—¡Runt! —rugió mientras intentaba liberarse, sintiendo la resistencia del pico metálico.",
-        "descripcion_visual": "Oscar Gacha, drenched in sweat, struggles against Runt's strong bite while facing the cold reality of the metal beak.",
-        "personajes_en_escena": ["Oscar 'Oscar' Gacha", "Runt"],
-        "prompt_ingles": "A young man heavily sweating, fighting back a powerful bite from his lost dog with determination and fear battling within him."
+        "numero Escena": 6,
+        "fragmento_texto": "Con una risa tímida, se acomodó sobre el poyo de bicicleta y sintió cómo las molestias desaparecían en un suspiro.",
+        "descripcion_visual": "Close-up of Oscar's face showing relief as he finally reaches his destination and sits down. Sunlight filtering through leaves on trees behind him creates dappled shadows, evoking a warm summer setting despite the urban environment.",
+        "personajes_en_scena": ["Oscar"],
+        "prompt_ingles": "A close up shot of young man named Oscar sitting in relief after reaching the university gate, surrounded by warm sunlight and dappled shade from nearby trees."
     }
 ]

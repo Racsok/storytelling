@@ -1,0 +1,47 @@
+{
+    "historia": {
+        "titulo_sugerido": "Anécdotas de viaje a la universidad en bicicleta",
+        "formato": {
+            "tipo_narrativo": "Antología de historias independientes (Cada capítulo es una anécdota autoconclusiva)",
+            "duracion": "Formato para video largo de YouTube / Storytime",
+            "cantidad_capitulos": "Entre 5 y 10 capítulos como máximo",
+            "promedio_palabras_por_capitulo": 2000
+        },
+        "tema": {
+            "idea_central": "Las situaciones impredecibles, cómicas o tensas que vive un estudiante ciclista en su día a día urbano.",
+            "conceptos_clave": ["Recuentos", "Anécdotas divertidas", "Tensión cotidiana", "Narración en primera persona", "Cultura ciclista urbana"]
+        },
+        "narrador": {
+            "tipo": "Protagonista en una conversación directa con la audiencia",
+            "enfoque": "Contar historias dinámicas de alguien que pasa horas sobre la bicicleta",
+            "estilo_voz": "Juvenil, conversacional, con humor observador y ritmo ágil"
+        },
+        "contexto": {
+            "espacio": {
+                "nombre": "Ruta entre la casa y la universidad",
+                "descripcion": "Entorno urbano caótico. Incluye tramos de ciclorruta, puentes peatonales, avenidas principales compartidas con autos y zonas peatonales donde debe caminar con la bici en la mano."
+            },
+            "tiempo": {
+                "premisa_temporal": "Época actual. Cada capítulo ocurre en un día diferente sin un orden cronológico estricto entre sí.",
+                "punto_de_partida": "In media res (la historia empieza directamente en el trayecto o justo antes de salir)"
+            }
+        },
+        "personajes": [
+            {
+                "rol": "Protagonista",
+                "nombre": "Oscar Gacha 'Oscar'",
+                "perfil": "Estudiante universitario, físicamente activo, suele ir con el tiempo justo, observador y propenso a meterse en situaciones absurdas por evitar el tráfico."
+            }
+        ],
+        "conflicto": {
+            "problematica_principal": "Sobrevivir al tráfico, los imprevistos climáticos, los obstáculos de la vía y las interacciones extrañas con peatones u otros conductores."
+        },
+        "trama_tipo_por_capitulo": {
+            "inicio": "Gancho directo: Oscar introduce el problema o el imprevisto del día en la ruta.",
+            "desarrollo": "Contextualización del tramo del viaje (ej. el puente, la avenida) y escalada de la tensión o el absurdo.",
+            "climax": "El punto crítico de la anécdota (una caída evitada, una discusión cómica, un objeto perdido).",
+            "desenlace": "Llegada al destino (universidad o casa) con una reflexión humorística o moraleja sobre el transporte en bicicleta."
+        }
+    }
+}
+

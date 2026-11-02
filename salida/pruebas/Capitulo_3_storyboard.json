@@ -1,0 +1,51 @@
+[
+    {
+        "numero_escena": 1,
+        "fragmento_texto": "Oscar aporreó el manillar de la bicicleta",
+        "descripcion_visual": "Amanece en una calurosa mañana de verano. Oscar se prepara para un viaje de 5 minutos al jardín universitario, pero hoy es un día particularmente activo.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "Morning in a sunny summer day. A young university student named Oscar is cycling towards the campus through a quiet garden. Oscar leans on his handlebars with drama as he starts his journey."
+    },
+    {
+        "numero_escena": 2,
+        "fragmento_texto": "Oscar subió la bici y soltó un suspiro, sintiendo que con cada pedalada se introducía en una minuta guerra contra las alarmas silenciosas emplumadas.",
+        "descripcion_visual": "The path is narrow with tall trees on both sides. Pigeons are chirping loudly and Oscar’s bike tires produce a rhythmic sound of constant vigilance against the noise they make.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "Narrow alleyway between tall trees, a young man named Oscar cyclists through a garden with pigeons chirping loudly. The rhythm of his cycling seems to match the persistent sound made by the birds."
+    },
+    {
+        "numero_escena": 3,
+        "fragmento_texto": "Oscar dobló hacia la izquierda y el corredor de asfalto se expandió en un estrecho espacio entre jardines, donde perfiles humanos apilados en la veredilla le observaban suspicazmente.",
+        "descripcion_visual": "The path widens into a narrower space with gardens on both sides. Human figures are gathered along the sidewalk observing Oscar with curious looks. Pigeons continue their racket.",
+        "personajes_en_escena": ["Oscar", "Curious humans"],
+        "prompt_ingles": "Wide tree-lined path becomes narrow between two gardens lined with people watching a young boy named Oscar closely as he rides his bike through. The environment is bustling with pigeons constantly chattering loudly."
+    },
+    {
+        "numero_escena": 4,
+        "fragmento_texto": "¡zasca! uno fue a dar contra el parapeto metálico en un salto de pánico.",
+        "descripcion_visual": "A bird suddenly flies between Oscar and the wall, narrowly avoiding hitting it. The sudden action is playful and comedic as the bird and human navigate almost at an intersection.",
+        "personajes_en_escena": ["Oscar", "Pigeon"],
+        "prompt_ingles": "Bird nearly hits a metal wall but just misses, creating a comical scene as both Oscar on his bike and the startled pigeon dash past each other."
+    },
+    {
+        "numero_escena": 5,
+        "fragmento_texto": "Con un desafío apremiado, le dio una ligera rodada con la rueda hacia el borde del parque",
+        "descripcion_visual": "Oscar attempts to evade a pigeon by performing a quick dodging maneuver with his bike. A large pile of fallen leaves on the path adds to the autumnal atmosphere.",
+        "personajes_en_escena": ["Oscar", "Pigeon"],
+        "prompt_ingles": "Young student Oscar narrowly avoids a pigeon while cycling, performing an agile wheelie over accumulated fallen leaves."
+    },
+    {
+        "numero_escena": 6,
+        "fragmento_texto": "El pájaro parecía haber tomado el desafío como una partida de ping pong aérea y se arremolinaba en el aire con un alboroto que no dejaba indiferente a Oscar.",
+        "descripcion_visual": "A series of rapid bird movements and a flurry of leaves around the path. Oscar watches in amazement as birds playfully dodge each other, adding to his humorous journey through the park.",
+        "personajes_en_scena": ["Oscar", "Pigeons"],
+        "prompt_ingles": "A fun game of avian ping-pong amidst fallen autumn leaves and a young man named Oscar, who watches amused with wide eyes."
+    },
+    {
+        "numero_escena": 7,
+        "fragmento_texto": "—¡Ya estoy! —gritó al ambiente.",
+        "descripcion_visual": "After navigating the park path, Oscar reaches his destination where he finds a group of students gathered. He takes a moment to catch his breath and grin at his adventure through the birds.",
+        "personajes_en_escena": ["Oscar", "Students"],
+        "prompt_ingles": "Young man named Oscar exits the park after an amusing bird battle, catching his breath as he meets up with waiting classmates."
+    }
+]

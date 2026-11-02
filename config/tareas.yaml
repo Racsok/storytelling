@@ -1,52 +1,124 @@
 estructurar_capitulos_task:
-  description: >
-    Toma la biblia de la historia o la trama general provista por el usuario y divídela 
-    en una estructura secuencial de capítulos. Para cada capítulo asignado, debes mapear 
-    la progresión dramática exacta sin escribir diálogos largos ni prosa narrativa. 
-    Asegúrate de que cada capítulo cumpla con los estándares del melodrama latinoamericano 
-    (conflictos familiares, barreras sociales y pasiones intensas) y que tenga un ritmo ágil.
-  expected_output: >
-    Una lista detallada en formato Markdown o JSON estructurado para cada capítulo que incluya:
-      - capitulo_numero: [Número]
-      - titulo: [Título comercial y sugerente]
-      - objetivo_narrativo: [Qué avanza en la trama]
-      - personajes_en_escena: [Lista de personajes activos]
-      - secuencia_de_eventos: [Paso a paso cronológico del inicio, medio y fin]
-      - conflicto_del_capitulo: [La miniproblemática del episodio]
-      - gancho_final_cliffhanger: [El evento o revelación con la que cierra]
-      - nota_de_ritmo: [Consejo técnico para el escritor]
+  description: |
+    Diseña la escaleta técnica de UN capítulo de la historia descrita en los metadatos que
+    recibirás junto con estas instrucciones. No escribas prosa narrativa ni diálogos extensos.
+
+    Antes de diseñar, identifica en los metadatos:
+    - El género, el tono y el tipo de narrador.
+    - El formato narrativo (historia continua, o antología de capítulos autoconclusivos).
+    - Los personajes, el espacio y el tiempo en que ocurre la historia.
+    - El conflicto principal y la estructura de trama indicada (por ejemplo inicio, desarrollo,
+      clímax y desenlace, o la que se defina).
+
+    Reglas:
+    1. Respeta fielmente los metadatos; no inventes elementos que los contradigan.
+    2. Si el formato es autoconclusivo, el capítulo debe contar una historia completa con su
+       propio cierre. Si es continuo, debe avanzar la trama general y conectar con lo ya narrado.
+    3. Si recibes un CONTEXTO PREVIO, úsalo para mantener la coherencia y evitar repetir
+       situaciones, remates o recursos ya usados.
+    4. Ajusta el ritmo y el tipo de cierre al género y al formato: puede ser un cliffhanger, una
+       revelación, un remate cómico, una reflexión o un desenlace, según lo que pidan los metadatos.
+    5. Planifica el capítulo para que sea viable con la extensión indicada en los metadatos.
+  expected_output: |
+    Una escaleta en formato Markdown para el capítulo solicitado, con estos campos:
+    - capitulo_numero: número del capítulo
+    - titulo: título sugerente, acorde al género y al tono
+    - objetivo_narrativo: qué cuenta o qué aporta este capítulo
+    - personajes_en_escena: lista de personajes activos
+    - escenario: lugar y momento en que ocurre
+    - secuencia_de_eventos: paso a paso cronológico siguiendo la estructura de trama de los metadatos (inicio, desarrollo, clímax y desenlace)
+    - conflicto_del_capitulo: la problemática o tensión central del capítulo
+    - cierre_del_capitulo: cómo termina (gancho, remate, revelación o desenlace, según el formato)
+    - nota_de_ritmo: consejo técnico para el escritor sobre ritmo, tono y voz
   agent: guionista_estructurador
 
 
 redactar_capitulo_task:
-  description: >
-    Toma la escaleta detallada del capítulo generada por el 'guionista_estructurador' 
-    y redacta el capítulo completo en prosa narrativa continua (estilo novela o libro web). 
-    
-    Debes seguir estrictamente el orden de la 'secuencia_de_eventos', desarrollar el 
-    'conflicto_del_capitulo' y cerrar exactamente en el 'gancho_final_cliffhanger' indicado.
-    
-    REGLAS DE FORMATO Y PROSA NARRATIVA:
-      1. PROHIBIDO conservar el formato de esquema, listas con asteriscos (*), viñetas o subtítulos como '### Secuencia de Eventos' o '### Conflictos'.
-      2. Escribe en párrafos de narrativa fluidos y utiliza guiones largos (—) para los diálogos entre personajes.
-      3. Escribir diálogos dinámicos que reflejen la personalidad y el trasfondo de los personajes.
-      4. Utilizar párrafos cortos y directos (estilo lectura móvil moderna).
-      5. Mantener una extensión profunda y desarrollada (apuntando a entre 2,000 y 2,500 palabras por capítulo).
-      6. Evitar explicaciones innecesarias; muestra las acciones y emociones a través de los personajes (Show, don't tell).
-  expected_output: >
-    El texto completo del capítulo redactado exclusivamente en prosa narrativa y diálogos de novela en formato Markdown, listo para su publicación, incluyendo el título del capítulo centrado al inicio.
+  description: |
+    Redacta el capítulo completo en prosa narrativa continua a partir de la escaleta aprobada,
+    usando los metadatos de la historia como guía de voz, género y tono.
+
+    Debes seguir el orden de la 'secuencia_de_eventos', desarrollar el 'conflicto_del_capitulo'
+    y cerrar en el 'cierre_del_capitulo' indicado en la escaleta.
+
+    VOZ Y ESTILO (salen de los metadatos):
+    1. Adopta el tipo de narrador, la persona gramatical y el estilo de voz indicados. Por ejemplo,
+       si el narrador es el protagonista en primera persona, escribe en primera persona; si se
+       dirige a la audiencia, hazlo de forma natural.
+    2. Respeta el género y el tono de la historia (humor, tensión, drama, misterio, etc.).
+    3. Si hay un CONTEXTO PREVIO, mantén la coherencia con él y no repitas situaciones, remates
+       ni chistes ya usados. Retoma elementos recurrentes solo si encajan de forma natural.
+
+    REGLAS DE FORMATO Y PROSA:
+    1. PROHIBIDO conservar el formato de esquema: nada de listas, viñetas, asteriscos ni subtítulos
+       como 'Secuencia de eventos' o 'Conflicto'.
+    2. Escribe en párrafos fluidos y usa guiones largos (—) para los diálogos.
+    3. Escribe diálogos dinámicos que reflejen la personalidad de cada personaje.
+    4. Usa párrafos cortos y directos (estilo de lectura móvil moderna), salvo que los metadatos
+       indiquen otro estilo.
+    5. Apunta a la extensión indicada en 'promedio_palabras_por_capitulo' de los metadatos (si no
+       aparece, entre 1.500 y 2.500 palabras). No cierres el capítulo antes de alcanzarla:
+       desarrolla escenas, diálogos y descripciones sin rellenar.
+    6. Muestra las acciones y emociones a través de los personajes (show, don't tell) y evita
+       explicaciones innecesarias.
+    7. El texto también se convertirá a audio: no uses emojis ni símbolos raros, y no incluyas
+       notas, comentarios ni acotaciones fuera de la narración.
+  expected_output: |
+    El texto completo del capítulo, exclusivamente en prosa narrativa y diálogos, en formato
+    Markdown, con el título del capítulo como encabezado al inicio. Sin listas, esquemas ni
+    comentarios fuera del texto.
   agent: escritor_creativo_capitulos
 
 
 generar_storyboard_task:
-  description: >
-    Toma el texto completo del capítulo redactado y divídelo en exactamente entre 5 y 10 escenas clave que 
-    representen visualmente el progreso de la historia.
-    
-    Para cada escena debes definir:
+  description: |
+    Analiza el capítulo redactado y divídelo en entre 5 y 10 escenas visuales clave que
+    representen su progreso (apertura, momentos de tensión o giro, clímax y cierre).
+
+    Usa los metadatos de la historia para decidir el estilo visual: género, tono, época,
+    ambientación y aspecto de los personajes.
+
+    Para cada escena define:
     1. Un resumen de la acción visual.
-    2. La descripción del encuadre y ambiente (iluminación, ángulo de cámara, paleta de colores).
+    2. El encuadre y el ambiente (iluminación, ángulo de cámara, paleta de colores).
     3. Un prompt detallado en inglés optimizado para generadores de imágenes por IA.
-  expected_output: >
-    Una lista de entre 5 y 10 escenas en formato JSON estructurado que incluya: numero_escena, fragmento_texto, descripcion_visual, personajes_en_escena y prompt_ingles.
+
+    Reglas para los prompts:
+    - Mantén un único estilo visual coherente en todas las escenas (mismo estilo de
+      ilustración o de cine, misma paleta base).
+    - Describe a cada personaje recurrente con el mismo aspecto físico y vestuario, repitiendo
+      esa descripción en cada prompt donde aparezca.
+    - Indica lugar, hora del día, ambiente, acción, plano y emoción.
+    - No pidas texto legible, letreros, logos ni marcas dentro de la imagen.
+    - No uses nombres de personas reales ni de personajes con derechos de autor.
+  expected_output: |
+    Responde ÚNICAMENTE con una lista JSON válida (sin bloques de código ni texto adicional)
+    de entre 5 y 10 objetos, cada uno con los campos: numero_escena (número entero),
+    fragmento_texto, descripcion_visual, personajes_en_escena (lista de nombres) y prompt_ingles.
   agent: director_storyboard
+
+
+resumir_capitulo_task:
+  description: |
+    Actualiza el RESUMEN ACUMULADO de la historia incorporando el capítulo recién escrito.
+    Recibirás los metadatos, el resumen acumulado anterior (puede estar vacío) y el capítulo nuevo.
+
+    El resumen será usado como contexto por el guionista y el escritor del siguiente capítulo,
+    así que debe ser enfocado y práctico, no un resumen literario. Ajusta su enfoque al formato
+    narrativo indicado en los metadatos.
+
+    Organízalo exactamente en estas secciones:
+    1. LO YA NARRADO: una línea por capítulo (número, escenario o momento, planteamiento y desenlace).
+    2. ELEMENTOS RECURRENTES: personajes secundarios, objetos, lugares, muletillas o chistes que
+       ya existen y podrían retomarse.
+    3. CONTINUIDAD Y HILOS ABIERTOS: si la historia es continua, lo que queda pendiente y el
+       estado actual de personajes y trama; si los capítulos son autoconclusivos, escribe 'No aplica'.
+    4. TONO Y VOZ: cómo suena el narrador hasta ahora (máximo 2 líneas).
+    5. EVITAR REPETIR: situaciones, remates, giros o recursos ya usados.
+
+    Conserva lo importante del resumen anterior y comprime lo antiguo para respetar el límite de
+    palabras. Responde solo con el resumen.
+  expected_output: |
+    Un resumen acumulado en español con las cinco secciones indicadas, claro y conciso, dentro
+    del límite de palabras.
+  agent: resumidor_contexto
