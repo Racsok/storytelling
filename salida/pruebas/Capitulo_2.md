@@ -1,49 +1,25 @@
-# El Puente y la Conferencia de Turistas
+# El Desafío del Puente Peatonal
 
-Salí corriendo de casa a tiempo, alborotado por un extraño día. En menos de una hora, había escuchado una puerta quechugaba como si fuera la noche, un portón metálico que se abría con un chasquido estridente y un jardín lleno de flores marchitas. Tanta anomalia no auguraba bien en mi ruta diaria a la universidad.
+El cielo se empeñaba en que el amanecer hubiera sido uno más en mi rutina matutina con la bicicleta. Pero este día llevaba consigo una amenaza especial, encarnada precisamente en aquel puente peatonal mal diseñado y peligroso, que se alzaba en pleno centro de la ciudad. 
 
-Miré hacia el tráfico con una mezcla de ansiedad e impaciencia. Estaba saliendo justo cuando el puente peatonal que cruza sobre la vía compartida se encuentra, según mis cálculos, en su punto más tranquilo del día. ¿No? Bueno, solo tenía que ser.
+Cuando llegué a esta zona problemática, mi mente corrió un rápido análisis de la situación. Si no atentaba con las mañas para recorrer el tramo sin accidentes, el tiempo justo no bastaría jamás. Así que pedaleé sin dudarlo hacia él, preparándome mentalmente para enfrentar la ola que iba a ser mi paso.
 
-Alguien llamó a una puerta. Me di vuelta. De la nada, un grupo de personas con cámaras y sonrisas curiosas empezaron a rodearme. Turistas extraños, esos perros de otra estación. Los miré aterrado; pensé por un instante que mi bicicleta era una reliquia o algo así.
+A cada lado del puente se juntaba una masa de peatones, algunos con expresión sonriente y otros más nerviosos, probablemente porque no todos estaban acostumbrados a compartir espacio con bicicletas al ritmo de Oscar. En la calle, automóviles daban un rodeo desesperado, como si la simple idea del puente peatonal les causara insomnio.
 
-—Eh, lo siento, ¿pero qué es esta maravilla? —dijo un tipo con gafas oscuras.
+Los niños del vecindario, esos genios del tráfico espontáneo que solo usan sus pequeños cuerpos para confundir a choferes y ciclistas, se habían reunido en un extremo. "¡Papá! ¡Oscar está aquí!" gritaban ellos con esa energía desbordante de la niñez. "¡Mira, papá! ¡Se pone tieso!"
 
-Pero los turistas continuaron, fascinados. Uno se acercó corriendo y me agarró la bici como si fuera una reliquia antigua.
+Al oír eso, no pude evitar sonreír a su padre que los observaba con resignación. Aquellos pequeños eran los peores enemigos del tráfico, pero siempre eran un deleite entre los ciclistas.
 
-—Mira esto, mi querida, ¿cómo pedalea alguien en el siglo XXI? —gimotearon mientras yo intentaba explicarles con calma que era una bicicleta normal y corriente. Pero no me daban vueltas; seguían arrullando preguntas como si se encontraran con la mejor de las demostraciones históricas.
+Entonces, el mundo se detuvo y yo me vi al borde de una catástrofe cuando un niño corría hacia mí como si quisiera superarme. Con un desplazamiento rápido de mi peso, intenté anticipar su movimiento, solo para que justo en ese instante, la rueda delantera resbalara y las dos ruedas empezaron a giro hacia el puente.
 
-—¡Pero qué emocionante! —exclamó otro, mirándome expectante. 
+—¡Por favor que esto no sea lo que pienso que es! —grité más para mí mismo.
 
-Y ahí estuvo el problema: mi bicicleta no paraba quietita a su lado mientras los visitantes examinaban cada centímetro del mango del manillar.
+Pero era demasiado tarde. Aquel desafío de equilibrio se me presentaba imposible. Mi vértigo aumentó, la bici daba vueltas buscando apoyo y yo en el aire, balanceándome al borde del puente con los peatones mirándonos expectantes.
 
-La puerta de metal que separaba ambos lados del puente se abrió con un zumbido invariable (pero acentuándose hoy, ¿qué pasará hoy?) y comenzó a cerrarse inesperadamente.
+—¡Sólo no caigas! —gritaba mentalmente mientras sentía el mundo girar a mi alrededor.
 
-—¡Nos tienen que dar la llave! —gritó uno de los turistas, sin importarle si iba a golpearme. 
+Entonces, empujé con fuerza y recobré la estabilidad justo cuando pasaba sobre la isla de seguridad. El puente me recibió como un oso atento que se había convertido en una piedra maldita. Solté un suspiro de alivio mientras los peatones parecían respirar también, pero no el tipo que te calma y sí el que te alerta: "¡Vaya! ¡Qué reflejos!"
 
-Yo me quedé allí, con mi bicicleta de un lado, a punto de cruzar el puente a mil por hora hacia el tráfico aullante.
+Al cruzarlo por fin, pude apreciar la sonrisa divertida del niño local y sus amigos que, desde la base de puente, me aplaudían animándome con grititos. Aquella fue una anotación inestimable en el registro de mi vida ciclista: la vez que casi tuviste un accidente, Oscar, pero acabaste triunfando de nuevo.
 
-—¡Esperen, yo la abro! —grité, sabiendo que era irracional y exagerado pero que en ese instante me valía cualquier cosa, incluso darles una llave mágica. 
-
-Fui a hacerlo, pero fue demasiado tarde: una turista menos informada (¿es posible? Sí, claro) tiró bruscamente la puerta hacia el otro lado y se quedó embelesada con mi bicicleta. Algo no salía bien, obviamente.
-
-—Hay un error —dije, desesperado por evitar que la situación se saliera de mis manos. 
-
-Y aunque no lo admití hasta después, en ese momento no sabía si estaba peor en el puente o acostumbrándome a tener turistas en casa.
-
-—¡Oh! ¿Cómo…? —El grupo seguía preguntando y cuchicheaban entre sí, desbaratando su propia línea de pregunta.
-
-—No hay ningún error —respondió otro pasajero que se le unió por la interrupción. Aquí hubo una pausa dramática antes de…
-
-—¡Pantalla táctil! —Gritó alguien con las gafas, deslizando un dedo imaginario para hacer rodar el círculo alrededor del manillar. Suspiro en alto.
-
-Miré a la multitud de turistas que ahora me rodeaban como si fuera la reliquia más importante del mundo —y seguramente lo eran— y me abrí paso hacia el otro lado del puente con una sonrisa forzada.
-
-La puerta se cerró justo a mi costa: me vi atrapado en medio. Eran ya los últimos segundos antes de un apuro que no iba a ser tan simple de resolver, como me pasó a menudo en la universidad.
-
-¡Qué carajo! —grité con una risa nerviosa—. Ya salí, ¡ahora es el momento de huir!
-
-Corrí por el otro lado hasta el camino peatonal que se extendía hacia la vía compartida. Estaba seguro de no tener a nadie atrás, pero el susurro al oído… ¿o era el corazón? 
-
-Con un chasquido final, me desvanecí en la multitud y los ruidos del día. Por algo llamaban a esto la conferencia de los turistas, definitivamente estaba entre ellos hoy.
-
-—¡Mejor no les contaron la historia del portal! —dije para mí mismo, aliviado por haber logrado escapar sin que tuvieran el tiempo de formular esa pregunta con las gafas puestas.
+—¡Bravo! —les respondí con un guiño—. Aunque preferiría hacerlo sin aplausos… hasta la próxima, compañeros del tráfico espontáneo.

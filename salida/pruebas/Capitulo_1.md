@@ -1,49 +1,31 @@
-# Ruta Diaria: Partida
+# ¡Ciclos en el Desafío Matutino!
 
-Oscar Gacha 'Oscar' estaba a punto de perder la paciencia. Era un día de esos que hacen que te desearas un portal descomunal para llegar de inmediato al trabajo. La casa se tambaleaba un poco, pero no tanto como sus huesos si seguía así.
+¡Otra mañana más bajo la lucha! ¿El cielo gris y la hora de pico me hacen ciclista urbano? Parece que no hay escape para Oscar Gacha, "Oscar", estudiante univertitario empedernido. A las 7:15 exactas, el reloj toma vida por sí solo, marcando su desafío matutino.
 
-—Mañana, mañana —masculló en tono cansado, abriendo la puerta y dejando entrar una ola de calor más pesada que cualquier estufa de la casa. Un café bien cargado y unas manzanas reventadas no parecían quitar el sudor de la frente.
+—¡Otra vez! —gruña Oscar mientras se levanta con un suspiro de dolor en sus hombros, arrastrando una bata a lo largo del piso. Coloca su teléfono móvil encima y se estira como si el mundo dependiera de ello (¿es tan insoportable la vida?). Con las manos apoyadas en la cama, ve un mapa virtual colgar sobre él, marcando su ruta habitual hacia esta universidad.
 
-—Ahora mismo es tan buena idea salir como hacerme un tatuaje en cinta adhesiva —gruñó, ajustando el casco en su pelo desalimentado. La bici ya estaba lista, pero Oscar sabía que esa tarde iba a necesitar un par de dedos libres.
+—¡Ya basta de tanta lujuria nocturna! —se regaña a sí mismo con mirada cómplice. Se viste, arremete una rápida revisión del apartamento (¿cómo son los perros sin patear? Seguro con ruido) y se asegura que el casco, las llaves y su mochila para baterías estén en su lugar sagrado.
 
-El portón abrió con un chasquido y una muela metálica quejumbrosa. Oscar se agachó para evitar una gran puerta reventada a sus espaldas, mientras el jardín abandonado gritaba por la atención de un pobre vecino al otro lado del ladrillo soltando.
+—No me quita a ese gato de la cama —suspira Oscar antes de finalmente arrancar, con un gesto dramático hacia los pantalones raídos y las converse negras. Se mete al callejón por donde el sol no se asomará durante toda la mañana, saliendo al tramo inicial en una pista segura compartida que desde su casero hasta el parque central parece tener un pacto con el destino para empujarlo.
 
-—¡Aquí el portón! —exclamó con exagerado dramatismo, como si esperara que alguien se levantara y gritara asombrado. Como respuesta obtuvo un zumbido molesto de una mosca aterida en la puerta del frigorífico.
+El camino es sencillo —¡toma el puente y el paseo por avenida principal! Pero cada viaje ofrece sus desafíos, y hoy está decidido a encontrarlos. El puente peatonal lo saluda abiertamente; ya se ha convertido en parte de su jornada matutina, al menos el que sobrevive la tormenta de lluvia o el amanecer frío que parece tener más vida que cualquier estudiante con aspiraciones.
 
-Cinco minutos después, se subió a la bicicleta para el tramo más corto pero no menos caótico: cruzar el puente peatonal que conectaba su casa con las afueras que él evitaba.
+Sus primeros pasos parecen irregulares y decididos. No es hasta que se adentra en el puente que su calma vacilante da un giro inesperado: un grupo de niños, tal vez unos quince años cada uno, ha acampado justamente en la mitad del puente.
 
-—¡Aquí va lo ineludible! —anunció Oscar antes de dar un empujón hacia adelante y sumergirse en la carretera a dos secciones.
+—¡¿Qué chistes les meten a los jóvenes hoy?! —exclama Oscar mientras intenta detenerse y registra las ruedas como si esto hiciera alguna diferencia en su rutina matutina. El móvil luce más inofensivo con cada paso que se acerca al peligroso tramo central.
 
-El puente peatonal, una estatua vertical flotando entre el aire, siempre parecía acogerlos con su luz cálida y el olor a café recién hecho. Era como un faro para los ciclistas trastornados por la hora punta urbana.
+Es una lucha perdida, no tiene tiempo para pabellones de jóvenes ni bromas. Pero ¡qué remedio! Una rueda atenta a los peros y el equilibrio cede, enviando sus pantalones y su cartera volando como si intentaran escapar al borde del mundo.
 
-—¡Ojalá pudiera entrar a ese edificio encantado! —murmuró Oscar, sacudiendo en falso una bolsa que parecía estar atrapada entre el cielo y el suelo. Se detuvo momentáneamente antes de darse cuenta y lanzar un gruñido mientras la deshacía.
+Oscar chilla una maldición que no tiene tiempo de recordar lo que significa, antes de caer contra el primer pilar del puente. Se asombrará después a ver los ojos abiertos de un peatón, con dos niños sonrientes detrás y Oscar, estirado y solitario en la piedra.
 
-—¡Pues no! —dijo con un tono de derrota.
+—¡Oscar! —grita uno de ellos, acercándose cauteloso pero seguro de que ha encontrado el centro global del drama. Con los dedos tamborileando sobre el pavimento, Oscar responde con una sonrisa tristeza.
 
-Entonces, una imagen deslizó entre los contornos de la maquinaria metálica y del suelo de piedra. Una hazaña cómica que sólo una vez se le ocurrió a Oscar: un grupo de turistas, sin duda, había tomado la bicicleta por la puerta principal.
+—Esto sucede cuando haces travesuras en la madrugada —señala Oscar antes de soltar un gran suspiro y levantarse como si nada. Se estira los hombros, recoge lo que pudo salvar (el teléfono), y con una última mirada al puente decide cruzar sin detenerse.
 
-—¡Turismo flotante! —gritó para sí mismo, apreciando el humor malévolo de ser confundido con un artefacto exótico. Pero pronto se dio cuenta del susto real en su bolsa y se dio vuelta con una velocidad que ni siquiera las caídas acostumbradas afrontaban.
+—¿Sabes? A veces parece que la ciudad entera conspira contra el ciclista —resopla Oscar, caminando con la bicicleta en el brazo hasta los carriles peatonales. Con un suspiro de resignación y una mirada nostálgica hacia el sol que empieza a mostrar más interés por el cielo que por la ruta de Oscar, este comienza su viaje hacia la universidad.
 
-El puente estaba cerrado, pero los turistas estaban dentro, subiendo al autobús de vuelo cercano. Y allí, a punto de cairse en el asiento de atrás antes de llegar al próximo relleno, se encontraron a Oscar.
+—Y aún así, aquí estoy, en esta batalla épica de diario. —Oscar resalta cada palabra para sí mismo, caminando con gravedad e ironía a la vez hasta un punto donde las sombras del café le dan su bendita chispa eléctrica para empezar la noche.
 
-—¡Un minuto! —exclamó Oscar—. ¿De verdad creen que el río está lleno de tesoros? No digo que no lo esté, pero... si te vas metiendo en el agua.
+Finalmente, Oscar llega intacto pero aún con cicatrices visibles en el camino. Camina hacia el campus universitario, agarrando su café con una mano y mirando por encima de sus gafas redondas al cielo azul que parece estar especialmente complacido hoy.
 
-Las personas lo miraban con esa mezcla divertida y asustada que suele tener sólo al turista urbano. Oscar vio a su oportunidad y se adelantó.
-
-—Esperen, permítanme —dijo apresuradamente, arrebatar la bicicleta de las manos más grandes. Las voces incomprensibles se volvieron preguntas confusas hasta quedarse en alivio.
-
-—¡Gracias! —le gritaron antes de darle vueltas a sus cabezas por el espacio vacío entre ellos y los límites del puente.
-
-Oscar puso bien la bicicleta, recogió su bolsa con una mano (la otra sosteniendo la bici) y agarró el asidero para subir al lado del tráfico. 
-
-—Algo que no ha cambiado —reflexionó por tercera vez aquella semana.
-
-Atravesó la avenida, más agobiada ahora que el traqueteo de la bicicleta. Con los nervios revueltos con los asientos del autobús recién subidos y un cierto dolor en las costillas (se habían inclinado hacia él cuando intentaban deshacerse), Oscar se agarró a su casaca para recuperar algo de humo.
-
-—¡Todavía no! —exclamó, estirando un brazo con una ligera mueca en el rincón.
-
-El mar inmóvil y los edificios que parecían moverse al aire lo recibían como testigos del fin de su pequeño abuso. Oscar inspiró con fuerza, notando la caída de calor sobre sus hombros. Con una risa tímida, se acomodó sobre el poyo de bicicleta y sintió cómo las molestias desaparecían en un suspiro.
-
-—Venganza —concluyó, mientras se ponía una nueva capa y sonreía al aire libre. No parecía tan trágico vivir eso cada día cuando podía ver el sol, y el mar, y los pequeños errores que le recordaban la vida no tiene realmente un manual.
-
-¿Verano o invierno? Año 2023: El reloj se vuelve imposible de leer.
+—Bueno, es hora del día de la suerte y del desayuno, ¿no? —se regaña a sí mismo, caminando hacia el edificio con una carcajada interior. El mundo está en contra del ciclista pero, gracias al cielo, sigue existiendo un Oscar Gacha.

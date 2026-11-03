@@ -1,0 +1,44 @@
+[
+    {
+        "numero_escena": 1,
+        "fragmento_texto": "Oscar miraba su reloj como si viese una nube. Salió del ascensor y se puso inmediatamente la chaqueta mientras sacudía las llaves para abrir el portón metálico, que soltó un chasquido familiar.",
+        "descripcion_visual": "Oscar, estudiante ciclista, encajonado en su ruta matutina, detallado con ropa casual y una bici colgada del aspa. Paredes de edificios de oficinas con pancartas publicitarias. Ángulo medio largo. Luz natural difusa.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A college student in casual attire mounting a bike, with the door to a stairwell in the background and office building ads visible. Soft natural light, medium close-up shot."
+    },
+    {
+        "numero_escena": 2,
+        "fragmento_texto": "Era un puente peatonal poco transitado que Oscar había escogido para hoy.",
+        "descripcion_visual": "A quiet pedestrian bridge with a sign stating it is 'Pedestrian Only' and the city skyline in the background. Oscar seen navigating the narrow walkway, with some foliage on either side of the path. Medium shot from a bird's eye angle, soft golden hour lighting, showcasing the urban setting.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A young cyclist walking across an underutilized pedestrian bridge at sunset with city skyscrapers in the background. Sparse greenery on either side of the walkway. Camera angle from above showing the narrow path."
+    },
+    {
+        "numero_escena": 3,
+        "fragmento_texto": "¡Espera, espera... —decían voces en el otro lado del puente peatonal.",
+        "descripcion_visual": "A group of five people on the opposite side of the bridge are seen holding up their phones and cameras. The atmosphere is chaotic with numerous small drones flying around. A narrow walkway separating the two sides, showing the tension building as Oscar has to navigate through them. Medium close-up shot from below eye-level to show the crowded environment.",
+        "personajes_en_escena": ["Oscar", "Patricia"],
+        "prompt_ingles": "Five people on a bridge opposite an cyclist are holding up their mobile phones and drones, creating a chaotic environment with multiple devices pointed towards them. The cyclist must navigate through this while trying to get past the crowd. Tension building as Oscar tries to move forward."
+    },
+    {
+        "numero_escena": 4,
+        "fragmento_texto": "Un hombre con una camiseta sin mangas y un gran mochila comienza a bailar con sus manos hacia atrás, semejante al más extravagante de una feria.",
+        "descripcion_visual": "Oscar approaches with various bystanders filming him in the background. A man with arms extended wildly mimicking a street performer. The scene is vibrant and lively due to the presence of numerous small drones circling overhead. The atmosphere is one of unexpected comedy, medium long shot with an emphasis on a chaotic setting.",
+        "personajes_en_escena": ["Oscar", "Bailarín"],
+        "prompt_ingles": "A man in a sleeveless shirt and large bag dancing extravagantly with his hands behind his back like a street performer. People filming Oscar at the same time, multiple small drones circling above. Vibrant and chaotic urban scene."
+    },
+    {
+        "numero_escena": 5,
+        "fragmento_texto": "Una mujer con un paquete en las manos le habló entre jadeos.",
+        "descripcion_visual": "Another group of people approach Oscar, this time including a woman with a large package breathing heavily. They are in the middle of an ongoing event on the path. The city lights beginning to dim as night falls but there's still plenty of artificial light from nearby buildings and streetlights. Low angle shot with characters clustered around Oscar.",
+        "personajes_en_escena": ["Oscar", "Mujer jugando payaso"],
+        "prompt_ingles": "A woman with a large package is seen out of breath, approaching an overwhelmed cyclist who is in the middle of multiple events on the path. The scene has begun to transition into nighttime, but still lit up by nearby building lights and street lamps. Crowd clustered around Oscar."
+    },
+    {
+        "numero_escena": 6,
+        "fragmento_texto": "Patricia le aguardaba con cara de descontento y los brazos cruzados.",
+        "descripcion_visual": "The approach to the university gates, with Patricia standing and giving a disapproving look to Oscar. The background shows bustling students entering through large glass doors into the institution. This is where their journey ends for now, medium long shot of both characters.",
+        "personajes_en_escena": ["Oscar", "Patricia"],
+        "prompt_ingles": "Patricia stands with a cross expression facing the camera, hands on hips. Across her are large university gates filled with students entering through glass doors. Oscar, disheartened by his antics but still managing to smile briefly."
+    }
+]

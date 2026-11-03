@@ -1,15 +1,16 @@
 1. LO YA NARRADO:
-- Capítulo 1: Oscar está por salir de casa cuando reflexiona sobre el día que la casa decide levantarse y no llevarlo al tráfico. Atraviesa una puerta ruidosa en casa y comienza su viaje hacia la universidad.
- 
+- Capítulo 1: Oscar Gacha 'Oscar', estudiante universitario, comienza su ruta matutina buscando desesperadamente un escape, pero la lucha por no caer en el tráfico y otros impedimentos lo aguarda.
+
 2. ELEMENTOS RECURRENTES:
-- La casa que parece desocupada, el portón metálico soltando un chasquido característico, el jardín abandonado.
+- El ciclista urbano Oscar.
+- Ruta y desafíos matutinos constantes (tiempo justo, rutas problemáticas).
 
 3. CONTINUIDAD Y HILOS ABIERTOS: No aplica.
 
-4. TONO Y VOZ: Juvenil y conversacional, con humor observador y ritmo ágil. Oscar comparte sus pensamientos en primera persona.
+4. TONO Y VOZ: Conversacional e humorista, con un foco en el esfuerzo constante del protagonista y la ironía hacia los desafíos del ciclista urbano.
 
-5. EVITAR REPETIR: Situaciones caóticas del día a día urbano en bicicleta ya recogida, chistes sobre el tráfico y el tiempo ya implementados.
+5. EVITAR REPETIR:
+- Situaciones donde Oscar se detiene frente a problemas imprevistos (como el puente y la travesura de niños): optar por cambios.
+- Desenlaces humorísticos directos: buscar variación en los giros finales.
 
----
-
-Oscar comienza su viaje agobiado por el tráfico y los imprevistos domésticos. En el puente peatonal, protagoniza una comedia con turistas que lo confunden por un artefacto exótico justo antes de encontrarlo cerrado. Las situaciones típicas del viaje urbano como abrumadores edificios y la vía compartida están presentes, pero adaptadas a su visión humorística.
+(102 palabras)

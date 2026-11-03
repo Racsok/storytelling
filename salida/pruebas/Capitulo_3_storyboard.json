@@ -1,51 +1,44 @@
 [
     {
         "numero_escena": 1,
-        "fragmento_texto": "Oscar aporreó el manillar de la bicicleta",
-        "descripcion_visual": "Amanece en una calurosa mañana de verano. Oscar se prepara para un viaje de 5 minutos al jardín universitario, pero hoy es un día particularmente activo.",
+        "fragmento_texto": "El viento chisporroteaba y jugueteaba con mi fleca mientras avanzaba en la ciclorruta.",
+        "descripcion_visual": "Close-up on the protagonist's face with disheveled hair. Oscar is sweating and looking around nervously, shoulders slightly hunched over his handlebars due to the strong wind. The background shows blurred skyscrapers and a mix of buildings, all moving past in a fast-paced manner as he rides.",
         "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "Morning in a sunny summer day. A young university student named Oscar is cycling towards the campus through a quiet garden. Oscar leans on his handlebars with drama as he starts his journey."
+        "prompt_ingles": "Close-up shot of a young student with messy hair, riding a bike on the city cycling path while strong winds blow his loose strands. The student seems anxious and looks around nervously as the background shows blurred skyscrapers zooming past in an urban landscape."
     },
     {
         "numero_escena": 2,
-        "fragmento_texto": "Oscar subió la bici y soltó un suspiro, sintiendo que con cada pedalada se introducía en una minuta guerra contra las alarmas silenciosas emplumadas.",
-        "descripcion_visual": "The path is narrow with tall trees on both sides. Pigeons are chirping loudly and Oscar’s bike tires produce a rhythmic sound of constant vigilance against the noise they make.",
-        "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "Narrow alleyway between tall trees, a young man named Oscar cyclists through a garden with pigeons chirping loudly. The rhythm of his cycling seems to match the persistent sound made by the birds."
+        "fragmento_texto": "Un auto con una conductor con teléfono en la oreja se desviaba de su curso. Miró por encima del teclado, buscando seguramente un texto o algo más entretenido que sentarse a trabajar.",
+        "descripcion_visual": "A medium shot of the protagonist on his bike riding towards a car on a main avenue. The car's windows are tinted, but from the reflection, we can see the driver looking distracted and fiddling with their phone. A slight smile suggests that Oscar finds this amusing.",
+        "personajes_en_escena": ["Oscar", "Driver"],
+        "prompt_ingles": "A medium shot of a young cyclist on his bike, riding towards a car driving down an avenue with tinted windows reflecting the driver looking distractedly at their phone. Oscar's face shows amusement despite being focused on the road."
     },
     {
         "numero_escena": 3,
-        "fragmento_texto": "Oscar dobló hacia la izquierda y el corredor de asfalto se expandió en un estrecho espacio entre jardines, donde perfiles humanos apilados en la veredilla le observaban suspicazmente.",
-        "descripcion_visual": "The path widens into a narrower space with gardens on both sides. Human figures are gathered along the sidewalk observing Oscar with curious looks. Pigeons continue their racket.",
-        "personajes_en_escena": ["Oscar", "Curious humans"],
-        "prompt_ingles": "Wide tree-lined path becomes narrow between two gardens lined with people watching a young boy named Oscar closely as he rides his bike through. The environment is bustling with pigeons constantly chattering loudly."
+        "fragmento_texto": "¡Ahí me tenían atrapado!",
+        "descripcion_visual": "Oscar turns his bike sharply to avoid a pedestrian walking on the wrong side of the path. The background of this scene shows buildings and a city bustling with cars, but he is focused entirely on avoiding another person.",
+        "personajes_en_escena": ["Oscar", "Pedestrian"],
+        "prompt_ingles": "Medium shot of Oscar deftly shifting his bike to avoid a pedestrian who has accidentally ventured onto the wrong side of the cycling path. Oscar's determination and slight urgency are clear, with bustling city buildings in the background."
     },
     {
         "numero_escena": 4,
-        "fragmento_texto": "¡zasca! uno fue a dar contra el parapeto metálico en un salto de pánico.",
-        "descripcion_visual": "A bird suddenly flies between Oscar and the wall, narrowly avoiding hitting it. The sudden action is playful and comedic as the bird and human navigate almost at an intersection.",
-        "personajes_en_escena": ["Oscar", "Pigeon"],
-        "prompt_ingles": "Bird nearly hits a metal wall but just misses, creating a comical scene as both Oscar on his bike and the startled pigeon dash past each other."
+        "fragmento_texto": "El sonido incesante del tráfico de la av. Poblada me envolvía como un abrazo frío y molesto cuando, a unos metros del cruce, divisé algo que parecía una bola de nieve en la parte equivocada del camino: un peatón, ¡bajando la ciclorruta!",
+        "descripcion_visual": "Long shot of Oscar riding his bike down a street with traffic and pedestrians in the background. Suddenly he notices an incoming pedestrian on the wrong side of where he should be. The scene has a sense of tension building up.",
+        "personajes_en_escena": ["Oscar", "Pedestrian"],
+        "prompt_ingles": "Long shot of Oscar riding down a busy avenue, surrounded by traffic and pedestrians, when he suddenly notices a pedestrian walking towards him from the wrong side of the path. The scene has a sense of growing tension."
     },
     {
         "numero_escena": 5,
-        "fragmento_texto": "Con un desafío apremiado, le dio una ligera rodada con la rueda hacia el borde del parque",
-        "descripcion_visual": "Oscar attempts to evade a pigeon by performing a quick dodging maneuver with his bike. A large pile of fallen leaves on the path adds to the autumnal atmosphere.",
-        "personajes_en_escena": ["Oscar", "Pigeon"],
-        "prompt_ingles": "Young student Oscar narrowly avoids a pigeon while cycling, performing an agile wheelie over accumulated fallen leaves."
+        "fragmento_texto": "La adrenalina se me disparó para cuando ya era tarde: giré a la izquierda y al doblar la esquina, sentí que todo se detenía. Dos segundos después, el coche detrás gritaba con las ventanillas pegadas a los oídos; el peatón ni siquiera volteó.",
+        "descripcion_visual": "Oscar narrowly avoids a collision with both the pedestrian and a car that nearly hits him at the same intersection. He's sitting up straight on his bike, clearly tense, while debris around him suggests the immediate aftermath of near-misses.",
+        "personajes_en_escena": ["Oscar", "Pedestrian", "Driver"],
+        "prompt_ingles": "Close-up of Oscar sitting upright and intensely focused on avoiding a pedestrian and narrowly missing another car at an intersection. Debris in the foreground hints at the chaos just experienced."
     },
     {
         "numero_escena": 6,
-        "fragmento_texto": "El pájaro parecía haber tomado el desafío como una partida de ping pong aérea y se arremolinaba en el aire con un alboroto que no dejaba indiferente a Oscar.",
-        "descripcion_visual": "A series of rapid bird movements and a flurry of leaves around the path. Oscar watches in amazement as birds playfully dodge each other, adding to his humorous journey through the park.",
-        "personajes_en_scena": ["Oscar", "Pigeons"],
-        "prompt_ingles": "A fun game of avian ping-pong amidst fallen autumn leaves and a young man named Oscar, who watches amused with wide eyes."
-    },
-    {
-        "numero_escena": 7,
-        "fragmento_texto": "—¡Ya estoy! —gritó al ambiente.",
-        "descripcion_visual": "After navigating the park path, Oscar reaches his destination where he finds a group of students gathered. He takes a moment to catch his breath and grin at his adventure through the birds.",
-        "personajes_en_escena": ["Oscar", "Students"],
-        "prompt_ingles": "Young man named Oscar exits the park after an amusing bird battle, catching his breath as he meets up with waiting classmates."
+        "fragmento_texto": "Con un suspiro, seguí mi camino con más presteza que la noche oscura sobre la ciudad.",
+        "descripcion_visual": "Medium shot of Oscar looking relieved and exhausted as he continues his journey. The background shows the city at dusk with lights beginning to turn on. His expression shifts from relief to exasperation as he acknowledges another close call today.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A medium shot of Oscar, looking relieved yet exhausted, as he continues his journey through a cityscape at dusk with lights turning on for the evening. His expression shows relief and exasperation after near-misses."
     }
 ]

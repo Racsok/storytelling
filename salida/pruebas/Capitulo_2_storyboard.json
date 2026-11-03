@@ -1,7 +1,51 @@
 [
-    {"numero_escena": 1, "fragmento_texto": "Salí corriendo de casa a tiempo," , "descripcion_visual": "En una mañana nublada, Oscar corre hacia el portón metálico que suena con un chasquido. El color del alarma está rojo y oscila, dando la impresión de agitación.", "personajes_en_escena": ["Oscar"], "prompt_ingles": "A young student named Oscar runs to the rusty metal gate that produces a strident clicking sound and begins to oscillate with an agitated movement. The early morning fog is just beginning to lift."}
-    ,{"numero_escena": 2, "fragmento_texto": "al lado del puente peatonal que cruza sobre la vía compartida se encuentra en su punto más tranquilo.", "descripcion_visual": "View from above on the empty bike path with a group of tourists walking across. Oscar’s destination is visible in the background, which appears uneventful as he starts crossing, only his shadow showing that there are some unseen obstacles to come.", "personajes_en_escena": ["Oscar", "Tourists"], "prompt_ingles": "An over-the-shoulder view of a quiet bike path below with pedestrians walking and an unseen destination in the background. The path is empty except for the young student’s shadow, which hints at hidden obstacles."}
-    ,{"numero_escena": 3, "fragmento_texto": "Un tipo con gafas oscuras se le acerca y pregunta sobre su bicicleta.", "descripcion_visual": "Close-up on Oscar from behind as he tries to explain his bicycle with a group of intrigued tourists in the background. The path is busy with mixed traffic and the sun barely visible above the tall buildings", "personajes_en_escena": ["Oscar", "Tourists"], "prompt_ingles": "Close-up of Oscar explaining about his bike while being surrounded by curious tourists, set on a busy bike path under an indifferent morning sky."}
-    ,{"numero_escena": 4, "fragmento_texto": "La puerta que separa ambos lados del puente se cierra inesperadamente.", "descripcion_visual": "Oscar is now trying to unlock the gate from his side while confused and anxious tourists look on. A blurry sense of traffic can be heard in the distance as the path becomes a chaotic background.", "personajes_en_escena": ["Oscar", "Tourists"], "prompt_ingles": "Oscar desperately tries to unlock the gate from one side with confused tourists watching him, while distant traffic noises add to the chaos."}
-    ,{"numero_escena": 5, "fragmento_texto": "Es el momento de huir! —dijo para sí mismo", "descripcion_visual": "Close-up on Oscar as he runs past a group of astonished tourists towards another pedestrian lane. The background shows the sun breaking through clouds adding some warm colors to the scene.", "personajes_en_escena": ["Oscar"], "prompt_ingles": "A close-up of a relieved and laughing Oscar running past bewildered tourists towards a pathway where sunlight is starting to reveal itself."}
+    {
+        "numero_escena": 1,
+        "fragmento_texto": "El cielo se empeñaba en que el amanecer hubiera sido uno más en mi rutina matutina con la bicicleta, pero este día llevaba consigo una amenaza especial. Aquel puente peatonal peligroso se alzaba en pleno centro de la ciudad.",
+        "descripcion_visual": "Nube naranja y gris fluye en el cielo del amanecer sobre rascacielos. Calle abajo, Oscar camina despreocupado con su bicicleta hacia un puente peatonal que cruza entre dos edificios altos. Personajes lejanos con miradas atentas.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A young university student in a casual outfit riding his bicycle towards an urban bridge under orange and gray morning clouds, with distant figures watching attentively."
+    },
+    {
+        "numero_escena": 2,
+        "fragmento_texto": "Cuando llegué a la zona problemática, mi mente corrió un rápido análisis de la situación. Si no atentaba con las mañas para recorrer el tramo sin accidentes, el tiempo justo no bastaría jamás.",
+        "descripcion_visual": "Close-up on Oscar's face showing determination as he rides towards the entrance of a poorly designed pedestrian bridge in the middle of an urban area. Vehicles are passing by dangerously close to him, and pedestrians are starting to gather at both sides of the bridge.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "Close-up on Oscar's determined face as he rides his bicycle towards a poorly designed pedestrian bridge with vehicles passing closely, pedestrians gathering at both sides."
+    },
+    {
+        "numero_escena": 3,
+        "fragmento_texto": "Peatones a cada lado del puente se juntaban formando un corral al borde superior del cruce. Tráfico desesperado y niños que jugaban a ser conductores, todos mirándome.",
+        "descripcion_visual": "Wide shot of the bridge crowded with pedestrians and vehicles. At the top edge, a group of children in playing pose stand facing Oscar in a makeshift driving game.",
+        "personajes_en_escena": ["Oscar", "Children"],
+        "prompt_ingles": "A wide shot of a busy pedestrian bridge crowded with pedestrians and vehicles, with children standing at the top edge imitating drivers."
+    },
+    {
+        "numero_escena": 4,
+        "fragmento_texto": "Entonces, el mundo se detuvo y yo me vi al borde de una catástrofe cuando un niño corría hacia mí como si quisiera superarme. Con un desplazamiento rápido, intenté anticipar su movimiento.",
+        "descripcion_visual": "Oscar riding slowly over the bridge, preparing to dodge a child running towards him, causing the bike's front wheel to slip off, with children and pedestrians in background showing tension and anticipation.",
+        "personajes_en_escena": ["Oscar", "Children"],
+        "prompt_ingles": "A rider on his bicycle struggles to avoid a running child while trying to cross a busy pedestrian bridge, surrounded by concerned pedestrians."
+    },
+    {
+        "numero_escena": 5,
+        "fragmento_texto": "Y de repente vi la rueda delantera resbalarse y desequilibrar el equilibrio. Estaba al borde del abismo.",
+        "descripcion_visual": "A shaky close-up of the bicycle’s front wheel sliding off, showing Oscar's reaction, with the bridge behind and a crowd watching in suspense.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A blurred close-up shot of the bicycle's front wheel sliding off towards an abyss, with Oscar reacting, while pedestrians watch from the edge."
+    },
+    {
+        "numero_escena": 6,
+        "fragmento_texto": "Con un empujoncito preciso al suelo, recuperé la estabilidad justo cuando cruzaba el puente. ¡Phew! Hasta los niños aplaudían de alivio.",
+        "descripcion_visual": "Oscar managing to regain balance over a section of the bridge while pedestrians watch in relief and clapping for his success.",
+        "personajes_en_escena": ["Oscar", "Children"],
+        "prompt_ingles": "A young man regains his balance as he crosses a part of the urban bridge, with children behind him applauded by bystanders."
+    },
+    {
+        "numero_escena": 7,
+        "fragmento_texto": "Al cruzarlo por fin, pude apreciar la sonrisa divertida del niño local y sus amigos, que me aplaudían animándome con grititos.",
+        "descripcion_visual": "A wide shot of Oscar successfully crossing the bridge, with children on one end cheering him and giving thumbs up.",
+        "personajes_enescena": ["Oscar", "Children"],
+        "prompt_ingles": "Wide shot of a young man successfully crossing an urban bridge with encouragement from a group of local children."
+    }
 ]

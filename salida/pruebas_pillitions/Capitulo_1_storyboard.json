@@ -1,0 +1,44 @@
+[
+    {
+        "numero_escena": 1,
+        "fragmento_texto": "Oscar Gacha 'Oscar' estaba a punto de perder la paciencia. Era un día de esos que hacen que te desearas un portal descomunal para llegar de inmediato al trabajo.",
+        "descripcion_visual": "Close-up of Oscar's face showing frustration and sweat glistening on his forehead. Neat background with the living room setting.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A close-up of a frustrated young man named Oscar, sitting on a couch in a messy living room. He looks like he's about to lose his patience."
+    },
+    {
+        "numero_escena": 2,
+        "fragmento_texto": "La bici ya estaba lista, pero Oscar sabía que esa tarde iba a necesitar un par de dedos libres.",
+        "descripcion_visual": "Medium shot of Oscar standing in his cluttered kitchen with a bike helmet partially on his head, trying to prepare coffee and adjust his helmet at the same time.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A medium shot of a young man named Oscar, preparing breakfast and trying to fix his helmet right in the background."
+    },
+    {
+        "numero_escena": 3,
+        "fragmento_texto": "El puente peatonal, una estatua vertical flotando entre el aire, siempre parecía acogerlos con su luz cálida y el olor a café recién hecho.",
+        "descripcion_visual": "Over-the-shoulder shot of Oscar as he cycles onto an arched bridge. Soft lighting with warm hues and streetlights on the side illuminating him in profile.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "An over-the-shoulder view of a young man named Oscar cycling onto a lit-up arched bridge, with a warm glow in the background."
+    },
+    {
+        "numero_escena": 4,
+        "fragmento_texto": "Una hazaña cómica que sólo una vez se le ocurrió a Oscar: un grupo de turistas, sin duda, había tomado la bicicleta por la puerta principal.",
+        "descripcion_visual": "Long shot of the bridge entrance with Oscar standing near it, suddenly looking at a group of confused tourists holding his bike like it was any normal object.",
+        "personajes_en_escena": ["Oscar", "Turistas"],
+        "prompt_ingles": "A long shot from afar showing a young man named Oscar standing next to an entrance bridge with a surprised tourist group mistaken for him and his bicycle."
+    },
+    {
+        "numero Escena": 5,
+        "fragmento_texto": "Con los nervios revueltos con los asientos del autobús recién subidos y un cierto dolor en las costillas, Oscar se agarró a su casaca para recuperar algo de humo.",
+        "descripcion_visual": "Medium shot of Oscar struggling in heavy traffic on his way. He’s leaning slightly and has a tired expression with dust clouds around him from nearby vehicles. Strong shadows around due to evening light.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A medium shot of young man named Oscar struggling through heavy city traffic, trying hard to hold his bike up as he rides past other cars and trucks."
+    },
+    {
+        "numero Escena": 6,
+        "fragmento_texto": "Con una risa tímida, se acomodó sobre el poyo de bicicleta y sintió cómo las molestias desaparecían en un suspiro.",
+        "descripcion_visual": "Close-up of Oscar's face showing relief as he finally reaches his destination and sits down. Sunlight filtering through leaves on trees behind him creates dappled shadows, evoking a warm summer setting despite the urban environment.",
+        "personajes_en_scena": ["Oscar"],
+        "prompt_ingles": "A close up shot of young man named Oscar sitting in relief after reaching the university gate, surrounded by warm sunlight and dappled shade from nearby trees."
+    }
+]

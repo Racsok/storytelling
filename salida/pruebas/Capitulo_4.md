@@ -1,39 +1,49 @@
-# El embrollo de los semáforos
+# La Bicicleta del Alcalde
 
-No sé cómo me he metido en esto. Acababa de empezar el viaje hasta la universidad cuando ya había problemas. Y no hablo del tráfico; ¡es que ni siquiera nos habíamos metido entre esas enormes arterias caóticas! Me encontraba tan calmado, con mi vieja bicicleta lista, como un soldado listo para entrar en batalla.
+La lluvia caía en cascada sobre mi cabeza, refunfuñando por lo bajo mientras pedaleaba hacia la universidad. Un día como este no era el momento perfecto para ser el héroe de bicicletas en medio de la ciudad. Casi estaba a punto de lamentar mi decisión de llevar una alambrada para agarrar la lluvia, cuando, _zap_... algo rojo y metálico se arrastró detrás de un coche y… ¡plac!
 
-Entonces, justo antes de empujar el pie hacia la marcha rápida hacia el tráfico, noté que en la avenida de al lado estaba hablando alguien. No suena extraño en sí, pero no era cualquiera; era un transeúnte, uno con una cara conocida en el entorno urbano caótico: dos bolsas grandes con puzles y juegos de mesa, camisa sin mangas, y gorro de beisbol. De los que me recuerdan las tardes veraniegas sentados en la terraza del café, observando cómo la ciudad vuelve a vida en pleno calor.
+Otro objeto inusual se deslizaba sobre la ciclorruta, esta vez una bicicleta abandonada. Mis frenos chirriaron al esquivarla justo a tiempo para no tropezar. En el espejo lateral vi al Alcalde desconcertado, una figura exageradamente grande en un gorro de beisbol y trajes ridículos, subiendo… ¡a un burro personal?
 
-—¿Señor? —dijo con un marcado acento extranjero, parándose frente a mi bicicleta—. Solo quería preguntarle.
+_El burro?_
 
-Hablando de intrusos inesperados. "No tengo tiempo", me dije apretando los dientes mientras abrí la boca para hablar. Sin embargo, una camioneta de entrega bloqueaba el paso en el sentido inverso justo al mío. ¡Perfecto!
+Me paré repentinamente para observarlo. El animal estaba empujando las riendas con una mano, mientras el alcalde agitaba los brazos sin darse cuenta del tráfico que se formaba detrás.
 
-—¿Qué pasa? —gruñí mientras se acercaba hasta que su conductor miró por el retrovisor y sonrió.
+—¡No hagas eso! —le gritó alguien por la cornisa de un edificio cercano a la ciclorruta. Era mi viejo perro Fletch, cuya misión en esta vida parecía ser burlarse de la gente. ¿Eso del alcalde también?
 
-—Señor, yo... estamos cerrando un recorrido turístico y le hemos visto con eso —me explicó señalando mi bicicleta—. ¡Quizás quiera participar!
+El burro se puso nervioso bajo la presión de la caquita y la lluvia, moviéndose incómodo hasta casi subir a la acera, poniendo a Oscar en un verdadero aprieto.
 
-Eso es, ¡un gran día para intentarlo! ¿Caminar con todo lo que llevaba en las mochilas de viaje? Estúpido extranjero y su maldito turismo. Mientras el conductor se echaba a reír, no tuve otra opción que decirle que me veía obligado a irme o...
+—¡Huh! —balbuceó el alcalde, agarrándose la cabeza con ambas manos, como si tuviera una terrible migraña. Se dio media vuelta y comenzó a pedalear de un lado a otro, zigzagueando entre los peatones que trataban de evitarlo.
 
-Llegó un momento en que no podía ver la vía libre; allí estaban varios peatones con sus bolsas de compras y su ropa del fin de semana. El transeúnte se acercaba cada vez más y yo resolví moverme antes de tener que explicarle un montón de estupideces a este tío.
+—¡Oscar! —gritó Fletch desde algún lugar del techo, dándome un zumbido con sus collares. Aunque intentaba no reírme, la burla era irrupción en mi garganta: el Alcalde en su burro, alzando una rodilla cada vez que agitaba las manos para pedalar.
 
-—Chicos, ¿puedo pasarme...?
+¡Aguanté! ¿Alguna vez vi tanto absurdo en uno solo?
 
-Entonces, el conductor de la camioneta alentó sus esfuerzos moviendo su brazo para detener el semáforo. ¡Lo intenté! ¡Intenté moverlo con mi bicicleta como si fuera una silla! Y entonces...
+—¡Vamos, chaval! —oyó un griterío de detrás. Miro hacia el lado y reconozco al vecino del quinto piso, el que siempre se sube a la balconada con una corona de hojas para cantar a las 6 AM.
 
-—¡Mire señor! —gritó con una sonrisa triunfante—. Si me permite, creo que eso podría servir para ajustar el semáforo.
+Túmbate, burro.
 
-El transeúnte parecía realmente convencido de que yo era un genio cuando la camioneta se movió lentamente y él logró cruzar a trompicones por delante. La situación empezaba a ser inquietante, ¿de acuerdo? Y lo trataba con tal deferencia, como si fuera el jefe del departamento de tráfico... ¡Pero vaya! 
+El Alcalde, confundido por los apremios del tráfico y el tiempo que tardaba en recorrer un solo metro de ciclorruta con mi vecino yendo detrás gritando desafiantemente, dio una patada airada al aire. El burro relinqueó y se puso aún más nervioso.
 
-¡Al principio sentí una mezcla de alivio y estupor! Mientras tanto, al otro lado del semáforo unos muchachos de otra camioneta cercana se acercaron a mí.
+Otro vehículo se detuvo a menos de diez metros del Alcalde y me miraba horrorizado, como si mi bicicleta hubiera sido la culpable de esta interrupción en el tráfico. Miremos esto... por fin un coche que no me daba vueltas en círculos.
 
-—¿Le hemos quitado ya la bicicleta? —preguntó una voz al oído izquierdo, ¡¡pero qué casualidad!!
+—¡Vamos, Oscar! —El vecino se puso más emocionado, agitando su corona como si fuera un campanario de fiesta nacional.
 
-Era mi compañera de piso en casa y el jefe del servicio de entregas de la empresa de comidas por correo que tenemos cerca. Aquella camioneta nueva estaba a punto de ofrecerme un bypass hasta la universidad; me encontré sonriendo.
+Mientras el tráfico aguardaba paciente – y silencioso, sin ronquidos ni alaridos—. El Alcalde congeló su burro para soltar algo que parecía estar escrito en la placa de estómago de su abrigo: “No vayas a ser el alcalde más inútil del siglo”. 
 
-—Sí... ¿No quieren acercarse un poco más? —dije, viéndose el semáforo por encima del corteza de arándanos y zanahorias que llevaba en la mochila trasera. Estaban a menos de dos metros, así que asediamos un poquito.
+El tráfico volvió a arrancar.
 
-Y entonces... ¡la luz pasó al verde! Todos corrimos, y yo logré llegar al otro lado justo cuando el transeúnte se puso a gritar con la camioneta detrás, preguntándome si estaba bien. Por suerte para él, tenía una camioneta de servicio en la que subirme, así que agarré mis pertenencias, sonreí y desaparecí entre los pinos cercanos.
+—¡Eso fue un corte de humor! – ¡Fletch te amará por siempre, perro!
 
-Ya no sentía tensión ni abrumación; ahora me siento como el salvador. ¡Y qué va! En realidad, esa bicicleta siempre ha sido la mejor solución para moverme sin tráfico ni demoras.
+A pesar de las lluvias, intenté razonar con mi vecino y el alcalde, mientras el burro se movía como una marioneta atada a un par pares.
 
-Al subir a ella, sonreí y empecé a pedaleo hacia la universidad con un vago pensamiento en mi mente: si no hubiera tenido las dos camionetas cercanas me habría visto obligado a recorrer esa avenida toda sola... ¡Y me habría dado por matarme!
+—¿Eh? —dijo Oscar, mirando hacia atrás y agitando la mano desesperado. ¡Pero por qué no?
+
+El Alcalde dio un giro inesperado, golpeó una caja que pasaba junto al borde, que se abrió como un moler de pan bajo el empujón del burro, ensuciándome una manga.
+
+—¡Ahora sí, chaval! —gritó Fletch como si tuviera algún control sobre eso. Me paré para evitar perder mi mochila en el tráfico y agarrar su manija del asiento a punto de correrla en los coches.
+
+Caminé con la mochila en las manos hacia donde estaba seguro que no podría provocar más destrozos, encontrando un hueco. Al parecer, era demasiado tarde para desear por un tráfico normal esta mañana.
+
+—¡Ya era hora de una anécdota del alcalde que no sabía pedalear! —me dije a mí mismo, rascándome la cabeza y riendo mientras dejaba caer el camino que me llevaba hacia mi universidad. Aquel burro debía estar muriendo de tanto estornudar. 
+
+¡Aquí me vengo, burritos patéticos… o al menos hasta el parque!

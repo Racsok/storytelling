@@ -1,35 +1,23 @@
-# Puentes Peatonales de Sorpresa
+# Paraguas en la Mente de un Ciclista Órfano
 
-Oscar miraba su reloj como si viese una nube. Salió del ascensor y se puso inmediatamente la chaqueta mientras sacudía las llaves para abrir el portón metálico, que soltó un chasquido familiar. "¿Qué demonios...", empezó a murmurar cuando notó que no había nadie por allí.
+El sol brillaba como si hiciera un día perfecto para caminar en la ciudad. Pero cuando Oscar Gacha 'Oscar' comenzó su travesía hacia la universidad, una nube espesa y oscura surgió del cielo y se le unió a él. Los coches alrededor apenas se habían dado cuenta del cambio hasta que las gotas de lluvia empezaron a caer.
 
-—Espera, esperen... —decían voces en el otro lado del puente peatonal poco transitado que Oscar había escogido para hoy. A los pocos segundos, vio un grupo de cinco personas alzan a sus móviles.
+—¡Vaya, fue tan repentina...! —se lamentó Oscar en su monólogo interno mientras frenaba ligeramente su bicicleta para no escurecer la vía. Entra el segundo tramo del puente y se encarama para ver si el cielo volvía a sonreírle, pero las nubes parecían tener otros planes.
 
-—¡Ahora se la pasan por aquí! —comentó uno con entusiasmo, y varios cámaras y drones comenzaron a girar entre un enjambre de teléfonos enfilados. Oscar gruñó, cruzándose del ancho de los pantalones y levantando la bicicleta para hacerse paso.
+—¡Ya hablaremos! ¡Ja! —oyó una voz que conocía demasiado bien e intercalada con bocatas de humor. Oscar la identificó sin dudar: su amigo Juan estaba bailando en el asiento trasero de un coche, agitando un paraguas como si estuviera a punto de tomar el mando del grupo Sodré.
 
-—¿Estás loco?. Eso es una boda familiar —gritó su amiga Patricia mientras se acercaba corriendo —¡Oscar! Tardaste tanto que casi me da un infarto. 
+Aceleró y continuó zigzagueando por la vía compartida que lo llevaba a la ciclorruta, pero las gotas se hicieron más pesadas. Se abrió camino entre los automovilistas que parecían decididos a ignorar su estandarte verde en favor de esquivar el agua.
 
-Pero Oscar no tuvo oportunidad de pedirle cuentas, porque a la derecha un hombre con camiseta sin mangas y bolsa gigante empezó a bailar con sus manos hacia atrás, semejando el acto más extravagante de una feria. "Genial —pensó Oscar—, ahora tenemos a un payaso entre la celebración."
+—¡No pasa nada! ¡La lluvia no llega con el tiempo suficiente para empaparme, ya verás...! —murmuró Oscar, pero al escuchar una gota resbalar y caerle a su frente, cambió la expresión de confianza por un gesto de alarma. Su mochila estaba vacía: no llevaba paraguas.
 
-Las malabares con celulares comenzaron: ¡Un, dos, tres! Los móviles giraban y salían disparados casi en el aire, haciendo reír a Oscar mientras sus amigos continuaban empujándole con su cámara gigante. Una goma-espuma rodó silbando hacia él y un chasquido resonó al cruzar entre los cables del puente.
+A pesar de sus esfuerzos, los refugios que se le ofrecían era escasos en las ciclorrutillas y menos cuando la gente trataba de cruzarlos para evitar el agua a su paso. Decidió tomarse el desafío y no detenerse: no quería verse metiendo más tiempo en un atasco.
 
-—¡Ahh, qué desastre! —exclamaron de nuevo, señalándolo con la camiseta sin mangas que ahora parecía un traje de payaso. "Ojalá se fueran ya —" pensaba Oscar. Pero justo cuando estaba por dar media vuelta y largarse a toda zancada, una mujer con un paquete en las manos le habló entre jadeos al otro lado del puente.
+—¡Ahí voy! —gritó, pero al escuchar los gritos procedentes del puente, no supo si era un reto o una advertencia. Giró a una arcada y descubrió que el refugio se parecía más bien a una fosa de desagüe vacía.
 
-—¡Oscar! ¿Eres tú? Deberías venir de otra vez, yo no he...
+Se detuvo a pensarlo una fracción —Oscar no puede dejarse llevar por el pánico, después todo esto me costará tiempo—, pero sus opciones eran limitadas. Miró al cielo, donde las nubes no parecían tener los mismos planes que él. Con un parpadeo y la ayuda de una arcada a su lado, decidió tomar el riesgo.
 
-Pero la amiga fue interrumpida también. —Hey, Oscar, mira por donde vas... —gritaba su compañera en el andén. "¿Será que la boda tiene más invitados?" Se preguntó Oscar, sin darse ni cuenta de los pasos detrás de él.
+Y allí se encontraba: la bicicleta en posición erguida, el paraguas extendido sobre sus rodilleras más o menos abierta. Oscar esperó a que los conductores reaccionaran, con alarma seguida de un ligero desagrado, a su paso por una avenida resguardado por una nube flotante de plástico.
 
-Un suave empujón le hizo doblar hacia donde iba y dos manos se tomaron con fuerza de sus manillas al cesto delantero de la bicicleta. 
+—¡Hasta aquí, Oscar! ¡Aprobaron la asignatura 'Mantener un paraguas a mano para las emergencias'! —se burló con una sonrisa en el rostro, al mismo tiempo que entraba a un área peatonal y caminaba dos cuadras más hasta su destino.
 
-—¡Eh, espera un momento! —les gritó sin pensar, mirando a los lados, buscando una salida.
-
-Al final del puente, Patricia le aguardaba con cara de descontento y los brazos cruzados. "Vaya —pensó Oscar—, si no me ha seguido nadie en el trayecto, al menos tiene un mensaje." 
-
-—¡¿Sabes que estás atrasado?!, ¡mira cuántas veces te he llamado! Haces cosas con esos amigos tuyos que son imposibles de hacer. Es una boda —le recordó Patricia con los ojos brillando por la exasperación.
-
-—Claro, claro... —respondió Oscar—. Y si no lo hiciésemos, ¿qué? Se van a enterar tarde o temprano, y yo me he salvado de un puente peatonal. A menos que te metas en una discusión con algún payaso.
-
-Con un toque final al chasquido del portón metálico, llegaron a la universidad. La bicicleta y la valiosa carga de amigos y amigas, incluidos los pájaros silbando desde el jardín abandonado con flores marchitas, desaparecieron de vista. La tensión del momento quedó en el puente peatonal. "¿Habrá sido ese grupo de celebrantes un intento espontáneo?" se preguntaba Oscar. Tenía una sonrisa cómplice a pesar del malestar.
-
-—¡Ya me estás tomando el pelo...! —exclamó Patricia, con la mano aún apunto de darse un golpe en el pecho y al final decidir que lo mejor sería irse hacia dentro, dejándolo ahí plantado. Oscar se preguntaba si tendría que explicarle a Patricia que a veces las sorpresas impredecibles son justamente eso: un espejo de la vida en bicicleta.
-
-—Al menos no te esperaremos... —respondió con cierto humor antes de desaparecer entre las puertas de cristal, dejando una leve sonrisa en las comisuras de su boca.
+Al final de sus pensamientos, no había lugar para lamento: ¿Había quedado imprevisto? Sin duda. Pero la recompensa le recordó una vez más el valor en tener siempre paraguas a mano. Y tal vez, con un poco de suerte, el siguiente desafío se resolvería sin él.

@@ -4,10 +4,12 @@ import edge_tts
 import asyncio
 import re
 import json
+import sys
 import time
+import base64
 import requests
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
 from dotenv import load_dotenv
 from crewai import Agent, Task, Crew, Process, LLM
 
@@ -20,6 +22,25 @@ DIRECTORIO_SALIDA = Path("salida/pruebas")
 MAX_INTENTOS_ESCALETA = 5
 PALABRAS_MAX_RESUMEN = 250   # tamaño máximo del resumen acumulado (para no inflar el contexto)
 REANUDAR = True              # si ya existen Capitulo_N.md y resumen_capitulo_N.md, se salta ese capítulo
+
+# ---------- Imágenes: Cloudflare Workers AI (FLUX.1 schnell) ----------
+# Credenciales en el .env: CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN
+MODELO_IMAGEN = "@cf/black-forest-labs/flux-1-schnell"
+LIMITE_NEURONAS_DIA = 10_000   # cuota gratuita diaria de Workers AI (se reinicia a las 00:00 UTC)
+RESERVA_NEURONAS = 200         # margen de seguridad para no rozar el límite
+PASOS_IMAGEN = 4               # FLUX schnell: 4 por defecto, máximo 8
+TILES_ESTIMADOS = 4            # estimación conservadora: 1024x1024 = 4 teselas de 512x512
+NEURONAS_POR_TESELA = 4.80     # tarifa publicada por Cloudflare para flux-1-schnell
+NEURONAS_POR_PASO = 9.60
+PAUSA_ENTRE_IMAGENES = 1       # segundos (el límite de Cloudflare es de 720 peticiones/min)
+ARCHIVO_PRESUPUESTO = DIRECTORIO_SALIDA / "cloudflare_neuronas.json"
+ARCHIVO_PENDIENTES = DIRECTORIO_SALIDA / "imagenes_pendientes.json"
+
+ESTADO_OK = "ok"
+ESTADO_CUOTA = "cuota_agotada"
+ESTADO_AUTH = "sin_credenciales"
+ESTADO_ERROR = "error"
+MAX_ERRORES_SEGUIDOS = 3        # tras estos errores seguidos se detiene el lote y queda pendiente
 
 # Usamos qwen2.5 para todas las tareas
 llm_estructurador = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
@@ -36,34 +57,244 @@ async def generar_audio_capitulo(texto_limpio: str, ruta_salida_mp3: Path):
     print(f"🎙️ Audio generado exitosamente en: {ruta_salida_mp3}")
 
 
-def generar_imagen_pollinations(prompt_escena: str, ruta_salida_imagen: Path, max_reintentos=3):
-    """Genera y descarga una imagen usando la API gratuita de Pollinations.ai con reintentos automáticos."""
-    prompt_codificado = quote(prompt_escena)
-    url = f"https://image.pollinations.ai/prompt/{prompt_codificado}?width=1280&height=720&nologo=true"
+# ---------- Imágenes con Cloudflare Workers AI ----------
+def costo_estimado_imagen() -> float:
+    """Neuronas estimadas por imagen según la tarifa publicada (teselas 512x512 + pasos)."""
+    return TILES_ESTIMADOS * NEURONAS_POR_TESELA + PASOS_IMAGEN * NEURONAS_POR_PASO
+
+
+def cargar_presupuesto() -> dict:
+    """Contador local de neuronas del día (UTC). Se reinicia solo cuando cambia la fecha UTC."""
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    try:
+        with open(ARCHIVO_PRESUPUESTO, 'r', encoding='utf-8') as f:
+            datos = json.load(f)
+        if datos.get("fecha") == hoy:
+            return datos
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+    return {"fecha": hoy, "usadas": 0.0, "agotado": False}
+
+
+def guardar_presupuesto(presupuesto: dict):
+    ARCHIVO_PRESUPUESTO.parent.mkdir(parents=True, exist_ok=True)
+    with open(ARCHIVO_PRESUPUESTO, 'w', encoding='utf-8') as f:
+        json.dump(presupuesto, f, indent=2)
+
+
+def cargar_pendientes() -> list:
+    try:
+        with open(ARCHIVO_PENDIENTES, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def guardar_pendientes(pendientes: list):
+    ARCHIVO_PENDIENTES.parent.mkdir(parents=True, exist_ok=True)
+    with open(ARCHIVO_PENDIENTES, 'w', encoding='utf-8') as f:
+        json.dump(pendientes, f, ensure_ascii=False, indent=2)
+
+
+def registrar_pendientes(nuevos: list):
+    """Agrega imágenes pendientes al archivo, sin duplicar por ruta de salida."""
+    por_ruta = {item["ruta"]: item for item in cargar_pendientes()}
+    for item in nuevos:
+        por_ruta[item["ruta"]] = item
+    guardar_pendientes(list(por_ruta.values()))
+
+
+def extraer_error_cloudflare(respuesta):
+    """Devuelve (codigo, mensaje) del cuerpo de error de Cloudflare."""
+    try:
+        errores = respuesta.json().get("errors") or []
+        if errores:
+            return errores[0].get("code"), str(errores[0].get("message", ""))
+    except (ValueError, AttributeError):
+        pass
+    return None, respuesta.text[:200]
+
+
+def extraer_bytes_imagen(respuesta):
+    """
+    La REST de Workers AI suele devolver JSON con la imagen en base64 (result.image),
+    pero se acepta también una respuesta binaria directa (image/*).
+    """
+    if respuesta.headers.get("Content-Type", "").startswith("image/"):
+        return respuesta.content
+    try:
+        datos = respuesta.json()
+    except ValueError:
+        return None
+    resultado = datos.get("result", datos) if isinstance(datos, dict) else None
+    imagen_b64 = resultado.get("image") if isinstance(resultado, dict) else None
+    if not imagen_b64:
+        return None
+    if imagen_b64.startswith("data:"):
+        imagen_b64 = imagen_b64.split(",", 1)[1]
+    try:
+        return base64.b64decode(imagen_b64)
+    except Exception:
+        return None
+
+
+def generar_imagen_cloudflare(prompt_escena: str, ruta_salida_imagen: Path, max_reintentos=3) -> str:
+    """
+    Genera una imagen con FLUX.1 schnell en Cloudflare Workers AI y la guarda en disco.
+    No lanza excepciones por cuota ni por credenciales: devuelve un estado (ESTADO_*)
+    para que el flujo continúe y la imagen quede pendiente.
+    """
+    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+    api_token = os.getenv("CLOUDFLARE_API_TOKEN")
+    if not account_id or not api_token:
+        print("🔑 Faltan CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN en el .env. La imagen queda pendiente.")
+        return ESTADO_AUTH
+
+    presupuesto = cargar_presupuesto()
+    costo = costo_estimado_imagen()
+    if presupuesto["agotado"] or presupuesto["usadas"] + costo > LIMITE_NEURONAS_DIA - RESERVA_NEURONAS:
+        print("⛔ Cuota diaria de Cloudflare agotada (o por agotarse). La imagen queda pendiente hasta el reinicio (00:00 UTC).")
+        return ESTADO_CUOTA
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{MODELO_IMAGEN}"
+    headers = {"Authorization": f"Bearer {api_token}"}
+    payload = {"prompt": prompt_escena[:2048], "steps": PASOS_IMAGEN}
 
     for intento in range(1, max_reintentos + 1):
+        print(f"🎨 [Intento {intento}/{max_reintentos}] Generando: {prompt_escena[:50]}...")
         try:
-            print(f"🎨 [Intento {intento}/{max_reintentos}] Generando: {prompt_escena[:50]}...")
-            respuesta = requests.get(url, timeout=60)
-
-            if respuesta.status_code == 200:
-                with open(ruta_salida_imagen, 'wb') as f:
-                    f.write(respuesta.content)
-                print(f"✅ ¡Guardada con éxito en: {ruta_salida_imagen}!")
-                return True
-            else:
-                print(f"⚠️ Servidor ocupado (Código HTTP {respuesta.status_code}).")
-        except Exception as e:
+            respuesta = requests.post(url, headers=headers, json=payload, timeout=90)
+        except requests.RequestException as e:
             print(f"❌ Error de conexión: {e}")
+            respuesta = None
 
-        # Espera progresiva antes del siguiente intento
+        if respuesta is not None:
+            if respuesta.status_code == 200:
+                imagen = extraer_bytes_imagen(respuesta)
+                if imagen:
+                    ruta_salida_imagen.parent.mkdir(parents=True, exist_ok=True)
+                    with open(ruta_salida_imagen, 'wb') as f:
+                        f.write(imagen)
+                    presupuesto["usadas"] += costo
+                    guardar_presupuesto(presupuesto)
+                    print(f"✅ Guardada en: {ruta_salida_imagen} (~{presupuesto['usadas']:.0f}/{LIMITE_NEURONAS_DIA} neuronas hoy)")
+                    return ESTADO_OK
+                print("⚠️ La respuesta no contenía una imagen válida.")
+            else:
+                codigo, mensaje = extraer_error_cloudflare(respuesta)
+                # 3036 (HTTP 429): se agotó la asignación gratuita diaria; reintentar no sirve
+                if respuesta.status_code == 429 and (codigo == 3036 or "daily free allocation" in mensaje.lower()):
+                    presupuesto["agotado"] = True
+                    guardar_presupuesto(presupuesto)
+                    print("⛔ Cloudflare informa que se agotó la cuota gratuita diaria. Se reinicia a las 00:00 UTC.")
+                    return ESTADO_CUOTA
+                if respuesta.status_code in (401, 403):
+                    print(f"🔑 Cloudflare rechazó las credenciales (HTTP {respuesta.status_code}, código {codigo}): {mensaje}")
+                    return ESTADO_AUTH
+                propiedad = re.search(r"properties '/(\w+)'", mensaje)
+                if (respuesta.status_code == 400 and propiedad
+                        and propiedad.group(1) in payload and propiedad.group(1) != "prompt"):
+                    rechazada = propiedad.group(1)
+                    payload.pop(rechazada)
+                    print(f"ℹ️ Cloudflare no acepta el parámetro '{rechazada}'; se reintenta sin él.")
+                    continue
+                if respuesta.status_code in (408, 429) or respuesta.status_code >= 500:
+                    print(f"⚠️ Servicio ocupado (HTTP {respuesta.status_code}, código {codigo}).")
+                else:
+                    print(f"❌ Error no recuperable (HTTP {respuesta.status_code}, código {codigo}): {mensaje}")
+                    return ESTADO_ERROR
+
         if intento < max_reintentos:
-            tiempo_espera = intento * 5
-            print(f"🔄 Reintentando en {tiempo_espera} segundos...")
-            time.sleep(tiempo_espera)
+            espera = intento * 5
+            print(f"🔄 Reintentando en {espera} segundos...")
+            time.sleep(espera)
 
-    print(f"❌ No se pudo descargar esta escena tras {max_reintentos} intentos. Saltando...")
-    return False
+    print(f"❌ No se pudo generar esta escena tras {max_reintentos} intentos.")
+    return ESTADO_ERROR
+
+
+def procesar_imagenes(items: list) -> list:
+    """
+    Genera las imágenes de la lista [{capitulo, escena, prompt, ruta}].
+    Devuelve las que quedaron pendientes. Si se agota la cuota o fallan las credenciales,
+    deja de llamar a la API y deja el resto como pendiente (sin errores).
+    """
+    pendientes = []
+    detenido = False
+    errores_seguidos = 0
+    for item in items:
+        ruta = Path(item["ruta"])
+        if ruta.exists():
+            continue
+        if detenido:
+            pendientes.append(item)
+            continue
+
+        estado = generar_imagen_cloudflare(item["prompt"], ruta)
+        if estado == ESTADO_OK:
+            errores_seguidos = 0
+            time.sleep(PAUSA_ENTRE_IMAGENES)
+        else:
+            pendientes.append(item)
+            if estado in (ESTADO_CUOTA, ESTADO_AUTH):
+                detenido = True
+            else:
+                errores_seguidos += 1
+                if errores_seguidos >= MAX_ERRORES_SEGUIDOS:
+                    print(f"⛔ {errores_seguidos} errores seguidos: se detiene el lote. Lo que falta queda pendiente.")
+                    detenido = True
+    return pendientes
+
+
+def generar_imagenes_del_storyboard(numero, storyboard, directorio_imagenes: Path):
+    """Convierte el storyboard del capítulo en imágenes; lo que no se pueda hacer hoy queda pendiente."""
+    lista_escenas = extraer_json_lista(storyboard)
+    items = []
+    for escena in lista_escenas:
+        num_escena = escena.get("numero_escena")
+        prompt_img = escena.get("prompt_ingles")
+        if prompt_img and num_escena:
+            items.append({
+                "capitulo": numero,
+                "escena": num_escena,
+                "prompt": prompt_img,
+                "ruta": str(directorio_imagenes / f"escena_{num_escena}.jpg"),
+            })
+
+    restantes = procesar_imagenes(items)
+    if restantes:
+        registrar_pendientes(restantes)
+        print(f"🕒 {len(restantes)} imagen(es) del capítulo {numero} quedaron pendientes "
+              f"(se completarán en la próxima ejecución o con: python main.py --solo-imagenes).")
+    else:
+        print(f"\n✨ ¡Todas las imágenes del capítulo {numero} fueron generadas!")
+
+
+def reintentar_imagenes_pendientes():
+    """Intenta completar imágenes pendientes de ejecuciones anteriores."""
+    pendientes = cargar_pendientes()
+    if not pendientes:
+        return
+    print(f"\n🔁 Hay {len(pendientes)} imagen(es) pendiente(s) de ejecuciones anteriores. Intentando completarlas...")
+    restantes = procesar_imagenes(pendientes)
+    guardar_pendientes(restantes)
+    if restantes:
+        print(f"🕒 Siguen pendientes {len(restantes)} imagen(es).")
+    else:
+        print("✅ Todas las imágenes pendientes fueron completadas.")
+
+
+def mostrar_estado_cloudflare():
+    """Resumen del consumo estimado de neuronas del día y de las credenciales."""
+    presupuesto = cargar_presupuesto()
+    disponibles = max(0.0, LIMITE_NEURONAS_DIA - RESERVA_NEURONAS - presupuesto["usadas"])
+    capacidad = int(disponibles // costo_estimado_imagen())
+    print(f"☁️ Cloudflare Workers AI: ~{presupuesto['usadas']:.0f}/{LIMITE_NEURONAS_DIA} neuronas estimadas hoy (UTC); "
+          f"capacidad restante ≈ {capacidad} imágenes (~{costo_estimado_imagen():.0f} neuronas c/u).")
+    if presupuesto["agotado"]:
+        print("⚠️ La cuota de hoy ya se marcó como agotada; las imágenes quedarán pendientes hasta las 00:00 UTC.")
+    if not os.getenv("CLOUDFLARE_ACCOUNT_ID") or not os.getenv("CLOUDFLARE_API_TOKEN"):
+        print("⚠️ Faltan CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN en el .env: las imágenes quedarán pendientes.")
 
 
 def cargar_yaml(ruta_archivo):
@@ -277,28 +508,12 @@ def guardar_entregables(numero, capitulo, storyboard):
     except Exception as e:
         print(f"⚠️ No se pudo generar el audio del capítulo {numero}: {e}")
 
-    # Imágenes con Pollinations.ai (con reintentos y pausas)
-    print("🖼️ Procesando storyboard y descargando imágenes de las escenas...")
+    # Imágenes con Cloudflare Workers AI (con control de cuota diaria)
+    print("🖼️ Procesando storyboard y generando imágenes de las escenas...")
     try:
-        lista_escenas = extraer_json_lista(storyboard)
-
-        for i, escena in enumerate(lista_escenas, start=1):
-            num_escena = escena.get("numero_escena")
-            prompt_img = escena.get("prompt_ingles")
-
-            if prompt_img and num_escena:
-                ruta_img_salida = directorio_imagenes / f"escena_{num_escena}.jpg"
-                generar_imagen_pollinations(prompt_img, ruta_img_salida)
-
-                # Pausa entre peticiones para cuidar el servidor gratuito
-                if i < len(lista_escenas):
-                    print("⏳ Pausa de cortesía de 5 segundos para la siguiente escena...\n")
-                    time.sleep(5)
-
-        print(f"\n✨ ¡Todas las imágenes del capítulo {numero} fueron procesadas!")
-
+        generar_imagenes_del_storyboard(numero, storyboard, directorio_imagenes)
     except Exception as e:
-        print(f"⚠️ Hubo un error al parsear el JSON del storyboard para las imágenes: {e}")
+        print(f"⚠️ No se pudieron procesar las imágenes del capítulo {numero}: {e}")
 
     return ruta_md, ruta_mp3, ruta_json, directorio_imagenes
 
@@ -314,11 +529,19 @@ def guardar_resumen(numero, resumen):
 
 # ---------- Orquestador ----------
 def main():
+    # Modo auxiliar: solo completar imágenes pendientes (sin correr los agentes)
+    if "--solo-imagenes" in sys.argv:
+        mostrar_estado_cloudflare()
+        reintentar_imagenes_pendientes()
+        return
+
     metadatos = cargar_metadatos(RUTA_METADATOS)
     # JSON legible en lugar del repr de un dict de Python
     metadatos_txt = json.dumps(metadatos, ensure_ascii=False, indent=2)
     min_cap, max_cap = leer_rango_capitulos(metadatos)
     print(f"📚 Antología: mínimo {min_cap} y máximo {max_cap} capítulos.")
+    mostrar_estado_cloudflare()
+    reintentar_imagenes_pendientes()
 
     print("Cargando configuraciones YAML...")
     config_agentes = cargar_yaml('config/agentes.yaml')
@@ -385,6 +608,10 @@ def main():
     print(f"\n===================================================")
     print(f"🚀 ¡PROCESO TERMINADO! Capítulos completados: {len(capitulos_completados)}")
     print(f"📂 Carpeta de salida: {DIRECTORIO_SALIDA.resolve()}")
+    pendientes_finales = cargar_pendientes()
+    if pendientes_finales:
+        print(f"🕒 Quedan {len(pendientes_finales)} imagen(es) pendientes por la cuota diaria (se reinicia a las 00:00 UTC, "
+              f"7:00 p. m. hora Colombia). Ejecuta de nuevo el script o: python main.py --solo-imagenes")
     if len(capitulos_completados) < min_cap:
         print(f"⚠️ Quedaron menos de los {min_cap} capítulos mínimos pedidos en los metadatos.")
 

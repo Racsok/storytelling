@@ -1,58 +1,51 @@
 [
     {
         "numero_escena": 1,
-        "fragmento_texto": "No sé cómo me he metido en esto. Acababa de empezar el viaje hasta la universidad cuando ya había problemas.",
-        "descripcion_visual": "Osario Oscar está sentado con su bicicleta en una calzada próxima a cruzar las vías principales, mirando un poco preocupado en dirección al tráfico que aún no ha entrado. Iluminación típica de una mañana de verano.",
+        "frammento_texto": "La lluvia caía en cascada sobre mi cabeza, refunfuñando por lo bajo mientras pedaleaba hacia la universidad.",
+        "descripcion_visual": "Oscar, un estudiante de bicicleta, patea agresivamente en medio del rainstorm. Las gotas de agua lloviznan alrededor de él creando una aureola viscosa. La ruta es urbana y caótica, con autos deteniéndose en redondas líneas blancas mientras Oscar se asoma preocupado hacia el semáforo.",
         "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "A young university student, Oscar Gacha 'Oscar', sits on his bike by the side of a busy road, looking slightly worried as he awaits traffic from a summer morning. The setting shows an urban environment with pedestrians and a few cars."
+        "prompt_ingles": "A youthful cyclist pedals through a heavy rain storm in an urban setting. Rainwater splatters off his helmet, creating droplets around him. Cars around him stop at yellow traffic lights as he glances nervously over his shoulder to check on an upcoming red light."
     },
     {
         "numero_escena": 2,
-        "fragmento_texto": "Entonces, justo antes de empujar el pie hacia la marcha rápida hacia el tráfico, noté que en la avenida de al lado estaba hablando alguien.",
-        "descripcion_visual": "Oscar is standing next to his bike, facing the street. A passerby with visible items and an exaggerated accent is approaching Oscar and talking, blocking some of the view into the street ahead. Overcast sky and early morning light suggest an urban area in summer.",
-        "personajes_en_escena": ["Oscar", "Passerby"],
-        "prompt_ingles": "A focused university student named Oscar standing next to his bike on a bustling city street when a person with a distinctive accent approaches him, blocking the view into the approaching traffic. They are in an urban setting during early morning summer."
+        "fragmento_texto": "¡plac! OTRO objeto inusual se deslizaba sobre la ciclorruta, esta vez una bicicleta abandonada. Mis frenos chirriaron al esquivarla justo a tiempo para no tropezar.",
+        "descripcion_visual": "Oscar brusqueta su bicicleta al girar de lado y evitar un montículo rojo metálico en el camino sobre la ciclorruta. Lluvia y sombreado, el alcalde y su burro observan algo confundidos del costado.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "A cyclist suddenly swerves to dodge a red metal bicycle on the bike lane. Rainy day with dim lighting, with an oversized mayor and his pet donkey in the background."
     },
     {
         "numero_escena": 3,
-        "fragmento_texto": "—¿Señor? —dijo con un marcado acento extranjero, parándose frente a mi bicicleta.",
-        "descripcion_visual": "Oscar is holding the handlebars while the foreign passerby stands in front of his bike. Background traffic starts to build up with cars and trucks approaching. Muted colors and slightly grainy texture give an overcast, summer morning atmosphere.",
-        "personajes_en_escena": ["Oscar", "Passerby"],
-        "prompt_ingles": "Oscar holding his bike while a person with an accent stops in front of him on a city street. The background shows accumulated traffic as the morning progresses, during a summer day."
+        "fragmento_texto": "El burro se puso nervioso bajo la presión de la caquita y la lluvia, moviéndose incómodo hasta casi subir a la acera, poniendo a Oscar en un verdadero aprieto.",
+        "descripcion_visual": "Oscar mira alrededor, el burro se agita nerviosamente en la ciclorruta, cerca de una acera donde los pasos empiezan a desplazarse hacia atrás para evitarlo. El Alcalde parece perder su equilibrio y está perplejo con el tráfico.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "A cyclist tries to navigate around an agitated donkey on a rainy urban bike lane, as the donkey attempts to move towards the sidewalk. The local mayor, confused and unsure of himself in the midst of traffic."
     },
     {
         "numero_escena": 4,
-        "fragmento_texto": "—Señor, yo... estamos cerrando un recorrido turístico y le hemos visto con eso —me explicó señalando mi bicicleta.",
-        "descripcion_visual": "Oscar and the foreign man at a street intersection. The man points to the bike as cars pass by blocked by red lights. A mix of nervousness from Oscar and a hint of amusement in the man's face, both set against an urban summer morning backdrop with grey skies.",
-        "personajes_en_escena": ["Oscar", "Passerby"],
-        "prompt_ingles": "A street intersection where a foreign traveler points to Oscar’s bike while traffic is blocked by red lights. Both are standing in the middle of a busy city street with overcast, early morning summer atmosphere."
+        "fragmento_texto": "El Alcalde, confundido por los apremios del tráfico y el tiempo que tardaba en recorrer un solo metro de ciclorruta con mi vecino yendo detrás gritando desafiantemente.",
+        "descripcion_visual": "Alcalde y su burro zigzaguean entre los parapetos peatonales, Oscar observa por encima del espejo lateral y se gira con una sonrisa nerviosa. Fletch el perro está en lo alto del edificio, burlándose de la situación.",
+        "personajes_en_escena": ["Oscar", "Alcalde", "Fletch"],
+        "prompt_ingles": "A mayor and his donkey navigating through a city bike lane, zigzagging between pedestrian lanes. The mayor looks confused and annoyed by the snarling dog above him on a high-rise."
     },
     {
         "numero_escena": 5,
-        "fragmento_texto": "—¡Mire señor! —gritó con una sonrisa triunfante—. Si me permite, creo que eso podría servir para ajustar el semáforo.",
-        "descripcion_visual": "The foreign man uses Oscar's bike to get through a blocked intersection as onlookers watch in surprise. Cars pass by and the light changes with the bicyclist squeezing between two cars. Vibrant summer colors and bright lights of early morning."
-        "personajes_en_escena": ["Oscar", "Passerby", "Traffic"],
-        "prompt_ingles": "A foreign man using Oscar's bike to cleverly maneuver through a blocked intersection while several onlookers watch in surprise as traffic cars pass by. The setting is vibrant and bright with early morning summer light."
+        "fragmento_texto": "Túmbate, burro.",
+        "descripcion_visual": "Oscar grita al burro con un tono de desafío, mientras el tráfico se detiene en varios puntos. Buses y autos frenan a pocos metros del Alcalde y sus mascotas.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "The cyclist yells at the donkey to calm down, as cars and buses in the city traffic come to an abrupt stop around the mayor and his unconventional mode of transportation."
     },
     {
         "numero_escena": 6,
-        "fragmento_texto": "—Sí... ¿No quieren acercarse un poco más? —dije, viéndose el semáforo por encima del corteza de arándanos y zanahorias que llevaba en la mochila trasera. Estaban a menos de dos metros.",
-        "descripcion_visual": "Oscar is standing by his bike with onlookers in the background. A delivery van approaches him from the side while Oscar and the passenger wait for the traffic to clear, all under a busy urban setting with early summer light filtering through grey clouds.",
-        "personajes_en_escena": ["Oscar", "Passerby", "Traffic"],
-        "prompt_ingles": "Oscar standing by his bike under an urban environment with a delivery van approaching. Onlookers and traffic are present as the semaphores change, during early summer morning in a busy city."
+        "fragmento_texto": "Al alcance de la bicicleta es una placa con texto: “No vayan a ser el alcalde más inútil del siglo”. El tráfico vuelve a arrancar.",
+        "descripcion_visual": "Oscar avanza cuidando que su mochila no se caiga, mientras se acerca la placard en el pecho del Alcalde con un escrito risible, la carretera vuelve a llenarse ligeramente de vehículos.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "Closely framing the mayor and his donkey with a sign that reads 'Be not the world's most useless mayor' as cars and buses restart their journey down the city street."
     },
     {
         "numero_escena": 7,
-        "fragmento_texto": "Y entonces... ¡la luz pasó al verde! Todos corrimos, y yo logré llegar al otro lado justo cuando el transeúnte se puso a gritar con la camioneta detrás.",
-        "descripcion_visual": "Oscar and others run across the now clear intersection, with traffic and delivery vans moving in the background. The cyclist arrives just as the foreign man's voice is heard shouting excitedly. Gray skies with sun peering through."
-        "personajes_en_escena": ["Oscar", "Passerby", "Traffic"],
-        "prompt_ingles": "Oscar running to cross a suddenly clear intersection, while others are present during this moment. Traffic and delivery vans can be seen in the background as an onlooker shouts excitedly at his van."
-    },
-    {
-        "numero_escena": 8,
-        "fragmento_texto": "Ya no sentía tensión ni abrumación; ahora me siento como el salvador.",
-        "descripcion_visual": "Oscar is riding back towards the university amidst a group of bikes on an outdoor path. He gives a triumphant smile, surrounded by natural greenery and late summer afternoon light",
-        "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "Oscar riding his bike with a triumphant smile in a bike lane under late summer afterglow."
+        "fragmento_texto": "El Alcalde dio un giro inesperado, golpeó una caja que pasaba junto al borde, que se abrió como un moler de pan bajo el empujón del burro, ensuciándome una manga.",
+        "descripcion_visual": "Alcalde y burro tropiezan sobre la caja blanda que cae a ambos lados. Oscar golpea su mochila con gesto exasperado mientras los autos pasan en silencio por la interrupción del tráfico.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "A burro and mayor stumble into a dropped box, causing it to cave in. A cyclist with a backpack tries to avoid the spillage as cars pass by on the busy city street."
     }
 ]
