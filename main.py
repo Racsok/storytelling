@@ -40,13 +40,51 @@ ESTADO_OK = "ok"
 ESTADO_CUOTA = "cuota_agotada"
 ESTADO_AUTH = "sin_credenciales"
 ESTADO_ERROR = "error"
-MAX_ERRORES_SEGUIDOS = 3        # tras estos errores seguidos se detiene el lote y queda pendiente
+MAX_ERRORES_SEGUIDOS = 3  # tras estos errores seguidos se detiene el lote y queda pendiente
 
-# Usamos qwen2.5 para todas las tareas
-llm_estructurador = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
-llm_escritor = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
-llm_storyboarder = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
-llm_resumidor = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
+# ---------- Modelos LLM con respaldo ----------
+# Orden de prioridad: OpenRouter primero, luego Gemini, y por último Ollama local (100 % offline).
+# Credenciales en el .env: OPENROUTER_API_KEY, GEMINI_API_KEY
+MODELOS_RESPALDO = [
+    "openrouter/free",                 # 1. Enruta gratis entre modelos rápidos (sin tarjeta)
+    "gemini/gemini-3.5-flash-lite",    # 2. Tu clave de Gemini (menos saturado que 3.8-flash)
+    "gemini/gemini-3.8-flash",         # 3. Gemini Flash estándar
+    "ollama/qwen2.5"                   # 4. Tu modelo local (respaldo 100 % offline)
+]
+
+
+def crear_llm(nombre_modelo: str) -> LLM:
+    if nombre_modelo.startswith("ollama/"):
+        return LLM(model=nombre_modelo, base_url="http://localhost:11434")
+    if nombre_modelo.startswith("openrouter/"):
+        # CrewAI separa el proveedor del id del modelo; el id real de OpenRouter
+        # es 'openrouter/<modelo>', por lo que va como 'openrouter/openrouter/<modelo>'.
+        # (Sin num_retries: el cliente nativo de OpenRouter no acepta ese kwarg.)
+        modelo = nombre_modelo[len("openrouter/"):]
+        return LLM(model=f"openrouter/openrouter/{modelo}", max_retries=2)
+    return LLM(model=nombre_modelo, num_retries=2)
+
+
+def ejecutar_con_respaldo(agente: Agent, tarea: Task) -> str:
+    """Prueba cada modelo en orden hasta que uno responda con éxito."""
+    for nombre_modelo in MODELOS_RESPALDO:
+        if nombre_modelo.startswith("openrouter/") and not os.getenv("OPENROUTER_API_KEY"):
+            continue
+        try:
+            agente.llm = crear_llm(nombre_modelo)
+            equipo = Crew(agents=[agente], tasks=[tarea], process=Process.sequential)
+            return equipo.kickoff().raw
+        except Exception as e:
+            print(f"⚠️ {nombre_modelo} falló ({type(e).__name__}). Probando siguiente respaldo...")
+    raise RuntimeError("❌ Ningún modelo respondió.")
+
+
+# Los cuatro agentes usan OpenRouter como proveedor principal,
+# con respaldo automático en MODELOS_RESPALDO (ejecutar_con_respaldo).
+llm_estructurador = crear_llm("openrouter/free")
+llm_escritor = crear_llm("openrouter/free")
+llm_storyboarder = crear_llm("openrouter/free")
+llm_resumidor = crear_llm("openrouter/free")
 
 # ---------- Utilidades de salida (audio / imágenes) ----------
 async def generar_audio_capitulo(texto_limpio: str, ruta_salida_mp3: Path):
@@ -412,8 +450,7 @@ def fase_escaleta(numero, max_cap, metadatos_txt, contexto_previo, guionista, cf
             expected_output=cfg_tarea['expected_output'],
             agent=guionista
         )
-        equipo = Crew(agents=[guionista], tasks=[tarea], process=Process.sequential)
-        escaleta = equipo.kickoff().raw
+        escaleta = ejecutar_con_respaldo(guionista, tarea)
 
         print(f"\n================ ESCALETA CAPÍTULO {numero} ================")
         print(escaleta)
@@ -442,9 +479,8 @@ def fase_redaccion(numero, metadatos_txt, contexto_previo, escaleta, escritor, c
         f"Básate strictly en esta escaleta aprobada para escribir el texto:\n{escaleta}"
     )
     tarea = Task(description=descripcion, expected_output=cfg_tarea['expected_output'], agent=escritor)
-    equipo = Crew(agents=[escritor], tasks=[tarea], process=Process.sequential)
     print(f"Redactando el capítulo {numero}...")
-    return equipo.kickoff().raw
+    return ejecutar_con_respaldo(escritor, tarea)
 
 
 def fase_storyboard(numero, capitulo, metadatos_txt, estoryboarder, cfg_tarea) -> str:
@@ -459,9 +495,8 @@ def fase_storyboard(numero, capitulo, metadatos_txt, estoryboarder, cfg_tarea) -
         expected_output=cfg_tarea['expected_output'],
         agent=estoryboarder
     )
-    equipo = Crew(agents=[estoryboarder], tasks=[tarea], process=Process.sequential)
     print(f"Generando prompts y desglose de escenas del capítulo {numero}...")
-    return equipo.kickoff().raw
+    return ejecutar_con_respaldo(estoryboarder, tarea)
 
 
 def fase_resumen(numero, capitulo, resumen_previo, metadatos_txt, resumidor, cfg_tarea) -> str:
@@ -475,9 +510,8 @@ def fase_resumen(numero, capitulo, resumen_previo, metadatos_txt, resumidor, cfg
         f"Máximo {PALABRAS_MAX_RESUMEN} palabras en total."
     )
     tarea = Task(description=descripcion, expected_output=cfg_tarea['expected_output'], agent=resumidor)
-    equipo = Crew(agents=[resumidor], tasks=[tarea], process=Process.sequential)
     print(f"Actualizando resumen de contexto con el capítulo {numero}...")
-    return equipo.kickoff().raw.strip()
+    return ejecutar_con_respaldo(resumidor, tarea).strip()
 
 
 # ---------- Guardado de entregables ----------

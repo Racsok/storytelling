@@ -1,20 +1,14 @@
-1. LO YA NARRADO:
-- Capítulo 1: Oscar comienza su ruta diaria en tráfico.
-- Capítulo 2: Cruzando el puente, Oscar mantiene su bicicleta mientras celebran unas palabras de aliento.
-- Capítulo 3: Oscar avanza en la ciclorruta, evita perseguidores invisibles y un conductor distraído. Intenta cruzarla pero falla al dar camino a un peatón que no ve nada.
-- Capítulo 4: En medio del caos matutino, Oscar escoje entre detenerse a ayudar al Alcalde en su burro o seguir adelante.
-- Capítulo 5: Un cielo claro se torna de repente inmenso y lluvioso. Oscar encara la lluvia sin paraguas mientras su amigo Juan le mofa con un paraguas desde un auto.
+1. LO YA NARRADO  
+Cap. 1 – Puente peatonal lloviendo: Oscar sale tarde, la lluvia vuelve resbaladizas las líneas pintadas; esquiva a un señor con paraguas gigante mirando el celular y a una moto que sube en contravía; frena brusco, derrapa, queda colgado del barandal como "piñata humana"; la moto pasa sin parar; llega a la universidad raspado, mojado y con el manubrio torcido; un compañero resume: "Duro el puente hoy".
 
-2. ELEMENTOS RECURRENTES:
-- El estudiante ciclista urbano Oscar.
-- Ruta matutina con desafíos constantes de tráfico.
-- Problemas en la ciclorruta como peatones irresponsables, vecinos del vecindario que burlan a los otros.
+2. ELEMENTOS RECURRENTES  
+Oscar (protagonista, voz en off conversacional); su bici vieja ("más km que paciencia"); ruta fija: ciclorruta → puente peatonal (jefe de nivel) → universidad; lluvia/clima traicionero; llegar siempre justo de tiempo; muletilla final "Vivo para contarlo"; cierre invitando a la próxima historia.
 
-3. CONTINUIDAD Y HILOS ABIERTOS: No aplica.
+3. CONTINUIDAD Y HILOS ABIERTOS  
+No aplica (antología de anécdotas autoconclusivas).
 
-4. TONO Y VOZ: Conversacional e humorista con ironía hacia los desafíos del ciclista urbano y momentos de frustración lúdica.
+4. TONO Y VOZ  
+Juvenil, directo a cámara, humor observador y autodepreciativo; ritmo ágil con gancho inicial "in media res" y moraleja ciclista al cierre.
 
-5. EVITAR REPETIR:
-- Situaciones donde Oscar se detiene frente a problemas imprevistos.
-- Desenlaces humorísticos directos: diversificar el giro final, aunque dejar rastro a un posible desafío futuro sobre paraguas.
-- Evitar vecinos con presencia constante en situaciones similares, retomar la participación de otros personajes.
+5. EVITAR REPETIR  
+Metáfora "piñata humana"; obstáculo doble (paraguas + moto en contravía) en el mismo puente; caída/colgada del barandal; llegada empapado y raspado con comentario de compañero; pronóstico de "obras en mi calle" como gancho del siguiente capítulo.

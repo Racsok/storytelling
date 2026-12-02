@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>salida/ · Documentación técnica · Storytelling</title>
+<style>
+:root{
+  --bg:#f5f6fa;--surface:#fff;--surface-2:#f0f2f8;--text:#1b2233;--muted:#5d6880;
+  --border:#e2e6ef;--accent:#4f46e5;--accent-2:#7c3aed;--accent-soft:#eef0ff;
+  --green:#0f766e;--amber:#b45309;--red:#b91c1c;--code-bg:#0f172a;--code-text:#e2e8f0;
+  --radius:14px;--shadow:0 8px 30px rgba(24,32,64,.06);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1440px;margin:auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:18px;flex:none}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.top-nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.top-nav a{padding:8px 12px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:600}
+.top-nav a:hover{background:var(--surface-2);text-decoration:none}
+.top-nav a.active{background:var(--accent-soft);color:var(--accent)}
+.layout{max-width:1440px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;align-items:start}
+.sidebar{position:sticky;top:92px;max-height:calc(100vh - 112px);overflow:auto;padding:4px 4px 20px}
+.sidebar h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc{list-style:none;margin:0;padding:0;border-left:2px solid var(--border)}
+.toc a{display:block;padding:7px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);font-size:13.5px;font-weight:550}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent)}
+.content{min-width:0}
+.hero{background:linear-gradient(135deg,#fff,#f7f8ff);border:1px solid var(--border);border-radius:calc(var(--radius) + 6px);padding:38px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.14),transparent 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:999px}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:18px 0 12px}
+.lead{font-size:18px;color:var(--muted);max-width:780px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pill{font-size:12.5px;font-weight:650;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:6px 10px;border-radius:999px}
+section{scroll-margin-top:92px;margin-top:34px}
+h2{font-size:1.55rem;letter-spacing:-.025em;margin:0 0 14px;line-height:1.25}
+h3{font-size:1.1rem;margin:24px 0 10px}
+h4{font-size:.98rem;margin:18px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px rgba(24,32,64,.03)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.stat strong{display:block;font-size:1.35rem;letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--muted)}
+.callout{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin:16px 0;color:#2c3350}
+.callout strong{display:block;margin-bottom:4px}
+.callout.warn{border-left-color:#d97706;background:#fff8eb;color:#5c3b06}
+.callout.danger{border-left-color:#dc2626;background:#fff1f1;color:#641414}
+.callout.ok{border-left-color:#059669;background:#effcf6;color:#064e3b}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td code,p code,li code{background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:1px 5px;font-family:var(--mono);font-size:.88em}
+pre{position:relative;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:18px;overflow:auto;font-size:13.5px;line-height:1.6;margin:14px 0;border:1px solid #1e293b}
+pre code{font-family:var(--mono);background:none;border:0;padding:0;color:inherit}
+.copy-btn{position:absolute;top:10px;right:10px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;border-radius:7px;padding:5px 9px;font:600 11px var(--sans);cursor:pointer}
+.copy-btn:hover{background:#334155;color:#fff}
+.fn{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:14px 0}
+.fn h3{margin:0 0 4px;font-size:1.02rem}
+.fn h3 code{background:var(--accent-soft);color:var(--accent);border:1px solid #dfe1ff;border-radius:6px;padding:2px 7px;font-size:.95em}
+.sig{font-family:var(--mono);font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;margin:0 0 10px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.tag.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.tag.amber{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.tag.red{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.tag.blue{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.kv{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);margin:0}
+.kv dt,.kv dd{padding:11px 14px;margin:0;border-bottom:1px solid var(--border);font-size:14px}
+.kv dt{background:var(--surface-2);font-weight:650;color:var(--muted)}
+.kv dd{border-left:1px solid var(--border)}
+.kv dt:last-of-type,.kv dd:last-of-type{border-bottom:none}
+.tree{background:var(--code-bg);color:#dbeafe;border-radius:12px;padding:18px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow:auto}
+.tree .dir{color:#93c5fd;font-weight:700}
+.tree .file{color:#e2e8f0}
+.tree .note{color:#94a3b8}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+hr{border:0;border-top:1px solid var(--border);margin:30px 0}
+.footer{max-width:1440px;margin:0 auto;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{display:none}.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.header-inner{padding:0 16px}.brand small{display:none}.top-nav a{padding:7px 9px;font-size:12.5px}.layout{padding:18px 16px 60px}.hero{padding:24px}.grid-2,.grid-3{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.kv dd{border-left:0}.hero-meta{margin-top:18px}}
+@media print{.site-header,.sidebar,.copy-btn{display:none}.layout{display:block;padding:0}.hero,.card,.fn{box-shadow:none}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="main.html" aria-label="Inicio de la documentación">
+      <span class="brand-mark">S</span>
+      <span>Storytelling<small>Documentación técnica</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Secciones del proyecto">
+      <a href="main.html">main.py</a>
+      <a href="config.html">config/</a>
+      <a href="salida.html" class="active">salida/</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>En esta página</h2>
+    <ul class="toc">
+      <li><a href="#resumen">Resumen</a></li>
+      <li><a href="#estructura">Estructura</a></li>
+      <li><a href="#capitulo">Archivos por capítulo</a></li>
+      <li><a href="#texto">Capitulo_N.md</a></li>
+      <li><a href="#storyboard">Storyboard JSON</a></li>
+      <li><a href="#audio">Audio MP3</a></li>
+      <li><a href="#imagenes">Imágenes</a></li>
+      <li><a href="#resumenes">Resúmenes</a></li>
+      <li><a href="#control">Archivos de control</a></li>
+      <li><a href="#carpetas">Carpetas actuales</a></li>
+      <li><a href="#ciclo">Ciclo de vida</a></li>
+      <li><a href="#validacion">Validación</a></li>
+      <li><a href="#advertencias">Advertencias</a></li>
+    </ul>
+  </aside>
+
+  <main class="content">
+    <div class="hero">
+      <span class="eyebrow">Módulo 03 · Entregables</span>
+      <h1>salida/</h1>
+      <p class="lead">
+        Carpeta de artefactos generados por el pipeline: texto, storyboard, audio, imágenes y resúmenes de
+        continuidad. Es el resultado del trabajo de los agentes, no código fuente ni documentación.
+      </p>
+      <div class="hero-meta">
+        <span class="pill">Salida por defecto: salida/pruebas</span>
+        <span class="pill">Markdown + JSON + MP3 + JPG</span>
+        <span class="pill">5–10 escenas por capítulo</span>
+        <span class="pill">Actualizado: 30 nov 2026</span>
+      </div>
+    </div>
+
+    <section id="resumen">
+      <h2>Resumen</h2>
+      <p>
+        <code>main.py</code> escribe en <code>DIRECTORIO_SALIDA</code>, que por defecto es
+        <code>salida/pruebas</code>. Por cada capítulo <code>N</code> produce un conjunto de archivos con nombres
+        predecibles. Además mantiene dos archivos de control para la cuota de imágenes y la cola de pendientes.
+      </p>
+
+      <div class="grid-3">
+        <div class="stat"><strong>4</strong><span>carpetas de muestra actuales</span></div>
+        <div class="stat"><strong>5</strong><span>capítulos en los lotes completos</span></div>
+        <div class="stat"><strong>57,6</strong><span>neuronas estimadas por imagen</span></div>
+        <div class="stat"><strong>1024×1024</strong><span>resolución de las imágenes de muestra</span></div>
+        <div class="stat"><strong>1</strong><span>MP3 por capítulo</span></div>
+        <div class="stat"><strong>250</strong><span>palabras máx. del resumen</span></div>
+      </div>
+
+      <div class="callout">
+        <strong>Salida generada, no fuente</strong>
+        Puedes borrar o mover estos archivos sin romper el código. Lo que sí afecta la reanudación es la presencia
+        de <code>Capitulo_N.md</code> y <code>resumen_capitulo_N.md</code>: si están ambos, el capítulo se salta.
+      </div>
+    </section>
+
+    <section id="estructura">
+      <h2>Estructura</h2>
+      <p>La estructura canónica que produce el pipeline para un lote de capítulos es esta:</p>
+
+      <div class="tree"><span class="dir">salida/</span>
+└── <span class="dir">pruebas/</span>                         <span class="note"># DIRECTORIO_SALIDA por defecto</span>
+    ├── <span class="file">Capitulo_1.md</span>                  <span class="note"># texto del capítulo</span>
+    ├── <span class="file">Capitulo_1_storyboard.json</span>     <span class="note"># 5–10 escenas con prompts</span>
+    ├── <span class="file">Capitulo_1.mp3</span>                 <span class="note"># narración Edge TTS</span>
+    ├── <span class="dir">imagenes_capitulo_1/</span>
+    │   ├── <span class="file">escena_1.jpg</span>
+    │   ├── <span class="file">escena_2.jpg</span>
+    │   └── <span class="file">...</span>
+    ├── <span class="file">resumen_capitulo_1.md</span>          <span class="note"># resumen tras el capítulo 1</span>
+    ├── <span class="file">resumen_acumulado.md</span>           <span class="note"># copia del resumen vigente</span>
+    ├── <span class="file">cloudflare_neuronas.json</span>       <span class="note"># contador diario de cuota</span>
+    ├── <span class="file">imagenes_pendientes.json</span>       <span class="note"># cola de imágenes no generadas</span>
+    └── <span class="file">Capitulo_2.md, Capitulo_2...</span>  <span class="note"># se repite por capítulo</span></div>
+
+      <p>
+        Los nombres son literales y sensibles a mayúsculas: <code>Capitulo_1.md</code>, no
+        <code>capitulo_1.md</code>. La numeración empieza en <code>1</code> y no lleva ceros a la izquierda.
+      </p>
+    </section>
+
+    <section id="capitulo">
+      <h2>Archivos por capítulo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Archivo</th><th>Generado por</th><th>Contenido</th><th>Obligatorio para reanudar</th></tr></thead>
+          <tbody>
+            <tr><td><code>Capitulo_N.md</code></td><td><code>guardar_entregables()</code></td><td>Texto del capítulo en Markdown.</td><td><span class="tag green">Sí</span></td></tr>
+            <tr><td><code>Capitulo_N_storyboard.json</code></td><td><code>guardar_entregables()</code></td><td>Lista JSON de escenas y prompts.</td><td><span class="tag amber">No</span></td></tr>
+            <tr><td><code>Capitulo_N.mp3</code></td><td>Edge TTS</td><td>Narración del capítulo.</td><td><span class="tag amber">No</span></td></tr>
+            <tr><td><code>imagenes_capitulo_N/escena_M.jpg</code></td><td>Cloudflare Workers AI</td><td>Imagen de la escena M.</td><td><span class="tag amber">No</span></td></tr>
+            <tr><td><code>resumen_capitulo_N.md</code></td><td><code>guardar_resumen()</code></td><td>Resumen acumulado tras el capítulo N.</td><td><span class="tag green">Sí</span></td></tr>
+            <tr><td><code>resumen_acumulado.md</code></td><td><code>guardar_resumen()</code></td><td>Copia del resumen vigente.</td><td><span class="tag amber">No</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="texto">
+      <h2>Capitulo_N.md</h2>
+      <p>
+        Es la salida principal de la fase de redacción. Se escribe tal como lo devuelve el LLM, sin postprocesar,
+        así que puede incluir un encabezado de título, párrafos y diálogos. El texto está pensado para leerse y
+        también para convertirse a audio.
+      </p>
+
+      <pre><code># Ruta Diaria: Partida
+
+Oscar Gacha 'Oscar' estaba a punto de perder la paciencia. Era un día de esos
+que hacen que te desearas un portal descomunal para llegar de inmediato...
+
+—Mañana, mañana —masculló en tono cansado, abriendo la puerta y dejando
+entrar una ola de calor más pesada que cualquier estufa de la casa.
+
+El portón abrió con un chasquido y una muela metálica quejumbrosa...</code></pre>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0">Qué esperar</h3>
+          <ul>
+            <li>Un encabezado <code># Título</code> al inicio, si el modelo lo respeta.</li>
+            <li>Prosa continua, sin listas ni esquemas.</li>
+            <li>Diálogos con guiones largos (—).</li>
+            <li>Extensión variable; el código no la valida.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Qué no garantiza</h3>
+          <ul>
+            <li>Que alcance las 2.000 palabras pedidas.</li>
+            <li>Que no tenga errores factuales o de estilo.</li>
+            <li>Que el título sea único entre capítulos.</li>
+            <li>Que el Markdown sea perfecto.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>El MP3 se genera a partir de una versión limpia</strong>
+        Antes de narrar, <code>limpiar_markdown_para_tts()</code> elimina encabezados, negritas, enlaces, código y
+        viñetas. El <code>.md</code> conserva el formato original; el audio no lo lee.
+      </div>
+    </section>
+
+    <section id="storyboard">
+      <h2>Capitulo_N_storyboard.json</h2>
+      <p>
+        Contiene la lista de escenas que el director de arte propone para el capítulo. Se guarda como texto crudo:
+        si el modelo añade bloques de código o comentarios, el archivo puede no ser JSON estricto, aunque el parser
+        de <code>main.py</code> intenta extraer la lista del primer <code>[</code> al último <code>]</code>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><code>numero_escena</code></td><td>entero</td><td>Número de la escena; define <code>escena_M.jpg</code>.</td></tr>
+            <tr><td><code>fragmento_texto</code></td><td>string</td><td>Fragmento del capítulo que inspira la escena.</td></tr>
+            <tr><td><code>descripcion_visual</code></td><td>string</td><td>Descripción de la composición, iluminación y acción.</td></tr>
+            <tr><td><code>personajes_en_escena</code></td><td>array de strings</td><td>Personajes presentes; útil para consistencia.</td></tr>
+            <tr><td><code>prompt_ingles</code></td><td>string</td><td>Prompt en inglés que se envía a Cloudflare.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Ejemplo abreviado</h3>
+      <pre><code>[
+  {
+    "numero_escena": 1,
+    "fragmento_texto": "¡Ciclos en el Desafío Matutino!",
+    "descripcion_visual": "The early morning scene sets with overcast skies...",
+    "personajes_en_escena": ["Oscar"],
+    "prompt_ingles": "A messy bedroom with disheveled sheets and Oscar, still half-asleep..."
+  },
+  {
+    "numero_escena": 2,
+    "fragmento_texto": "Mapa virtual colgado sobre él...",
+    "descripcion_visual": "Oscar sitting by his bedside with a phone map...",
+    "personajes_en_escena": ["Oscar"],
+    "prompt_ingles": "A determined young man stands next to an overhead mobile device..."
+  }
+]</code></pre>
+
+      <div class="callout warn">
+        <strong>El esquema real puede variar</strong>
+        En los archivos de muestra se observan variantes producidas por el LLM, por ejemplo una clave
+        <code>personajes_en Escena</code> con espacio y mayúscula. El pipeline no falla por eso: para generar
+        imágenes solo lee <code>numero_escena</code> y <code>prompt_ingles</code>. Aun así, conviene revisar el JSON
+        antes de reutilizarlo en otras herramientas.
+      </div>
+
+      <h3>Cuántas escenas</h3>
+      <p>
+        La tarea pide entre 5 y 10, pero el código no valida el número. Si el modelo devuelve 3 o 12, se guardan
+        igual. Las escenas sin <code>numero_escena</code> o sin <code>prompt_ingles</code> se omiten al generar
+        imágenes.
+      </p>
+    </section>
+
+    <section id="audio">
+      <h2>Capitulo_N.mp3</h2>
+      <p>
+        Se genera con Edge TTS a partir del texto limpio. La voz está fijada en <code>generar_audio_capitulo()</code>:
+        <code>es-MX-JorgeNeural</code>. Para voz femenina, el propio código sugiere <code>es-MX-DaliaNeural</code>.
+      </p>
+
+      <dl class="kv">
+        <dt>Formato</dt><dd>MP3 generado por Edge TTS</dd>
+        <dt>Voz por defecto</dt><dd><code>es-MX-JorgeNeural</code></dd>
+        <dt>Entrada</dt><dd>Capítulo Markdown pasado por <code>limpiar_markdown_para_tts()</code></dd>
+        <dt>Duración</dt><dd>Depende de la extensión del texto; no se controla desde el código</dd>
+        <dt>Si falla</dt><dd>Se imprime una advertencia; el <code>.md</code> y el <code>.json</code> ya están guardados</dd>
+      </dl>
+
+      <div class="callout">
+        <strong>Requiere internet</strong>
+        Edge TTS es un servicio de Microsoft. Sin conexión, el MP3 no se genera, pero el resto del capítulo
+        permanece en disco.
+      </div>
+    </section>
+
+    <section id="imagenes">
+      <h2>imagenes_capitulo_N/</h2>
+      <p>
+        Un directorio por capítulo con una imagen JPEG por escena: <code>escena_1.jpg</code>,
+        <code>escena_2.jpg</code>, etc. Se generan con FLUX.1 schnell en Cloudflare Workers AI a partir de
+        <code>prompt_ingles</code>, con 4 pasos y un tamaño de 1024×1024 en las muestras.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0">Reglas de generación</h3>
+          <ul>
+            <li>Si el archivo ya existe, se salta.</li>
+            <li>El prompt se recorta a 2048 caracteres.</li>
+            <li>Se espera 1 segundo entre imágenes exitosas.</li>
+            <li>Hasta 3 intentos por imagen.</li>
+            <li>La cuota se controla antes de llamar a la API.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Qué pasa si no se generan</h3>
+          <ul>
+            <li>Se registran en <code>imagenes_pendientes.json</code>.</li>
+            <li>El lote se detiene si es cuota o credenciales.</li>
+            <li>Se detiene tras 3 errores consecutivos normales.</li>
+            <li>Se reintentan al inicio de la próxima ejecución.</li>
+            <li>También con <code>python main.py --solo-imagenes</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>No todas las escenas tienen por qué existir</strong>
+        Si la cuota se agotó a mitad de capítulo, el directorio puede contener solo algunas imágenes. Eso es
+        normal: las faltantes quedan pendientes, no corruptas.
+      </div>
+    </section>
+
+    <section id="resumenes">
+      <h2>Resúmenes de continuidad</h2>
+      <p>
+        Después de guardar el capítulo, la fase 4 actualiza el resumen acumulado. Se escriben dos archivos con el
+        mismo contenido: el histórico del capítulo y la copia vigente.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Archivo</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td><code>resumen_capitulo_N.md</code></td><td>Histórico. Es el archivo que exige la reanudación junto con <code>Capitulo_N.md</code>.</td></tr>
+            <tr><td><code>resumen_acumulado.md</code></td><td>Copia del último resumen. Se inyecta como <code>CONTEXTO PREVIO</code> en el siguiente capítulo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Estructura esperada</h3>
+      <pre><code>1. LO YA NARRADO:
+- Capítulo 1: Oscar comienza su ruta diaria en tráfico.
+- Capítulo 2: Cruzando el puente, Oscar mantiene su bicicleta...
+
+2. ELEMENTOS RECURRENTES:
+- El estudiante ciclista urbano Oscar.
+- Ruta matutina con desafíos constantes de tráfico.
+
+3. CONTINUIDAD Y HILOS ABIERTOS: No aplica.
+
+4. TONO Y VOZ: Conversacional y humorístico, con ironía hacia el ciclista urbano.
+
+5. EVITAR REPETIR:
+- Situaciones donde Oscar se detiene frente a problemas imprevistos.
+- Desenlaces humorísticos directos.</code></pre>
+
+      <p>
+        El límite de 250 palabras se indica en el prompt, pero no se valida al guardar. Un resumen más largo se
+        escribe igual y se usará como contexto, consumiendo más tokens.
+      </p>
+
+      <div class="callout">
+        <strong>El resumen es la memoria del pipeline</strong>
+        CrewAI no conserva memoria entre capítulos. La continuidad depende de este archivo: si lo borras o lo
+        editas, cambias lo que el guionista y el escritor sabrán de los capítulos anteriores.
+      </div>
+    </section>
+
+    <section id="control">
+      <h2>Archivos de control</h2>
+      <p>
+        No son entregables narrativos. Sirven para que el pipeline sea reanudable y respete la cuota gratuita de
+        Cloudflare.
+      </p>
+
+      <h3>cloudflare_neuronas.json</h3>
+      <p>Contador local de neuronas consumidas en el día UTC.</p>
+      <pre><code>{
+  "fecha": "2026-11-02",
+  "usadas": 2015.9999999999986,
+  "agotado": false
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td><code>fecha</code></td><td>string <code>YYYY-MM-DD</code></td><td>Día UTC del contador. Si cambia, el contador se reinicia a cero al cargarlo.</td></tr>
+            <tr><td><code>usadas</code></td><td>float</td><td>Neuronas estimadas acumuladas en el día.</td></tr>
+            <tr><td><code>agotado</code></td><td>bool</td><td><code>true</code> si Cloudflare informó que se agotó la asignación diaria.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Se guarda tras una imagen exitosa o cuando se marca la cuota como agotada. El reinicio es lógico: al leer
+        un archivo con otra fecha, se devuelve un contador nuevo; el archivo se sobrescribe en el siguiente
+        guardado.
+      </p>
+
+      <h3>imagenes_pendientes.json</h3>
+      <p>Cola de imágenes que no se pudieron generar. Es una lista de objetos:</p>
+      <pre><code>[
+  {
+    "capitulo": 2,
+    "escena": 3,
+    "prompt": "A busy pedestrian bridge at dawn, a young cyclist...",
+    "ruta": "salida/pruebas/imagenes_capitulo_2/escena_3.jpg"
+  }
+]</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td><code>capitulo</code></td><td>entero</td><td>Número de capítulo.</td></tr>
+            <tr><td><code>escena</code></td><td>entero</td><td>Número de escena.</td></tr>
+            <tr><td><code>prompt</code></td><td>string</td><td>Prompt en inglés para reintentar.</td></tr>
+            <tr><td><code>ruta</code></td><td>string</td><td>Ruta destino. Se usa para deduplicar y para comprobar si ya existe.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <code>registrar_pendientes()</code> deduplica por <code>ruta</code>: si la misma imagen se registra dos
+        veces, queda una sola entrada. El archivo se guarda con <code>ensure_ascii=False</code> e indentación de 2.
+      </p>
+
+      <div class="callout warn">
+        <strong>Las rutas son relativas al directorio de trabajo</strong>
+        En las muestras, <code>ruta</code> empieza por <code>salida/...</code>. Si ejecutas el script desde otra
+        carpeta, la ruta puede no resolver al archivo real. Ejecuta siempre desde la raíz del proyecto.
+      </div>
+    </section>
+
+    <section id="carpetas">
+      <h2>Carpetas actuales</h2>
+      <p>
+        El repositorio contiene varios lotes de prueba. No todos siguen la estructura canónica ni tienen los mismos
+        archivos; esta tabla refleja el estado observado al generar esta documentación.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Carpeta</th><th>Contenido observado</th><th>Notas</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>salida/pruebas1</code></td>
+              <td>1 capítulo: <code>.md</code>, <code>.mp3</code>, <code>_storyboard.json</code>; 5 de las 7 escenas del storyboard (faltan las escenas 3 y 5); <code>grabacion_funcionamiento.mp4</code>; <code>diagrama_storytelling_ia.svg</code>.</td>
+              <td>El MP4 y el SVG no los genera <code>main.py</code>; son material auxiliar/manual. No hay resúmenes.</td>
+            </tr>
+            <tr>
+              <td><code>salida/pruebas2</code></td>
+              <td>5 capítulos con <code>.md</code>, <code>.mp3</code>, <code>_storyboard.json</code>; imágenes por capítulo; resúmenes; <code>cloudflare_neuronas.json</code>; cola de pendientes vacía.</td>
+              <td>Lote completo de referencia. El contador muestra consumo de una fecha concreta.</td>
+            </tr>
+            <tr>
+              <td><code>salida/pruebas_bk</code></td>
+              <td>5 capítulos con texto, audio, storyboard e imágenes; resúmenes; archivos de control; cola de pendientes vacía.</td>
+              <td>Copia de respaldo de una ejecución anterior. Útil para comparar o recuperar.</td>
+            </tr>
+            <tr>
+              <td><code>salida/pruebas_pillitions</code></td>
+              <td>5 capítulos con texto, audio, storyboard y resúmenes; imágenes parciales (2 escenas en total).</td>
+              <td>No se observan archivos de control de Cloudflare en esta carpeta.</td>
+            </tr>
+            <tr>
+              <td><code>salida/pruebas</code></td>
+              <td>No existe en el árbol actual.</td>
+              <td>Es la ruta por defecto del código. Al ejecutar <code>main.py</code>, se creará automáticamente.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout danger">
+        <strong>Ojo con la carpeta por defecto</strong>
+        Aunque existan <code>pruebas1</code>, <code>pruebas2</code>, <code>pruebas_bk</code> y
+        <code>pruebas_pillitions</code>, el código no las detecta automáticamente. Si ejecutas sin cambiar
+        <code>DIRECTORIO_SALIDA</code>, trabajará sobre <code>salida/pruebas</code> y empezará desde el capítulo 1.
+      </div>
+    </section>
+
+    <section id="ciclo">
+      <h2>Ciclo de vida de los archivos</h2>
+      <ol>
+        <li><strong>Inicio de ejecución:</strong> se muestra el estado de Cloudflare y se reintentan las imágenes pendientes.</li>
+        <li><strong>Capítulo nuevo:</strong> se genera la escaleta, se aprueba, se redacta y se crea el storyboard.</li>
+        <li><strong>Guardado:</strong> se escriben <code>.md</code> y <code>.json</code>; luego se intenta el <code>.mp3</code> y las imágenes.</li>
+        <li><strong>Resumen:</strong> se actualiza el resumen acumulado y se guardan los dos archivos de resumen.</li>
+        <li><strong>Pendientes:</strong> si faltan imágenes, se registran para la próxima ejecución.</li>
+        <li><strong>Próxima ejecución:</strong> los capítulos con texto y resumen se saltan; las imágenes pendientes se reintentan.</li>
+        <li><strong>Reinicio de cuota:</strong> a las 00:00 UTC, el contador local se reinicia al cambiar la fecha.</li>
+      </ol>
+
+      <h3>Reanudación</h3>
+      <pre><code>if REANUDAR and ruta_md.exists() and ruta_resumen.exists():
+    resumen_acumulado = ruta_resumen.read_text(encoding='utf-8')
+    capitulos_completados.append(numero)
+    continue</code></pre>
+      <p>
+        Si falta cualquiera de los dos archivos, el capítulo se regenera. Si solo faltan imágenes, el capítulo no
+        se regenera: las imágenes se reintentan desde la cola.
+      </p>
+
+      <h3>Modo solo imágenes</h3>
+      <pre><code>python main.py --solo-imagenes</code></pre>
+      <p>
+        No ejecuta agentes ni reescribe texto. Solo muestra el estado de la cuota y procesa
+        <code>imagenes_pendientes.json</code>. Las imágenes que ya existen en disco se saltan.
+      </p>
+    </section>
+
+    <section id="validacion">
+      <h2>Validación rápida</h2>
+      <p>Comandos útiles para revisar un lote sin abrir cada archivo:</p>
+
+      <pre><code># Ver la estructura de un lote
+find salida/pruebas2 -maxdepth 2 -type f | sort
+
+# Contar escenas del storyboard
+jq 'length' salida/pruebas2/Capitulo_1_storyboard.json
+
+# Ver los números de escena
+jq -r '.[].numero_escena' salida/pruebas2/Capitulo_1_storyboard.json
+
+# Validar que el JSON sea estricto
+python -m json.tool salida/pruebas2/Capitulo_1_storyboard.json &gt; /dev/null
+
+# Ver dimensiones y tipo de una imagen
+file salida/pruebas2/imagenes_capitulo_1/escena_1.jpg
+
+# Ver duración del audio
+ffprobe -v error -show_entries format=duration \
+  -of default=noprint_wrappers=1:nokey=1 \
+  salida/pruebas2/Capitulo_1.mp3
+
+# Contar palabras del capítulo
+wc -w salida/pruebas2/Capitulo_1.md</code></pre>
+
+      <div class="callout">
+        <strong>Qué revisar antes de publicar</strong>
+        Coherencia del texto, que el resumen no contradiga lo narrado, que el storyboard tenga entre 5 y 10 escenas,
+        que las imágenes correspondan a las escenas y que el audio no tenga símbolos leídos por error.
+      </div>
+    </section>
+
+    <section id="advertencias">
+      <h2>Advertencias</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0">Privacidad y git</h3>
+          <ul>
+            <li>Los textos pueden contener contenido personal o narrativo tuyo.</li>
+            <li>El <code>.gitignore</code> actual solo excluye <code>.env</code> y <code>.venv*</code>.</li>
+            <li><code>salida/</code> no está ignorada: revisa antes de hacer commit.</li>
+            <li>No publiques capturas con credenciales o rutas privadas.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Integridad de los datos</h3>
+          <ul>
+            <li>No edites <code>cloudflare_neuronas.json</code> a mano salvo que sepas lo que haces.</li>
+            <li>Si borras un resumen, el capítulo se regenerará.</li>
+            <li>Si mueves una imagen, la cola de pendientes puede duplicarla.</li>
+            <li>Los archivos manuales (MP4, SVG) no forman parte del pipeline.</li>
+            <li>El vídeo final no se ensambla automáticamente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <strong>No hay control de versiones de la salida</strong>
+        El pipeline sobrescribe <code>Capitulo_N.md</code> y <code>Capitulo_N_storyboard.json</code> si vuelve a
+        procesar el mismo capítulo. Para conservar una versión, copia la carpeta del lote antes de regenerar.
+      </div>
+
+      <p style="margin-top:18px">
+        Vuelve a <a href="main.html">main.py</a> para revisar el flujo que produce estos archivos, o a
+        <a href="config.html">config/</a> para entender los agentes y tareas.
+      </p>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  Documentación técnica de Storytelling · <code>salida/</code> · Generada el 30 de noviembre de 2026.
+  Esta página describe el código actual; no forma parte de <code>entregables/</code>.
+</footer>
+
+<script>
+document.querySelectorAll('pre').forEach(function(pre){
+  var btn=document.createElement('button');
+  btn.className='copy-btn';
+  btn.type='button';
+  btn.textContent='Copiar';
+  btn.addEventListener('click',function(){
+    var text=pre.querySelector('code')?pre.querySelector('code').innerText:pre.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent='Copiado';
+      setTimeout(function(){btn.textContent='Copiar';},1400);
+    }).catch(function(){btn.textContent='Error';});
+  });
+  pre.appendChild(btn);
+});
+
+var links=Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+if('IntersectionObserver' in window){
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+entry.target.id);});
+      }
+    });
+  },{rootMargin:'-20% 0px -70% 0px',threshold:0});
+  sections.forEach(function(s){observer.observe(s);});
+}
+</script>
+</body>
+</html>

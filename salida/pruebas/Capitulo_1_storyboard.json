@@ -1,58 +1,69 @@
 [
-    {
-        "numero_escena": 1,
-        "fragmento_texto": "¡Ciclos en el Desafío Matutino!",
-        "descripcion_visual": "The early morning scene sets with overcast skies and a busy city. Oscar's messy bed, with his disheveled appearance in nightclothes, is the backdrop to him waking up groggily. The light of his room is dimmed by a slightly opened curtain allowing sunlight to peep in.",
-        "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "A messy bedroom with disheveled sheets and Oscar, still half-asleep in night clothes, yawning widely as the morning light struggles through an open window. The room is dimly lit."
-    },
-    {
-        "numero_escena": 2,
-        "fragmento_texto": "Mapa virtual colgado sobre él, marcando su ruta habitual.",
-        "descripcion_visual": "Oscar sitting by his bedside with a phone map hanging above him pointing towards the university. Desperation and determination visible on his face as he plans out his route to beat traffic.",
-        "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "A determined young man stands next to an overhead mobile device showing a route towards his university, looking at it with intense focus."
-    },
-    {
-        "numero_escena": 3,
-        "fragmento_texto": "El puente peatonal lo saluda abiertamente; ya se ha convertido en parte de su jornada matutina.",
-        "descripcion_visual": "A pedestrian bridge surrounded by the fog of early morning with rain. Oscar running towards it, his steps looking urgent and full of tension.",
-        "personajes_en Escena": ["Oscar"],
-        "prompt_ingles": "A busy pedestrians' bridge in a foggy morning rainy weather. A young man dressed for biking but in night clothes is rushing to get there."
-    },
-    {
-        "numero_escena": 4,
-        "fragmento_texto": "Un grupo de niños ha acampado justamente en la mitad del puente.",
-        "descripcion_visual": "Bridge piers and a group of teenagers sitting around in the middle with Oscar on his bike, preparing to cross. His face showing a mix of frustration, determination and humor.",
-        "personajes_en_escena": ["Oscar", "Teenagers"],
-        "prompt_ingles": "A busy bridge filled with teenagers playing at its center. An anxious young man in bike gear stands slightly behind them on his bike ready to proceed."
-    },
-    {
-        "numero_escena": 5,
-        "fragmento_texto": "Se asombrará después a ver los ojos abiertos de un peatón, con dos niños sonrientes detrás y Oscar, estirado y solitario en la piedra.",
-        "descripcion_visual": "After a close call with children in the middle of the bridge. Adults and children standing around in amazement watching an adult sprawled out on the pavement, clutching onto his belongings.",
-        "personajes_en_escena": ["Oscar", "Adults", "Children"],
-        "prompt_ingles": "An incident happened in a busy city bridge. After a close call with children, an adult sprawls on the ground clutching their possessions as adults and kids watch dumbfounded."
-    },
-    {
-        "numero_escena": 6,
-        "fragmento_texto": "Con los dedos tamborileando sobre el pavimento, Oscar responde con una sonrisa tristeza.",
-        "descripcion_visual": "A young man in a drenched outfit resting on the pavement with his fingers rhythmically tapping the ground. He looks at the crowd with a sad and hopeful smile.",
-        "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "A young dripping wet person sitting on the pavement, hands tapping rhythmically. A sad yet hopeful look is in their face."
-    },
-    {
-        "numero_escena": 7,
-        "fragmento_texto": "Un puente y el paseo por avenida principal.",
-        "descripcion_visual": "Oscar walking his bike away from the bridge, with city blocks filled with busy intersections and streets. The morning light is gradually brightening up the surroundings.",
-        "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "A cyclist walking their bike through a bustling urban intersection at dawn."
-    },
-    {
-        "numero_escena": 8,
-        "fragmento_texto": "Finalmente, Oscar llega intacto pero aún con cicatrices visibles en el camino.",
-        "descripcion_visual": "Oscar entering the university campus with his coffee in hand. The campus is bustling with students, buildings are old yet full of life. A sense of accomplishment as he leaves campus for the day.",
-        "personajes_en_escena": ["Oscar"],
-        "prompt_ingles": "A young man carrying a cup of coffee walking through the lively entrance of a university, filled with new students and staff."
-    }
+  {
+    "numero_escena": 1,
+    "fragmento_texto": "Llegue tarde. Siempre llego tarde. Salí de casa con sueño, prisa y optimismo injustificado. Me subí al sillín y empecé a pedalear por una ciclorruta larga, bordeada de árboles, casi vacía, sintiéndome protagonista de un comercial de vida saludable. Ingenuo.",
+    "descripcion_visual": Oscar sale de casa bajo un cielo gris indefinido, monta su bicicleta usada y pedalea por una ciclorruta bordeada de árboles vacía al amanecer, sintiéndose como protagonista de un comercial de vida saludable.",
+    "personajes_en_escena": [
+      "Oscar Gacha"
+    ],
+    "prompt_ingles": "Cinematic wide shot of a young university student named Oscar Gacha with dark messy hair, wearing a grey hoodie, blue jeans, sneakers and a backpack, riding a worn city bicycle on a tree-lined urban bike lane early morning. Grey overcast sky, soft diffused light, empty pavement, desaturated green trees, urban background, slight comedic tone, 35mm film style, muted color palette with grey and soft green, no text, no logos, no brands, photorealistic illustration."
+  },
+  {
+    "numero_escena": 2,
+    "fragmento_texto": "El puente peatonal es el jefe de nivel. Subí la rampa con las piernas pidiendo clemencia. Al llegar a lo alto empezaron a caer las primeras gotas. A la mitad del puente, el piso de la ciclorruta se volvió una pista de patinaje traicionera con las líneas amarillas convertidas en mantequilla.",
+    "descripcion_visual": Oscar sube la rampa del puente peatonal elevado, caen las primeras gotas de lluvia, las líneas amarillas de la ciclorruta están mojadas y resbaladizas, ambiente tenso y absurdo.",
+    "personajes_en_escena": [
+      "Oscar Gacha"
+    ],
+    "prompt_ingles": "Medium shot of Oscar Gacha, young man with dark messy hair, grey hoodie, blue jeans, sneakers and backpack, pushing his worn city bicycle up the ramp of a tall urban pedestrian bridge. First light raindrops falling, wet yellow painted lines on the bike lane becoming slippery, grey concrete structure, avenue with blurred cars below, overcast sky, moody lighting, cinematic urban atmosphere, desaturated palette with yellow accents, no text, no logos, no brands, photorealistic illustration."
+  },
+  {
+    "numero_escena": 3,
+    "fragmento_texto": "Apareció un señor con un paraguas gigante de golf mirando el celular, caminando por mitad de la ciclorruta. Grité permiso, no se inmutó. Frené, la bicicleta derrapó y me quedé a un palmo de él, oliendo su café.",
+    "descripcion_visual": En medio del puente mojado, Oscar frena de emergencia a centímetros de un señor distraído con un paraguas gigante de golf, ambos en la ciclorruta, el señor mirando el celular, tensión cómica.",
+    "personajes_en_escena": [
+      "Oscar Gacha",
+      "Señor con paraguas"
+    ],
+    "prompt_ingles": "Medium shot on a wet pedestrian bridge bike lane: Oscar Gacha, young man with dark messy hair, grey hoodie, blue jeans, sneakers and backpack, on a worn city bicycle braking hard, inches away from an oblivious older man holding a giant golf umbrella and looking at his smartphone. Wet grey pavement, slippery yellow lines, overcast rainy day, diffused soft light, tense comedic atmosphere, desaturated urban palette, no text, no logos, no brands, photorealistic illustration."
+  },
+  {
+    "numero_escena": 4,
+    "fragmento_texto": "Escuché el rugido de una moto subida a la ciclorruta del puente peatonal, yendo de frente en dirección contraria. Quedé atrapado entre el barandal y la moto, con el señor del paraguas aún ajeno a todo.",
+    "descripcion_visual": Una motocicleta invade la ciclorruta del puente en dirección contraria, Oscar queda atrapado entre el barandal y la moto, el señor del paraguas sigue ajeno, momento de máxima tensión.",
+    "personajes_en_escena": [
+      "Oscar Gacha",
+      "Señor con paraguas",
+      "Motociclista"
+    ],
+    "prompt_ingles": "Tense medium shot on a narrow wet pedestrian bridge: Oscar Gacha, young man with dark messy hair, grey hoodie, blue jeans, sneakers and backpack, on a worn city bicycle trapped between the bridge railing and an oncoming motorcycle riding the wrong way on the bike lane. An oblivious man with a giant golf umbrella stands nearby checking his phone. Rainy overcast day, grey concrete, blurred avenue traffic below, dramatic lighting, cinematic composition, desaturated colors, no text, no logos, no brands, photorealistic illustration."
+  },
+  {
+    "numero_escena": 5,
+    "fragmento_texto": "Giré el manubrio hacia la derecha y frené de golpe. La bicicleta se fue de lado, mi rodilla golpeó el metal y quedé colgado del barandal como Spider-Man sin traje, medio cuerpo sobre el puente y medio en el aire, una piñata humana sobre la avenida.",
+    "descripcion_visual": Oscar cae de lado con la bicicleta, rodilla contra el barandal, cuerpo colgando sobre el vacío del puente, imagen de piñata humana sobre la avenida con autos abajo.",
+    "personajes_en_escena": [
+      "Oscar Gacha"
+    ],
+    "prompt_ingles": "Dramatic medium shot of Oscar Gacha, young man with dark messy hair, grey hoodie, blue jeans, sneakers and backpack, falling sideways with his worn city bicycle, knee striking the metal railing of a high pedestrian bridge, one hand gripping the railing, body dangling over the empty space above a busy avenue with cars below, rainy overcast day, human piñata composition, moody cinematic lighting, desaturated urban palette, no text, no logos, no brands, photorealistic illustration."
+  },
+  {
+    "numero_escena": 6,
+    "fragmento_texto": "Me trepé de vuelta al puente con la elegancia de un saco de papas. El manubrio torcido, un raspón en la rodilla y el orgullo hecho pedazos. La lluvia amainó y yo respiré como si hubiera corrido un maratón.",
+    "descripcion_visual": Oscar de vuelta sobre el puente, mojado, manubrio torcido, raspón en la rodilla, bicicleta usada, lluvia amainando, aire de agotamiento y alivio absurdo.",
+    "personajes_en_escena": [
+      "Oscar Gacha"
+    ],
+    "prompt_ingles": "Medium shot of Oscar Gacha, young man with dark messy hair, grey hoodie, blue jeans, sneakers and backpack, standing on a wet pedestrian bridge after a fall, wearing a scraped knee, his worn city bicycle with a twisted handlebar beside him, rain stopping, grey overcast sky, exhausted and relieved expression, urban concrete bridge, desaturated colors with soft natural light, no text, no logos, no brands, photorealistic illustration."
+  },
+  {
+    "numero_escena": 7,
+    "fragmento_texto": "Llegué a la universidad empapado, con el pantalón mojado hasta la cintura. Aseguré la bicicleta con el candado y un compañero me miró con respeto diciéndome que el puente estuvo duro. Le respondí que no tenía ni idea.",
+    "descripcion_visual": Oscar llega empapado al parqueadero de la universidad, pantalón mojado hasta la cintura, asegura su bicicleta con un candado, un compañero lo mira con respeto, cierre humorístico.",
+    "personajes_en_escena": [
+      "Oscar Gacha",
+      "Compañero universitario"
+    ],
+    "prompt_ingles": "Medium shot at a university bike parking area: Oscar Gacha, young man with dark messy hair, grey hoodie soaked, blue jeans wet to the waist, sneakers, backpack, locking his worn city bicycle with a padlock, a university classmate standing nearby looking at him with respect, overcast day, damp pavement, university buildings in background, humorous relieved mood, desaturated urban palette, no text, no logos, no brands, photorealistic illustration."
+  }
 ]

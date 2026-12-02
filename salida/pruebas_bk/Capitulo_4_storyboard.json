@@ -1,0 +1,51 @@
+[
+    {
+        "numero_escena": 1,
+        "frammento_texto": "La lluvia caía en cascada sobre mi cabeza, refunfuñando por lo bajo mientras pedaleaba hacia la universidad.",
+        "descripcion_visual": "Oscar, un estudiante de bicicleta, patea agresivamente en medio del rainstorm. Las gotas de agua lloviznan alrededor de él creando una aureola viscosa. La ruta es urbana y caótica, con autos deteniéndose en redondas líneas blancas mientras Oscar se asoma preocupado hacia el semáforo.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A youthful cyclist pedals through a heavy rain storm in an urban setting. Rainwater splatters off his helmet, creating droplets around him. Cars around him stop at yellow traffic lights as he glances nervously over his shoulder to check on an upcoming red light."
+    },
+    {
+        "numero_escena": 2,
+        "fragmento_texto": "¡plac! OTRO objeto inusual se deslizaba sobre la ciclorruta, esta vez una bicicleta abandonada. Mis frenos chirriaron al esquivarla justo a tiempo para no tropezar.",
+        "descripcion_visual": "Oscar brusqueta su bicicleta al girar de lado y evitar un montículo rojo metálico en el camino sobre la ciclorruta. Lluvia y sombreado, el alcalde y su burro observan algo confundidos del costado.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "A cyclist suddenly swerves to dodge a red metal bicycle on the bike lane. Rainy day with dim lighting, with an oversized mayor and his pet donkey in the background."
+    },
+    {
+        "numero_escena": 3,
+        "fragmento_texto": "El burro se puso nervioso bajo la presión de la caquita y la lluvia, moviéndose incómodo hasta casi subir a la acera, poniendo a Oscar en un verdadero aprieto.",
+        "descripcion_visual": "Oscar mira alrededor, el burro se agita nerviosamente en la ciclorruta, cerca de una acera donde los pasos empiezan a desplazarse hacia atrás para evitarlo. El Alcalde parece perder su equilibrio y está perplejo con el tráfico.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "A cyclist tries to navigate around an agitated donkey on a rainy urban bike lane, as the donkey attempts to move towards the sidewalk. The local mayor, confused and unsure of himself in the midst of traffic."
+    },
+    {
+        "numero_escena": 4,
+        "fragmento_texto": "El Alcalde, confundido por los apremios del tráfico y el tiempo que tardaba en recorrer un solo metro de ciclorruta con mi vecino yendo detrás gritando desafiantemente.",
+        "descripcion_visual": "Alcalde y su burro zigzaguean entre los parapetos peatonales, Oscar observa por encima del espejo lateral y se gira con una sonrisa nerviosa. Fletch el perro está en lo alto del edificio, burlándose de la situación.",
+        "personajes_en_escena": ["Oscar", "Alcalde", "Fletch"],
+        "prompt_ingles": "A mayor and his donkey navigating through a city bike lane, zigzagging between pedestrian lanes. The mayor looks confused and annoyed by the snarling dog above him on a high-rise."
+    },
+    {
+        "numero_escena": 5,
+        "fragmento_texto": "Túmbate, burro.",
+        "descripcion_visual": "Oscar grita al burro con un tono de desafío, mientras el tráfico se detiene en varios puntos. Buses y autos frenan a pocos metros del Alcalde y sus mascotas.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "The cyclist yells at the donkey to calm down, as cars and buses in the city traffic come to an abrupt stop around the mayor and his unconventional mode of transportation."
+    },
+    {
+        "numero_escena": 6,
+        "fragmento_texto": "Al alcance de la bicicleta es una placa con texto: “No vayan a ser el alcalde más inútil del siglo”. El tráfico vuelve a arrancar.",
+        "descripcion_visual": "Oscar avanza cuidando que su mochila no se caiga, mientras se acerca la placard en el pecho del Alcalde con un escrito risible, la carretera vuelve a llenarse ligeramente de vehículos.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "Closely framing the mayor and his donkey with a sign that reads 'Be not the world's most useless mayor' as cars and buses restart their journey down the city street."
+    },
+    {
+        "numero_escena": 7,
+        "fragmento_texto": "El Alcalde dio un giro inesperado, golpeó una caja que pasaba junto al borde, que se abrió como un moler de pan bajo el empujón del burro, ensuciándome una manga.",
+        "descripcion_visual": "Alcalde y burro tropiezan sobre la caja blanda que cae a ambos lados. Oscar golpea su mochila con gesto exasperado mientras los autos pasan en silencio por la interrupción del tráfico.",
+        "personajes_en_escena": ["Oscar", "Alcalde"],
+        "prompt_ingles": "A burro and mayor stumble into a dropped box, causing it to cave in. A cyclist with a backpack tries to avoid the spillage as cars pass by on the busy city street."
+    }
+]

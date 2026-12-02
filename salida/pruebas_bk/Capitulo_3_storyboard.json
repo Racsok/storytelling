@@ -1,0 +1,44 @@
+[
+    {
+        "numero_escena": 1,
+        "fragmento_texto": "El viento chisporroteaba y jugueteaba con mi fleca mientras avanzaba en la ciclorruta.",
+        "descripcion_visual": "Close-up on the protagonist's face with disheveled hair. Oscar is sweating and looking around nervously, shoulders slightly hunched over his handlebars due to the strong wind. The background shows blurred skyscrapers and a mix of buildings, all moving past in a fast-paced manner as he rides.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "Close-up shot of a young student with messy hair, riding a bike on the city cycling path while strong winds blow his loose strands. The student seems anxious and looks around nervously as the background shows blurred skyscrapers zooming past in an urban landscape."
+    },
+    {
+        "numero_escena": 2,
+        "fragmento_texto": "Un auto con una conductor con teléfono en la oreja se desviaba de su curso. Miró por encima del teclado, buscando seguramente un texto o algo más entretenido que sentarse a trabajar.",
+        "descripcion_visual": "A medium shot of the protagonist on his bike riding towards a car on a main avenue. The car's windows are tinted, but from the reflection, we can see the driver looking distracted and fiddling with their phone. A slight smile suggests that Oscar finds this amusing.",
+        "personajes_en_escena": ["Oscar", "Driver"],
+        "prompt_ingles": "A medium shot of a young cyclist on his bike, riding towards a car driving down an avenue with tinted windows reflecting the driver looking distractedly at their phone. Oscar's face shows amusement despite being focused on the road."
+    },
+    {
+        "numero_escena": 3,
+        "fragmento_texto": "¡Ahí me tenían atrapado!",
+        "descripcion_visual": "Oscar turns his bike sharply to avoid a pedestrian walking on the wrong side of the path. The background of this scene shows buildings and a city bustling with cars, but he is focused entirely on avoiding another person.",
+        "personajes_en_escena": ["Oscar", "Pedestrian"],
+        "prompt_ingles": "Medium shot of Oscar deftly shifting his bike to avoid a pedestrian who has accidentally ventured onto the wrong side of the cycling path. Oscar's determination and slight urgency are clear, with bustling city buildings in the background."
+    },
+    {
+        "numero_escena": 4,
+        "fragmento_texto": "El sonido incesante del tráfico de la av. Poblada me envolvía como un abrazo frío y molesto cuando, a unos metros del cruce, divisé algo que parecía una bola de nieve en la parte equivocada del camino: un peatón, ¡bajando la ciclorruta!",
+        "descripcion_visual": "Long shot of Oscar riding his bike down a street with traffic and pedestrians in the background. Suddenly he notices an incoming pedestrian on the wrong side of where he should be. The scene has a sense of tension building up.",
+        "personajes_en_escena": ["Oscar", "Pedestrian"],
+        "prompt_ingles": "Long shot of Oscar riding down a busy avenue, surrounded by traffic and pedestrians, when he suddenly notices a pedestrian walking towards him from the wrong side of the path. The scene has a sense of growing tension."
+    },
+    {
+        "numero_escena": 5,
+        "fragmento_texto": "La adrenalina se me disparó para cuando ya era tarde: giré a la izquierda y al doblar la esquina, sentí que todo se detenía. Dos segundos después, el coche detrás gritaba con las ventanillas pegadas a los oídos; el peatón ni siquiera volteó.",
+        "descripcion_visual": "Oscar narrowly avoids a collision with both the pedestrian and a car that nearly hits him at the same intersection. He's sitting up straight on his bike, clearly tense, while debris around him suggests the immediate aftermath of near-misses.",
+        "personajes_en_escena": ["Oscar", "Pedestrian", "Driver"],
+        "prompt_ingles": "Close-up of Oscar sitting upright and intensely focused on avoiding a pedestrian and narrowly missing another car at an intersection. Debris in the foreground hints at the chaos just experienced."
+    },
+    {
+        "numero_escena": 6,
+        "fragmento_texto": "Con un suspiro, seguí mi camino con más presteza que la noche oscura sobre la ciudad.",
+        "descripcion_visual": "Medium shot of Oscar looking relieved and exhausted as he continues his journey. The background shows the city at dusk with lights beginning to turn on. His expression shifts from relief to exasperation as he acknowledges another close call today.",
+        "personajes_en_escena": ["Oscar"],
+        "prompt_ingles": "A medium shot of Oscar, looking relieved yet exhausted, as he continues his journey through a cityscape at dusk with lights turning on for the evening. His expression shows relief and exasperation after near-misses."
+    }
+]
