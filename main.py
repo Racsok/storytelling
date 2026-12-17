@@ -17,8 +17,11 @@ from crewai import Agent, Task, Crew, Process, LLM
 load_dotenv()
 
 # ---------- Configuración general ----------
+# Configurables por variables de entorno (útil en Docker o al cambiar de máquina).
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5")
 RUTA_METADATOS = Path("metadatos.json")
-DIRECTORIO_SALIDA = Path("salida/pruebas")
+DIRECTORIO_SALIDA = Path(os.getenv("DIRECTORIO_SALIDA", "salida/pruebas"))
 MAX_INTENTOS_ESCALETA = 5
 PALABRAS_MAX_RESUMEN = 250   # tamaño máximo del resumen acumulado (para no inflar el contexto)
 REANUDAR = True              # si ya existen Capitulo_N.md y resumen_capitulo_N.md, se salta ese capítulo
@@ -49,13 +52,13 @@ MODELOS_RESPALDO = [
     "openrouter/free",                 # 1. Enruta gratis entre modelos rápidos (sin tarjeta)
     "gemini/gemini-3.5-flash-lite",    # 2. Tu clave de Gemini (menos saturado que 3.8-flash)
     "gemini/gemini-3.8-flash",         # 3. Gemini Flash estándar
-    "ollama/qwen2.5"                   # 4. Tu modelo local (respaldo 100 % offline)
+    f"ollama/{OLLAMA_MODEL}"           # 4. Tu modelo local (respaldo 100 % offline)
 ]
 
 
 def crear_llm(nombre_modelo: str) -> LLM:
     if nombre_modelo.startswith("ollama/"):
-        return LLM(model=nombre_modelo, base_url="http://localhost:11434")
+        return LLM(model=nombre_modelo, base_url=OLLAMA_BASE_URL)
     if nombre_modelo.startswith("openrouter/"):
         # CrewAI separa el proveedor del id del modelo; el id real de OpenRouter
         # es 'openrouter/<modelo>', por lo que va como 'openrouter/openrouter/<modelo>'.
@@ -79,12 +82,14 @@ def ejecutar_con_respaldo(agente: Agent, tarea: Task) -> str:
     raise RuntimeError("❌ Ningún modelo respondió.")
 
 
-# Los cuatro agentes usan OpenRouter como proveedor principal,
-# con respaldo automático en MODELOS_RESPALDO (ejecutar_con_respaldo).
-llm_estructurador = crear_llm("openrouter/free")
-llm_escritor = crear_llm("openrouter/free")
-llm_storyboarder = crear_llm("openrouter/free")
-llm_resumidor = crear_llm("openrouter/free")
+# Los cuatro agentes usan OpenRouter como proveedor principal si hay clave;
+# si no, se inicializan directamente con Ollama para poder arrancar sin claves cloud.
+# En cada llamada se sigue aplicando MODELOS_RESPALDO (ejecutar_con_respaldo).
+MODELO_INICIAL = "openrouter/free" if os.getenv("OPENROUTER_API_KEY") else f"ollama/{OLLAMA_MODEL}"
+llm_estructurador = crear_llm(MODELO_INICIAL)
+llm_escritor = crear_llm(MODELO_INICIAL)
+llm_storyboarder = crear_llm(MODELO_INICIAL)
+llm_resumidor = crear_llm(MODELO_INICIAL)
 
 # ---------- Utilidades de salida (audio / imágenes) ----------
 async def generar_audio_capitulo(texto_limpio: str, ruta_salida_mp3: Path):

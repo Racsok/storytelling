@@ -1,6 +1,6 @@
 # Storytelling Asistido con IA
 
-Pipeline local (y gratuito en su mayor parte) para **generar historias narradas por capítulos** a partir de unos metadatos en JSON, usando **CrewAI** + **Ollama** como modelos de lenguaje, **Edge TTS** para convertir el texto en audio y **Cloudflare Workers AI** para generar las imágenes del storyboard.
+Pipeline para **generar historias narradas por capítulos** a partir de unos metadatos en JSON, usando **CrewAI** con una cadena de modelos LLM (OpenRouter → Gemini → Ollama local como respaldo offline), **Edge TTS** para convertir el texto en audio y **Cloudflare Workers AI** para generar las imágenes del storyboard.
 
 El flujo toma una idea de historia definida en `metadatos.json` y produce, por cada capítulo:
 
@@ -11,6 +11,18 @@ El flujo toma una idea de historia definida en `metadatos.json` y produce, por c
 - `resumen_capitulo_N.md` / `resumen_acumulado.md` — contexto acumulado para mantener la coherencia y evitar repetir situaciones entre capítulos.
 
 > Nota: las carpetas `entregables/` y `ultimo_entregable/` no forman parte del proyecto y quedan fuera de esta documentación.
+
+### Ejecución reproducible con Docker
+
+El proyecto incluye `Dockerfile`, `docker-compose.yml` y `.dockerignore` para ejecutarlo en cualquier máquina con Docker sin instalar Python, dependencias ni Ollama en el host. El contenedor de la aplicación se conecta a un contenedor de Ollama y descarga el modelo automáticamente.
+
+```bash
+cp .env.example .env        # rellena las claves que quieras usar (todas son opcionales)
+mkdir -p salida/pruebas
+docker compose run --rm app
+```
+
+Guía completa de Docker: **[docs/DOCKER.md](docs/DOCKER.md)**.
 
 ---
 
@@ -61,11 +73,20 @@ resumen_acumulado.md  ──► alimenta el capítulo N+1
 
 Componentes principales:
 
-- **`main.py`** — orquestador. Define los constantes globales, los clientes LLM de Ollama y el flujo completo de fases.
+- **`main.py`** — orquestador. Define las constantes globales, la cadena de modelos LLM y el flujo completo de fases.
 - **`config/agentes.yaml`** — definición de los 4 agentes (rol, objetivo, historia).
 - **`config/tareas.yaml`** — definición de las 4 tareas (descripción, salida esperada).
 - **`metadatos.json`** — "biblia" de la historia: género, tono, narrador, personajes, espacio, tiempo, conflicto, formato y extensión.
 - **CrewAI** ejecuta cada fase como un `Crew` secuencial de un solo agente.
+
+Cadena de modelos LLM (definida en `MODELOS_RESPALDO` en `main.py`):
+
+1. `openrouter/free` — OpenRouter (se omite si no hay `OPENROUTER_API_KEY`).
+2. `gemini/gemini-3.5-flash-lite` — Gemini (se omite o falla si no hay `GEMINI_API_KEY`).
+3. `gemini/gemini-3.8-flash` — Gemini Flash estándar.
+4. `ollama/<OLLAMA_MODEL>` — respaldo local 100 % offline (por defecto `ollama/qwen2.5`).
+
+Cada fase intenta los modelos en orden hasta que uno responde. Si no hay claves cloud, el pipeline usa directamente Ollama. En Docker, Ollama corre como servicio aparte y el modelo se descarga automáticamente.
 
 Los agentes son:
 
@@ -76,7 +97,7 @@ Los agentes son:
 | Director de Arte / Storyboard | `director_storyboard` | Lista JSON de escenas con prompts en inglés |
 | Editor de Continuidad | `resumidor_contexto` | Resumen acumulado (contexto del siguiente capítulo) |
 
-Reglas de negocio importantes (definidas en `Documentacion.md` y en el código):
+Reglas de negocio importantes:
 
 - **No se inicia un capítulo nuevo sin terminar el anterior.**
 - Entre capítulos se inyecta el **resumen acumulado** como `CONTEXTO PREVIO` para mantener voz y coherencia y evitar repetir situaciones, remates y chistes.
@@ -87,128 +108,138 @@ Reglas de negocio importantes (definidas en `Documentacion.md` y en el código):
 
 ## Requisitos previos
 
+### Opción recomendada: Docker
+
 | Requisito | Detalle |
 |---|---|
-| **Sistema operativo** | Linux (desarrollado y probado ahí); debería funcionar en macOS/Windows con ajustes menores. |
-| **Python** | 3.12 recomendado (hay un `.venv3.12` con 3.12.15). Otros 3.x recientes pueden funcionar si las dependencias tienen wheels. |
-| **Ollama** | Instalado y en ejecución (`http://localhost:11434`). Ver abajo. |
-| **Modelo local `qwen2.5`** | `ollama pull qwen2.5`. Si quieres usar **otro modelo local**, instálalo con Ollama y cambia la línea correspondiente en `main.py` (ver [Cambiar el modelo de lenguaje](#cambiar-el-modelo-de-lenguaje)). |
-| **Conexión a internet** | Necesaria para Edge TTS (servicio de Microsoft) y para Cloudflare Workers AI. El LLM en sí es 100 % local. |
-| **Cuenta de Cloudflare** | Opcional pero recomendada para las imágenes: Workers AI tiene una cuota gratuita diaria (ver [Cuota gratuita](#cuota-gratuita-de-imágenes-cloudflare)). Sin credenciales, las imágenes quedan "pendientes" y el resto del pipeline funciona igual. |
+| **Docker Engine + Docker Compose v2** | Probado con Docker 29 y Compose v5. En Docker Desktop para macOS/Windows también funciona con ajustes menores. |
+| **Hardware** | CPU x86_64 con ~8 GB de RAM libre recomendados para el modelo local `qwen2.5` (7B). Con GPU NVIDIA el rendimiento mejora mucho (ver `docs/DOCKER.md`). |
+| **Disco** | ~3 GB para la imagen de la app + ~5 GB para la imagen y el modelo de Ollama + espacio para las salidas. |
+| **Internet** | Necesaria la primera vez (descargar imágenes/modelo) y luego para Edge TTS y Cloudflare Workers AI. Los proveedores LLM cloud son opcionales. |
+
+### Opción local (sin Docker)
+
+| Requisito | Detalle |
+|---|---|
+| **Sistema operativo** | Linux (desarrollado y probado ahí); macOS/Windows con ajustes menores. |
+| **Python** | 3.12 recomendado. |
+| **Ollama** | Instalado y en ejecución (`http://localhost:11434`) si se usa el respaldo local. |
+| **Modelo local** | `ollama pull qwen2.5` (o el valor de `OLLAMA_MODEL`). |
+| **Cuenta de Cloudflare** | Opcional. Sin credenciales, las imágenes quedan "pendientes" y el resto del pipeline funciona igual. |
 
 ---
 
 ## Instalación
 
-### 1. Instalar Ollama y el modelo
+### Opción A — Docker (recomendada)
 
-**Linux:**
+1. Instala Docker Engine y el plugin `docker compose` (o Docker Desktop).
+2. Clona el repositorio y entra en él.
+3. Crea tu `.env` a partir de la plantilla y rellena solo las claves que vayas a usar:
 
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-```
+   ```bash
+   cp .env.example .env
+   mkdir -p salida/pruebas
+   ```
 
-**macOS / Windows:** descargar el instalador desde <https://ollama.com/download>.
+4. Ejecuta el pipeline:
 
-Luego, descarga el modelo por defecto del proyecto:
+   ```bash
+   docker compose run --rm app
+   ```
 
-```bash
-ollama pull qwen2.5
-ollama list        # verifica que qwen2.5 aparece
-```
+La primera vez Compose:
+- construye la imagen `storytelling:latest` con todas las dependencias de `requirements.txt`;
+- descarga la imagen de Ollama;
+- arranca `ollama` y ejecuta `ollama-pull` para descargar `qwen2.5` (configurable con `OLLAMA_MODEL`) en el volumen `ollama_data`;
+- arranca la app conectada a `http://ollama:11434`.
 
-> Ollama suele ejecutarse como servicio y escucha en `http://localhost:11434`. Si no responde, arráncalo con `ollama serve` en otra terminal.
+En ejecuciones posteriores la imagen y el modelo ya están en caché y el arranque es rápido.
 
-### 2. Clonar e instalar dependencias
+Detalles, comandos útiles, GPU y resolución de problemas: **[docs/DOCKER.md](docs/DOCKER.md)**.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate      # Linux/macOS
-# .venv\Scripts\activate       # Windows
+### Opción B — Local con entorno virtual
 
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+1. Instala Ollama y descarga el modelo:
 
-> `requirements.txt` es un `pip freeze` completo (CrewAI, ChromaDB, LangChain, etc.) y su instalación puede tardar varios minutos.
+   ```bash
+   curl -fsSL https://ollama.com/install.sh | sh   # Linux; macOS/Windows: instalador de ollama.com
+   ollama pull qwen2.5
+   ```
 
-### 3. Crear el archivo `.env`
+2. Crea el entorno virtual e instala dependencias:
 
-El repositorio **no** incluye `.env` (está en `.gitignore`). Créalo en la raíz con este contenido, reemplazando los valores:
+   ```bash
+   python3.12 -m venv .venv
+   source .venv/bin/activate      # Linux/macOS
+   # .venv\Scripts\activate       # Windows
 
-```dotenv
-# Cloudflare Workers AI (generación de imágenes con FLUX.1 schnell)
-CLOUDFLARE_ACCOUNT_ID=tu_account_id
-CLOUDFLARE_API_TOKEN=tu_api_token
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
-# Compatibilidad / no usados por el flujo actual de main.py
-OPENAI_API_BASE=http://localhost:11434/v1
-OPENAI_API_KEY=ollama
-GOOGLE_API_KEY=tu_google_api_key
-```
+   > `requirements.txt` es un `pip freeze` completo y su instalación puede tardar varios minutos.
 
-Solo `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` son leídos por el código (si faltan, las imágenes quedan pendientes; todo lo demás funciona).
+3. Crea el archivo `.env`:
 
-Dónde obtener las credenciales de Cloudflare:
+   ```bash
+   cp .env.example .env
+   ```
 
-1. Entra a <https://dash.cloudflare.com> → **Workers & Pages** → **AI** (Workers AI).
-2. Tu `ACCOUNT_ID` aparece en la URL del dashboard (`dash.cloudflare.com/<account_id>/...`).
-3. Crea un **API Token** en **My Profile → API Tokens** con permisos de Workers AI (o usa `Workers AI: Edit`).
+4. Verificación rápida:
 
-### 4. Verificación rápida
-
-```bash
-ollama list                     # qwen2.5 debe aparecer
-python -c "import main"         # no debe lanzar errores de importación
-```
+   ```bash
+   ollama list
+   python -c "import main"
+   ```
 
 ---
 
 ## Configuración (.env)
 
+El repositorio **no** incluye `.env` (está en `.gitignore` y en `.dockerignore`). Usa `.env.example` como plantilla. **Todas las claves son opcionales**: sin ninguna clave el pipeline puede funcionar con Ollama local, aunque sin imágenes.
+
 | Variable | Usada por | Obligatoria | Descripción |
 |---|---|---|---|
+| `OPENROUTER_API_KEY` | LLM (prioridad 1) | No | Habilita `openrouter/free`. Si falta, se omite OpenRouter. |
+| `GEMINI_API_KEY` | LLM (prioridad 2 y 3) | No | Habilita los modelos Gemini. Si falta, se pasa al respaldo local. |
 | `CLOUDFLARE_ACCOUNT_ID` | Generación de imágenes | Solo para imágenes | ID de la cuenta de Cloudflare. |
 | `CLOUDFLARE_API_TOKEN` | Generación de imágenes | Solo para imágenes | Token con permiso Workers AI. |
-| `OPENAI_API_BASE` | — | No | Compatibilidad; apunta al endpoint OpenAI-compatible de Ollama (`http://localhost:11434/v1`). |
-| `OPENAI_API_KEY` | — | No | Compatibilidad; Ollama ignora el valor (se usa `ollama` por convención). |
-| `GOOGLE_API_KEY` | — | No | Compatibilidad con dependencias de LangChain/Google; no la usa el flujo actual. |
+| `OLLAMA_BASE_URL` | Respaldo local | No | URL de Ollama. Por defecto `http://localhost:11434`. `docker-compose.yml` la fija a `http://ollama:11434`. |
+| `OLLAMA_MODEL` | Respaldo local | No | Modelo de Ollama. Por defecto `qwen2.5`. En Docker también es el modelo que descarga `ollama-pull`. |
+| `DIRECTORIO_SALIDA` | Salida | No | Carpeta de salida. Por defecto `salida/pruebas`. |
+| `OLLAMA_PORT` | Docker Compose | No | Puerto del host para el Ollama de Compose. Por defecto `11434`. |
 
-`.env` está en `.gitignore` y **nunca** debe subirse al repositorio.
+Dónde obtener las credenciales de Cloudflare:
+
+1. Entra a <https://dash.cloudflare.com> → **Workers & Pages** → **AI** (Workers AI).
+2. Tu `ACCOUNT_ID` aparece en la URL del dashboard (`dash.cloudflare.com/<account_id>/...`).
+3. Crea un **API Token** en **My Profile → API Tokens** con permisos de Workers AI.
+
+Las variables antiguas `OPENAI_API_BASE`, `OPENAI_API_KEY` y `GOOGLE_API_KEY` no las usa el flujo actual y no son necesarias.
 
 ---
 
 ## Cambiar el modelo de lenguaje
 
-El proyecto usa `qwen2.5` para **las cuatro** etapas. La elección está en `main.py`, cerca de la parte superior:
+### Ollama (respaldo local)
 
-```python
-llm_estructurador = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
-llm_escritor      = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
-llm_storyboarder  = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
-llm_resumidor     = LLM(model="ollama/qwen2.5", base_url="http://localhost:11434")
+El modelo y la URL se configuran por variables de entorno, sin tocar código:
+
+```dotenv
+OLLAMA_MODEL=qwen2.5:14b
+OLLAMA_BASE_URL=http://localhost:11434
 ```
 
-Para usar **otro modelo local servido por Ollama**:
+Con Docker, cambia `OLLAMA_MODEL` en `.env` y vuelve a lanzar `docker compose run --rm app`: el servicio `ollama-pull` descargará el nuevo modelo automáticamente en el volumen `ollama_data`.
 
-1. Instálalo: `ollama pull <modelo>` (por ejemplo `ollama pull qwen2.5:14b`, `ollama pull llama3.1`, `ollama pull mistral`).
-2. Edita las cuatro líneas en `main.py` cambiando el nombre tras el prefijo `ollama/`:
-
-   ```python
-   llm_escritor = LLM(model="ollama/qwen2.5:14b", base_url="http://localhost:11434")
-   ```
-
-   > CrewAI/LiteLLM exige el prefijo `ollama/`; sin él, el modelo no se enruta a tu instancia local.
-
-3. Si tu Ollama escucha en otro host/puerto, cambia también `base_url`.
+También puedes editar `MODELOS_RESPALDO` en `main.py` para cambiar la lista y el orden de los modelos cloud o añadir otros. CrewAI/LiteLLM exige el prefijo `ollama/` para modelos locales; `crear_llm()` lo añade solo cuando el nombre ya viene con ese prefijo en la lista.
 
 Consejos:
 
-- Modelos más grandes (p. ej. `qwen2.5:14b` o `qwen2.5:32b`) producen mejor prosa y storyboards más fiables, pero requieren más RAM/VRAM y son más lentos.
-- Si cambias a un modelo con menos capacidad de seguir formato, es más probable que el **storyboard** devuelva JSON inválido (ver [Solución de problemas](#solución-de-problemas)).
-- Puedes usar modelos distintos por etapa si lo deseas (p. ej. un modelo grande para el escritor y uno pequeño para el resumidor); basta con editar el `LLM` correspondiente.
-
-`main_bk.py` es una copia/versión anterior de `main.py` y no forma parte del flujo; puedes ignorarlo o borrarlo.
+- Modelos más grandes (`qwen2.5:14b`, `qwen2.5:32b`) producen mejor prosa pero requieren más RAM/VRAM y son más lentos.
+- Si usas un modelo con poca capacidad de seguir formato, es más probable que el storyboard devuelva JSON inválido (ver [Solución de problemas](#solución-de-problemas)).
+- Si tienes `OPENROUTER_API_KEY` o `GEMINI_API_KEY`, el flujo intentará primero esos proveedores; para forzar solo local, deja esas variables vacías en `.env`.
 
 ---
 
@@ -217,15 +248,22 @@ Consejos:
 ```
 storytelling/
 ├── main.py                  # Orquestador del pipeline (punto de entrada)
-├── main_bk.py               # Versión anterior de main.py (no se usa)
-├── metadatos.json           # Definición de la historia (la "única fuente de verdad")
-├── requirements.txt         # Dependencias (pip freeze)
-├── Documentacion.md         # Documento de diseño del flujo completo
-├── .env                     # Credenciales (NO versionado, ver .gitignore)
+├── metadatos.json           # Definición de la historia ("única fuente de verdad")
+├── requirements.txt         # Dependencias Python fijadas (pip freeze)
+├── .env.example             # Plantilla de variables de entorno (sí se versiona)
+├── .env                     # Credenciales reales (NO versionado)
 ├── .gitignore
+├── .dockerignore            # Evita hornear .env, .venv y salidas en la imagen
+├── Dockerfile               # Imagen Python 3.12 con todas las dependencias
+├── docker-compose.yml       # Servicios app + ollama + ollama-pull y volúmenes
 ├── config/
 │   ├── agentes.yaml         # Roles/objetivos/historias de los 4 agentes
 │   └── tareas.yaml          # Descripciones y salidas esperadas de las 4 tareas
+├── docs/
+│   ├── DOCKER.md            # Guía específica de Docker y reproducibilidad
+│   ├── main.html            # Documentación técnica de main.py
+│   ├── config.html          # Documentación de config/
+│   └── salida.html          # Documentación de salida/
 ├── salida/
 │   └── pruebas/             # Salida por defecto (configurable vía DIRECTORIO_SALIDA)
 │       ├── Capitulo_N.md
@@ -236,18 +274,37 @@ storytelling/
 │       ├── resumen_acumulado.md
 │       ├── cloudflare_neuronas.json   # contador local de cuota diaria
 │       └── imagenes_pendientes.json   # imágenes que no se pudieron generar
-└── README.md
+├── README.md
+└── LICENSE.md
 ```
 
 ---
 
 ## Uso
 
-### Ejecución normal
+### Con Docker (recomendado)
+
+```bash
+# Flujo completo interactivo
+docker compose run --rm app
+
+# Solo completar imágenes pendientes (sin correr los agentes)
+docker compose run --rm app --solo-imagenes
+
+# Abrir una shell dentro del contenedor de la app
+docker compose run --rm --entrypoint bash app
+```
+
+`docker compose run` conecta el teclado a la terminal, así que los `input()` funcionan con normalidad. Si usas `docker compose up`, la app queda como servicio interactivo con TTY; para reanudar una ejecución o reintentar pendientes suele ser más cómodo `docker compose run --rm app`.
+
+### En local con venv
 
 ```bash
 source .venv/bin/activate
 python main.py
+
+# Solo imágenes pendientes
+python main.py --solo-imagenes
 ```
 
 El programa es **interactivo** (usa `input()`); ejecútalo en una terminal real, no en cron ni sin TTY. Por capítulo:
@@ -265,13 +322,15 @@ El programa es **interactivo** (usa `input()`); ejecútalo en una terminal real,
 
 ### Reanudar una ejecución anterior
 
-Con `REANUDAR = True` (valor por defecto en `main.py`), si ya existen `salida/pruebas/Capitulo_N.md` **y** `resumen_capitulo_N.md`, ese capítulo se salta y su resumen se carga como contexto. Puedes matar el proceso y relanzarlo sin perder progreso.
+Con `REANUDAR = True` (valor por defecto en `main.py`), si ya existen `salida/pruebas/Capitulo_N.md` **y** `resumen_capitulo_N.md`, ese capítulo se salta y su resumen se carga como contexto. Puedes matar el proceso y relanzarlo sin perder progreso. En Docker, `./salida` está montado como volumen, así que la reanudación funciona igual entre contenedores.
 
 ### Completar solo las imágenes pendientes
 
 Si la cuota de Cloudflare se agotó o faltaron credenciales, las imágenes quedan registradas en `imagenes_pendientes.json`. Para reintentarlas sin volver a correr los agentes:
 
 ```bash
+docker compose run --rm app --solo-imagenes
+# o en local:
 python main.py --solo-imagenes
 ```
 
@@ -285,7 +344,7 @@ Se lee de `metadatos.json` → `historia.formato.cantidad_capitulos`. El código
 
 ## Archivos de salida
 
-Todo se escribe en `DIRECTORIO_SALIDA` (por defecto `salida/pruebas`, relativo al directorio de trabajo). Contenido por capítulo `N`:
+Todo se escribe en `DIRECTORIO_SALIDA` (por defecto `salida/pruebas`). En Docker esa carpeta se monta desde `./salida` del host. Contenido por capítulo `N`:
 
 | Archivo | Descripción |
 |---|---|
@@ -326,11 +385,14 @@ Si necesitas más capacidad, Cloudflare ofrece planes de pago en Workers AI.
 
 ## Personalización
 
-Todas las "perillas" están en `main.py` o en `config/`:
+Todas las "perillas" están en `main.py`, en `config/` o en variables de entorno:
 
 | Qué | Dónde | Valor actual |
 |---|---|---|
-| Carpeta de salida | `DIRECTORIO_SALIDA` | `salida/pruebas` |
+| Carpeta de salida | `DIRECTORIO_SALIDA` (env) | `salida/pruebas` |
+| URL de Ollama | `OLLAMA_BASE_URL` (env) | `http://localhost:11434` (Docker: `http://ollama:11434`) |
+| Modelo de Ollama | `OLLAMA_MODEL` (env) | `qwen2.5` |
+| Cadena de modelos LLM | `MODELOS_RESPALDO` en `main.py` | OpenRouter → Gemini → Ollama |
 | Reanudar capítulos | `REANUDAR` | `True` |
 | Intentos de escaleta | `MAX_INTENTOS_ESCALETA` | `5` |
 | Límite del resumen | `PALABRAS_MAX_RESUMEN` | `250` palabras |
@@ -342,7 +404,7 @@ Todas las "perillas" están en `main.py` o en `config/`:
 | Pausa entre imágenes | `PAUSA_ENTRE_IMAGENES` | `1` s |
 | Agentes y tareas | `config/agentes.yaml`, `config/tareas.yaml` | ver esos archivos |
 
-**Para escribir otra historia**, reemplaza `metadatos.json`. Campos relevantes (ejemplo abreviado):
+**Para escribir otra historia**, reemplaza `metadatos.json`. En Docker se monta desde el host (`./metadatos.json`), así que basta con editar el archivo y relanzar sin reconstruir la imagen. Campos relevantes (ejemplo abreviado):
 
 ```json
 {
@@ -371,25 +433,32 @@ El `¿La escaleta es decente…?` y el `¿Generar el capítulo…?` son los úni
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| `Connection refused` / CrewAI no conecta con Ollama | Ollama no está corriendo | `ollama serve` o reinicia el servicio; verifica con `curl http://localhost:11434/api/tags`. |
-| `model 'qwen2.5' not found` | Modelo no descargado | `ollama pull qwen2.5`. |
-| El LLM responde muy lento o se queda colgado | Modelo demasiado grande para tu hardware | Usa una variante menor (`ollama pull qwen2.5:7b` o `:3b`) y actualiza el nombre en `main.py`. |
-| `KeyError: Falta '...' en config/...` | YAML editado sin alguna clave requerida | Restaura la clave o deja que el código use el valor por defecto (solo si existe `defecto`); revisa la sintaxis YAML. |
+| `Connection refused` / CrewAI no conecta con Ollama | Ollama no está corriendo o la URL no es correcta | En local: `ollama serve` y verifica `curl http://localhost:11434/api/tags`. En Docker: `docker compose ps` y `docker compose logs ollama`; `OLLAMA_BASE_URL` debe ser `http://ollama:11434`. |
+| `model 'qwen2.5' not found` | Modelo no descargado | En Docker: `docker compose run --rm ollama-pull` o `docker compose exec ollama ollama pull qwen2.5`. En local: `ollama pull qwen2.5`. |
+| El LLM responde muy lento o se queda colgado | Modelo demasiado grande para tu hardware | Usa una variante menor (`OLLAMA_MODEL=qwen2.5:7b` o `:3b`) o configura una clave cloud (`OPENROUTER_API_KEY`/`GEMINI_API_KEY`). |
+| La app falla al arrancar pidiendo `OPENROUTER_API_KEY` | Versión antigua de `main.py` sin fallback al arranque | Actualiza el código: si no hay clave, debe inicializarse directamente con Ollama (`MODELO_INICIAL`). |
+| `KeyError: Falta '...' en config/...` | YAML editado sin alguna clave requerida | Restaura la clave o revisa la sintaxis YAML. |
 | Storyboard devuelve algo que no es JSON / `ValueError: No se encontró una lista JSON…` | El modelo no respetó el formato | Reintenta (la tarea se regenera al relanzar), prueba un modelo más capaz, o ajusta `generar_storyboard_task` en `config/tareas.yaml`. Las imágenes de ese capítulo simplemente quedarán pendientes. |
-| `⛔ Cuota diaria de Cloudflare agotada` | Se superó la asignación gratuita | Espera al reinicio (00:00 UTC) y ejecuta `python main.py --solo-imagenes`. |
+| `⛔ Cuota diaria de Cloudflare agotada` | Se superó la asignación gratuita | Espera al reinicio (00:00 UTC) y ejecuta `docker compose run --rm app --solo-imagenes` (o `python main.py --solo-imagenes`). |
 | `🔑 Cloudflare rechazó las credenciales` | Token/Account ID incorrectos o sin permiso | Revisa `.env`; el token necesita permiso Workers AI. |
 | El audio no se genera (`⚠️ No se pudo generar el audio…`) | Sin internet o Edge TTS caído | El resto del capítulo se guarda igualmente; reintenta con conexión. La voz `es-MX-JorgeNeural` está en `generar_audio_capitulo()`. |
-| El proceso "se cuelga" al terminar un capítulo | Está esperando tu respuesta `s/n` | Responde por teclado; es un flujo interactivo. |
+| El proceso "se cuelga" al terminar un capítulo | Está esperando tu respuesta `s/n` | Responde por teclado; es un flujo interactivo. En Docker usa `docker compose run --rm app` (con TTY), no `docker compose up -d`. |
 | Un capítulo se regenera entero pese a que existía | Falta `resumen_capitulo_N.md` (el script exige **ambos** archivos) | Conserva también el resumen, o pon `REANUDAR = False` si quieres forzar regeneración. |
+| Docker: `port 11434 already in use` | Otro Ollama/servicio usa ese puerto en el host | Añade `OLLAMA_PORT=11435` a `.env` o detén el servicio del host. |
+| Docker: no se pueden escribir archivos en `salida/` | UID/GID del contenedor no coincide con el tuyo | Ejecuta con `UID=$(id -u) GID=$(id -g) docker compose run --rm app` o revisa permisos de `salida/`. |
+| Docker: falla la descarga del modelo | Sin internet, poco disco o modelo inexistente | Revisa `docker compose logs ollama-pull`; verifica `OLLAMA_MODEL` y espacio libre (`docker system df`). |
+
+Más problemas específicos de Docker en [docs/DOCKER.md](docs/DOCKER.md).
 
 ---
 
 ## Notas de seguridad
 
-- `.env` está en `.gitignore` y no se versiona. **No lo subas nunca** ni compartas su contenido.
-- Si alguna clave llegó a exponerse (capturas, commits, logs), **revoca y rota** los tokens afectados (Cloudflare, Google).
+- `.env` está en `.gitignore` y en `.dockerignore`: no se versiona ni se copia dentro de la imagen. **No lo subas nunca** ni compartas su contenido.
+- Si alguna clave llegó a exponerse (capturas, commits, logs), **revoca y rota** los tokens afectados (Cloudflare, OpenRouter, Gemini).
 - `metadatos.json`, `salida/` y `resumen_acumulado.md` pueden contener contenido personal/narrativo tuyo; revísalos antes de publicarlos.
-- El pipeline llama a **Edge TTS** (Microsoft) y **Cloudflare Workers AI**: los textos/prompts que envías salen de tu máquina. El LLM (Ollama) y los archivos generados permanecen en local.
+- El pipeline llama a proveedores LLM cloud (si hay claves), a **Edge TTS** (Microsoft) y a **Cloudflare Workers AI**: los textos/prompts que envías salen de tu máquina. Si dejas las claves cloud vacías, el LLM (Ollama) y los archivos generados permanecen en local.
+- La imagen Docker no incluye credenciales; se pasan en tiempo de ejecución mediante `env_file: .env`.
 
 ---
 
@@ -401,8 +470,9 @@ Implementado hoy:
 - Contexto acumulado entre capítulos (anti-repetición).
 - Narración TTS (`.mp3`) y storyboard JSON por capítulo.
 - Generación de imágenes con control de cuota diaria y reanudación de pendientes.
+- Empaquetado reproducible con Docker (app + Ollama + descarga automática de modelo).
 
-Pendiente / ideas (ver `Documentacion.md`):
+Pendiente / ideas (ver documentación en `docs/`):
 
 - Ensamblaje automático del vídeo final (imágenes + narración + cortes) para YouTube — por ahora se hace a mano.
 - Pasos futuros del diagrama de diseño: composición final de vídeo, publicación y flujo de «episodios» completos.
@@ -412,4 +482,4 @@ Pendiente / ideas (ver `Documentacion.md`):
 
 ## Licencia
 
-Proyecto personal/educativo; sin licencia explícita todavía. Si planeas publicarlo, añade una (p. ej. MIT).
+MIT. Ver [LICENSE.md](LICENSE.md).

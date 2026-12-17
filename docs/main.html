@@ -166,10 +166,11 @@ hr{border:0;border-top:1px solid var(--border);margin:30px 0}
         <dt>Modos</dt><dd>Flujo completo o <code>python main.py --solo-imagenes</code></dd>
       </dl>
 
-      <div class="callout warn">
-        <strong>El README puede estar desactualizado</strong>
-        Esta página describe el <code>main.py</code> actual. En el código, el proveedor principal es OpenRouter
-        con respaldos Gemini y Ollama; el README todavía describe Ollama como proveedor principal.
+      <div class="callout ok">
+        <strong>Empaquetado con Docker</strong>
+        El proyecto incluye <code>Dockerfile</code>, <code>docker-compose.yml</code> y
+        <code>.dockerignore</code> para ejecutarlo con un contenedor de la app y otro de Ollama. Ver
+        <a href="DOCKER.md">docs/DOCKER.md</a>.
       </div>
     </section>
 
@@ -338,7 +339,7 @@ resumidor   = construir_agente(config_agentes, 'resumidor_contexto', llm_resumid
     "openrouter/free",                 # 1. Enrutamiento gratuito de OpenRouter
     "gemini/gemini-3.5-flash-lite",    # 2. Gemini Flash Lite
     "gemini/gemini-3.8-flash",         # 3. Gemini Flash estándar
-    "ollama/qwen2.5"                   # 4. Modelo local 100 % offline
+    f"ollama/{OLLAMA_MODEL}"           # 4. Modelo local 100 % offline (qwen2.5 por defecto)
 ]</code></pre>
 
       <h3><code>crear_llm(nombre_modelo)</code></h3>
@@ -346,7 +347,7 @@ resumidor   = construir_agente(config_agentes, 'resumidor_contexto', llm_resumid
         <table>
           <thead><tr><th>Prefijo</th><th>Comportamiento</th></tr></thead>
           <tbody>
-            <tr><td><code>ollama/</code></td><td>Crea el LLM con <code>base_url="http://localhost:11434"</code>.</td></tr>
+            <tr><td><code>ollama/</code></td><td>Crea el LLM con <code>base_url=OLLAMA_BASE_URL</code> (por defecto <code>http://localhost:11434</code>; en Docker <code>http://ollama:11434</code>).</td></tr>
             <tr><td><code>openrouter/</code></td><td>Quita el prefijo y construye <code>openrouter/openrouter/&lt;modelo&gt;</code> con <code>max_retries=2</code>. Es intencional por cómo CrewAI separa proveedor e identificador.</td></tr>
             <tr><td>Otro</td><td>Devuelve <code>LLM(model=nombre_modelo, num_retries=2)</code>.</td></tr>
           </tbody>
@@ -365,14 +366,17 @@ resumidor   = construir_agente(config_agentes, 'resumidor_contexto', llm_resumid
         <strong>Credenciales relevantes</strong>
         <code>OPENROUTER_API_KEY</code> y <code>GEMINI_API_KEY</code> las consume CrewAI/LiteLLM; el código solo
         comprueba explícitamente la primera. Cloudflare usa <code>CLOUDFLARE_ACCOUNT_ID</code> y
-        <code>CLOUDFLARE_API_TOKEN</code>. Todo se carga con <code>load_dotenv()</code> desde <code>.env</code>.
+        <code>CLOUDFLARE_API_TOKEN</code>. Todo se carga con <code>load_dotenv()</code> desde <code>.env</code>
+        (en Docker las variables llegan por <code>env_file</code>, sin hornear el archivo en la imagen).
       </div>
 
       <div class="callout">
         <strong>Consecuencia práctica</strong>
-        Si no hay claves cloud, el pipeline intentará los modelos configurados y, si están disponibles, terminará
-        en <code>ollama/qwen2.5</code>. Si Ollama no está corriendo, la fase fallará con
-        <code>RuntimeError: Ningún modelo respondió</code>.
+        Los cuatro agentes se inicializan con <code>MODELO_INICIAL</code>: <code>openrouter/free</code> si existe
+        <code>OPENROUTER_API_KEY</code>, o <code>ollama/&lt;OLLAMA_MODEL&gt;</code> si no, para no fallar al
+        importar el módulo sin claves cloud. En cada fase, <code>ejecutar_con_respaldo()</code> recorre
+        <code>MODELOS_RESPALDO</code>. Si Ollama no está corriendo y no hay claves cloud válidas, la fase fallará
+        con <code>RuntimeError: Ningún modelo respondió</code>.
       </div>
     </section>
 
@@ -742,7 +746,7 @@ Total estimado    = 57.6 neuronas/imagen</code></pre>
       <div class="callout warn">
         <strong>Discrepancias y detalles del código actual</strong>
         <ul style="margin-bottom:0">
-          <li>El README dice que Ollama es el proveedor principal; el código usa OpenRouter primero.</li>
+          <li><code>OLLAMA_BASE_URL</code>, <code>OLLAMA_MODEL</code> y <code>DIRECTORIO_SALIDA</code> se leen de variables de entorno para facilitar el uso local y en Docker.</li>
           <li>El YAML de agentes incluye <code>verbose</code> y <code>allow_delegation</code>, pero <code>construir_agente()</code> fija <code>verbose=True</code> y <code>allow_delegation=False</code>; esos valores del YAML no se aplican.</li>
           <li>El YAML de tareas incluye <code>agent</code>, pero el código pasa el agente explícitamente; esa clave es informativa.</li>
           <li>El parámetro se llama <code>estoryboarder</code> (sic) en <code>fase_storyboard()</code> y en <code>main()</code>.</li>
@@ -756,15 +760,22 @@ Total estimado    = 57.6 neuronas/imagen</code></pre>
 
     <section id="ejecucion">
       <h2>Ejecución rápida</h2>
-      <pre><code># Flujo completo (interactivo)
-python main.py
+      <pre><code># Docker (recomendado, desde la raíz del proyecto)
+cp .env.example .env
+docker compose run --rm app
 
 # Solo completar imágenes pendientes
+docker compose run --rm app --solo-imagenes
+
+# Local con entorno virtual
+python main.py
 python main.py --solo-imagenes</code></pre>
       <p>
-        Antes de ejecutar, verifica que estés en la raíz del proyecto, que el entorno virtual esté activo, que
-        <code>metadatos.json</code> exista y que <code>.env</code> tenga las credenciales necesarias. La salida se
-        escribe en <code>salida/pruebas</code>.
+        Antes de ejecutar en local, verifica que estés en la raíz del proyecto, que el entorno virtual esté activo,
+        que <code>metadatos.json</code> exista y que <code>.env</code> tenga las credenciales necesarias. En Docker,
+        Compose construye la imagen, arranca Ollama, descarga el modelo y monta <code>./salida</code>,
+        <code>./config</code> y <code>./metadatos.json</code>. La salida se escribe en <code>salida/pruebas</code>.
+        Ver <a href="DOCKER.md">docs/DOCKER.md</a>.
       </p>
       <div class="grid-2">
         <div class="card">

@@ -1,0 +1,14 @@
+[
+  {
+    "capitulo": 2,
+    "escena": 7,
+    "prompt": "Cinematic graphic novel illustration, vibrant realistic style. Calm aftermath. Oscar (same: athletic, messy dark hair, stubble, faded uni t-shirt, cycling jacket, rolled jeans, clipless shoes, worn backpack) kneeling on dirty sidewalk, right fist clenched around university ID card like trophy. Bicycle lying on left calf, pedal digging bruise. Pants stained with apple juice and brake dust. Doña Carmen (elderly, weathered brown skin, gray-streaked dark hair in bun, faded floral apron) leaning on rusted cart (one apple missing, wet stain on side), tired but kind expression, spitting discreetly to side. Eye contact: mutual understanding, shared absurdity. Morning sun warm, traffic blur background. Medium close-up, intimate moment. Consistent character designs. No text, no logos.",
+    "ruta": "salida/pruebas/imagenes_capitulo_2/escena_7.jpg"
+  },
+  {
+    "capitulo": 2,
+    "escena": 9,
+    "prompt": "Cinematic graphic novel illustration, vibrant realistic style. University main gate background, large clock showing 7:58. Oscar (same: athletic, messy dark hair, stubble, faded uni t-shirt, cycling jacket, rolled jeans, clipless shoes, worn backpack) standing, panting, heart racing visible. Carefully inserting ID card into badge holder on backpack strap, triple-checking clasp *click-click-click*. Then pulling out bright red apple with slight dent on side. Biting: *crunch*, juice running down chin. Expression: tired triumph, wry humor. Male classmate running past, backpack bouncing, anxious face. Morning light, campus architecture. Final panel feel. Consistent character designs. No text, no logos.",
+    "ruta": "salida/pruebas/imagenes_capitulo_2/escena_9.jpg"
+  }
+]

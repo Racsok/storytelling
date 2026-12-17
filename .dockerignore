@@ -1,0 +1,28 @@
+# Secretos: nunca deben quedar dentro de la imagen
+.env
+.env.*
+!.env.example
+
+# Entornos virtuales y cachés locales
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Control de versiones y editores
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Salidas generadas (se montan como volumen en tiempo de ejecución)
+salida/
+entregables/
+ultimo_entregable/
+
+# Documentación y archivos no necesarios en runtime
+docs/
+*.md
+LICENSE.md
