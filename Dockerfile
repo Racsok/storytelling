@@ -8,6 +8,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# ffmpeg se usa para ensamblar los videos con generar_video.py.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
 # Instalar dependencias primero para aprovechar la caché de capas.
 # Todas las dependencias de requirements.txt tienen wheels para Python 3.12/Linux.
 COPY requirements.txt ./

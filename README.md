@@ -2,7 +2,7 @@
 
 Pipeline para **generar historias narradas por capítulos** a partir de unos metadatos en JSON, usando **CrewAI** con una cadena de modelos LLM (OpenRouter → Gemini → Ollama local como respaldo offline), **Edge TTS** para convertir el texto en audio y **Cloudflare Workers AI** para generar las imágenes del storyboard.
 
-El flujo toma una idea de historia definida en `metadatos.json` y produce, por cada capítulo:
+El flujo toma una idea de historia definida en `metadatos.json` y produce, por cada capítulo. La configuración incluida está pensada para **YouTube Shorts de máximo 1 minuto** (~140 palabras por capítulo):
 
 - `Capitulo_N.md` — el texto redactado del capítulo.
 - `Capitulo_N_storyboard.json` — 5 a 10 escenas con prompts en inglés para generación de imágenes.
@@ -123,6 +123,7 @@ Reglas de negocio importantes:
 |---|---|
 | **Sistema operativo** | Linux (desarrollado y probado ahí); macOS/Windows con ajustes menores. |
 | **Python** | 3.12 recomendado. |
+| **ffmpeg / ffprobe** | Necesarios para generar los videos con `generar_video.py` (en Docker ya vienen incluidos). |
 | **Ollama** | Instalado y en ejecución (`http://localhost:11434`) si se usa el respaldo local. |
 | **Modelo local** | `ollama pull qwen2.5` (o el valor de `OLLAMA_MODEL`). |
 | **Cuenta de Cloudflare** | Opcional. Sin credenciales, las imágenes quedan "pendientes" y el resto del pipeline funciona igual. |
@@ -248,6 +249,7 @@ Consejos:
 ```
 storytelling/
 ├── main.py                  # Orquestador del pipeline (punto de entrada)
+├── generar_video.py         # Ensambla un capítulo en MP4 (imágenes + audio con ffmpeg)
 ├── metadatos.json           # Definición de la historia ("única fuente de verdad")
 ├── requirements.txt         # Dependencias Python fijadas (pip freeze)
 ├── .env.example             # Plantilla de variables de entorno (sí se versiona)
@@ -336,9 +338,51 @@ python main.py --solo-imagenes
 
 Esto muestra el estado de la cuota diaria y reintenta las pendientes (las que ya existen en disco se saltan).
 
+### Generar el video de un capítulo
+
+`generar_video.py` toma `Capitulo_N_storyboard.json`, las imágenes de `imagenes_capitulo_N/` y (opcionalmente) `Capitulo_N.mp3`, y produce un MP4 con efecto Ken Burns (zoom suave), fondo difuminado para adaptar las imágenes cuadradas al formato destino y audio narrado.
+
+En local (requiere `ffmpeg`/`ffprobe`):
+
+```bash
+# Por defecto: capítulo más reciente con imágenes, formato Shorts 1080x1920
+python generar_video.py
+
+# Elegir capítulo y formato horizontal 1920x1080
+python generar_video.py --capitulo 2 --orientacion horizontal
+
+# Forzar voz por escena con Edge TTS (en vez de usar Capitulo_N.mp3)
+python generar_video.py --capitulo 2 --audio escenas --voz es-MX-JorgeNeural
+
+# Ruta de salida personalizada
+python generar_video.py --capitulo 2 --salida salida/pruebas/videos/mi_video.mp4
+```
+
+En Docker:
+
+```bash
+docker compose run --rm --entrypoint python app generar_video.py --capitulo 2
+docker compose run --rm --entrypoint python app generar_video.py --capitulo 2 --orientacion horizontal
+```
+
+Modos de audio:
+
+- `--audio auto` (por defecto): usa `Capitulo_N.mp3` si existe y reparte su duración entre las escenas; si no existe, genera TTS por escena.
+- `--audio capitulo`: usa la narración completa existente.
+- `--audio escenas`: genera un audio con Edge TTS para cada `fragmento_texto` del storyboard (como el código de ejemplo), añade una pausa breve entre escenas y concatena.
+
+Si falta la imagen de una escena, se reutiliza la última imagen disponible y se avisa por consola. La salida por defecto es `salida/pruebas/videos/Capitulo_N_short.mp4` (o `_horizontal.mp4`).
+
 ### Rango de capítulos
 
-Se lee de `metadatos.json` → `historia.formato.cantidad_capitulos`. El código extrae los números con una expresión regular (`"Entre 5 y 10 capítulos como máximo"` → mínimo 5, máximo 10). Si no encuentra dos números, asume 5 y 10. Con un solo número, fija mínimo = máximo = ese número.
+Se lee de `metadatos.json` → `historia.formato`. El código **nunca genera más capítulos que el máximo indicado**:
+
+1. Si existen `cantidad_capitulos_min` y `cantidad_capitulos_max` (enteros explícitos), se usan directamente.
+2. Si `cantidad_capitulos` es un número, se genera exactamente esa cantidad.
+3. Si es texto (`"Entre 5 y 10 capítulos como máximo"`), solo se tienen en cuenta los números asociados a la palabra «capítulo(s)», para no confundirlos con la duración. Se obtiene mínimo 5 y máximo 10.
+4. Sin datos válidos se usa 5–10 como respaldo.
+
+El bucle recorre de 1 a `max_cap` y, si `min_cap < max_cap`, pregunta si continuar a partir del capítulo siguiente al mínimo. Si `min_cap == max_cap`, genera exactamente ese número sin preguntar. Los capítulos ya existentes se saltan con `REANUDAR = True`.
 
 ---
 
@@ -411,9 +455,12 @@ Todas las "perillas" están en `main.py`, en `config/` o en variables de entorno
   "historia": {
     "titulo_sugerido": "…",
     "formato": {
-      "tipo_narrativo": "Historia continua | Antología autoconclusiva",
+      "tipo_narrativo": "Serie de historias cortas autoconclusivas para YouTube Shorts",
+      "duracion": "Máximo 1 minuto por capítulo",
       "cantidad_capitulos": "Entre 5 y 10 capítulos como máximo",
-      "promedio_palabras_por_capitulo": 2000
+      "cantidad_capitulos_min": 5,
+      "cantidad_capitulos_max": 10,
+      "promedio_palabras_por_capitulo": 140
     },
     "tema": { "idea_central": "…" },
     "narrador": { "tipo": "…", "estilo_voz": "…" },
@@ -471,11 +518,12 @@ Implementado hoy:
 - Narración TTS (`.mp3`) y storyboard JSON por capítulo.
 - Generación de imágenes con control de cuota diaria y reanudación de pendientes.
 - Empaquetado reproducible con Docker (app + Ollama + descarga automática de modelo).
+- Ensamblaje básico del vídeo MP4 por capítulo con `generar_video.py` (Shorts 9:16 o 16:9, zoom suave, audio existente o TTS por escena).
 
 Pendiente / ideas (ver documentación en `docs/`):
 
-- Ensamblaje automático del vídeo final (imágenes + narración + cortes) para YouTube — por ahora se hace a mano.
-- Pasos futuros del diagrama de diseño: composición final de vídeo, publicación y flujo de «episodios» completos.
+- Integrar `generar_video.py` como fase automática del pipeline y añadir subtítulos/recortes dinámicos.
+- Pasos futuros del diagrama de diseño: publicación y flujo de «episodios» completos.
 - Migración opcional a un modelo cloud más potente para el escritor, manteniendo el resto local.
 
 ---

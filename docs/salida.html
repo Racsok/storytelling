@@ -326,7 +326,7 @@ El portón abrió con un chasquido y una muela metálica quejumbrosa...</code></
         <dt>Formato</dt><dd>MP3 generado por Edge TTS</dd>
         <dt>Voz por defecto</dt><dd><code>es-MX-JorgeNeural</code></dd>
         <dt>Entrada</dt><dd>Capítulo Markdown pasado por <code>limpiar_markdown_para_tts()</code></dd>
-        <dt>Duración</dt><dd>Depende de la extensión del texto; no se controla desde el código</dd>
+        <dt>Duración</dt><dd>Objetivo definido en <code>metadatos.json</code> (<code>promedio_palabras_por_capitulo</code>); por defecto ~140 palabras ≈ 1 minuto. El código no recorta el texto generado.</dd>
         <dt>Si falla</dt><dd>Se imprime una advertencia; el <code>.md</code> y el <code>.json</code> ya están guardados</dd>
       </dl>
 
@@ -615,7 +615,7 @@ wc -w salida/pruebas2/Capitulo_1.md</code></pre>
             <li>Si borras un resumen, el capítulo se regenerará.</li>
             <li>Si mueves una imagen, la cola de pendientes puede duplicarla.</li>
             <li>Los archivos manuales (MP4, SVG) no forman parte del pipeline.</li>
-            <li>El vídeo final no se ensambla automáticamente.</li>
+            <li>El vídeo por capítulo se puede ensamblar con <code>generar_video.py</code> (ffmpeg + imágenes + audio), pero no se ejecuta automáticamente desde <code>main.py</code>.</li>
           </ul>
         </div>
       </div>

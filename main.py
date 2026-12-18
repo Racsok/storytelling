@@ -381,10 +381,44 @@ def cargar_metadatos(ruta: Path) -> dict:
 
 def leer_rango_capitulos(metadatos: dict, minimo_defecto=5, maximo_defecto=10):
     """
-    Lee 'cantidad_capitulos' (ej. 'Entre 5 y 10 capítulos como máximo')
-    y devuelve (minimo, maximo). Si no puede interpretarlo usa 5 y 10.
+    Devuelve (minimo, maximo) de capítulos según los metadatos.
+
+    Prioridad:
+      1. cantidad_capitulos_min / cantidad_capitulos_max (enteros explícitos).
+      2. cantidad_capitulos numérico (ej. 7 -> 7,7).
+      3. Texto de cantidad_capitulos: solo tiene en cuenta los números asociados a
+         'capítulo(s)' para no confundirlos con duración u otros campos.
+      4. Si no hay datos válidos, usa (5, 10).
     """
-    texto = str(metadatos.get("historia", {}).get("formato", {}).get("cantidad_capitulos", ""))
+    formato = (metadatos.get("historia") or {}).get("formato") or {}
+
+    min_explicito = formato.get("cantidad_capitulos_min")
+    max_explicito = formato.get("cantidad_capitulos_max")
+    if min_explicito is not None or max_explicito is not None:
+        try:
+            minimo = int(min_explicito if min_explicito is not None else max_explicito)
+            maximo = int(max_explicito if max_explicito is not None else min_explicito)
+            if minimo > maximo:
+                minimo, maximo = maximo, minimo
+            return max(0, minimo), max(0, maximo)
+        except (TypeError, ValueError):
+            print("⚠️ cantidad_capitulos_min/max inválidos; se usará cantidad_capitulos.")
+
+    cantidad = formato.get("cantidad_capitulos", "")
+    if isinstance(cantidad, int):
+        return max(0, cantidad), max(0, cantidad)
+
+    texto = str(cantidad)
+    patron = re.compile(
+        r"(?:entre\s+)?(\d+)(?:\s*(?:y|a|-|–)\s*(\d+))?\s*cap[ií]tulos?",
+        re.IGNORECASE,
+    )
+    coincidencia = patron.search(texto)
+    if coincidencia:
+        primero = int(coincidencia.group(1))
+        segundo = int(coincidencia.group(2)) if coincidencia.group(2) else primero
+        return min(primero, segundo), max(primero, segundo)
+
     numeros = [int(n) for n in re.findall(r"\d+", texto)]
     if len(numeros) >= 2:
         return min(numeros[:2]), max(numeros[:2])
@@ -578,7 +612,10 @@ def main():
     # JSON legible en lugar del repr de un dict de Python
     metadatos_txt = json.dumps(metadatos, ensure_ascii=False, indent=2)
     min_cap, max_cap = leer_rango_capitulos(metadatos)
-    print(f"📚 Antología: mínimo {min_cap} y máximo {max_cap} capítulos.")
+    if min_cap == max_cap:
+        print(f"📚 Historia: {max_cap} capítulo(s) exacto(s) según metadatos.")
+    else:
+        print(f"📚 Historia: mínimo {min_cap} y máximo {max_cap} capítulos según metadatos.")
     mostrar_estado_cloudflare()
     reintentar_imagenes_pendientes()
 

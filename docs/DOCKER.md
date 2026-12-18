@@ -94,6 +94,23 @@ docker compose down -v
 docker rmi storytelling:latest
 ```
 
+## Generar video desde Docker
+
+La imagen incluye `ffmpeg` y `ffprobe`, y `./salida` está montado en `/app/salida`, así que `generar_video.py` puede leer los entregables y escribir el MP4 directamente en el host:
+
+```bash
+# Video Shorts 1080x1920 del capítulo indicado (o el más reciente con imágenes)
+docker compose run --rm --entrypoint python app generar_video.py --capitulo 2
+
+# Video horizontal 1920x1080
+docker compose run --rm --entrypoint python app generar_video.py --capitulo 2 --orientacion horizontal
+
+# Forzar TTS por escena con Edge TTS en lugar de usar Capitulo_2.mp3
+docker compose run --rm --entrypoint python app generar_video.py --capitulo 2 --audio escenas
+```
+
+La salida queda en `salida/pruebas/videos/Capitulo_N_short.mp4` (o `_horizontal.mp4`). Si el código o el `Dockerfile` cambiaron después de tu última construcción, ejecuta antes `docker compose build app`.
+
 ## Configuración de variables
 
 Las variables se leen de `.env` en la raíz (Compose lo usa además para interpolar `${...}`):

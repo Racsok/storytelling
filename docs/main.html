@@ -242,8 +242,10 @@ metadatos_txt = json.dumps(metadatos, ensure_ascii=False, indent=2)
 min_cap, max_cap = leer_rango_capitulos(metadatos)</code></pre>
       <p>
         El JSON se serializa con indentación para inyectarlo legible en los prompts. El rango se extrae de
-        <code>historia.formato.cantidad_capitulos</code>; si no hay números, se usan <code>5</code> y
-        <code>10</code>.
+        <code>historia.formato</code>: primero <code>cantidad_capitulos_min</code>/<code>cantidad_capitulos_max</code>,
+        luego un <code>cantidad_capitulos</code> numérico y, si es texto, solo los números asociados a
+        «capítulo(s)». Así no se confunden con la duración («5 capítulos de 1 minuto» → 5, no 1–5). Sin datos
+        válidos se usan <code>5</code> y <code>10</code>. El bucle nunca supera <code>max_cap</code>.
       </p>
 
       <h3>3. Configuración y agentes</h3>
@@ -484,11 +486,13 @@ resumidor   = construir_agente(config_agentes, 'resumidor_contexto', llm_resumid
         <h3><code>leer_rango_capitulos()</code></h3>
         <p class="sig">leer_rango_capitulos(metadatos, minimo_defecto=5, maximo_defecto=10) -&gt; tuple[int, int]</p>
         <p>
-          Lee <code>historia.formato.cantidad_capitulos</code> y extrae todos los enteros con una expresión regular.
-          Con dos o más números toma los dos primeros y devuelve <code>(min, max)</code>; con uno solo fija mínimo
-          y máximo en ese valor; sin números usa <code>5</code> y <code>10</code>.
+          Lee <code>historia.formato</code>. Da prioridad a <code>cantidad_capitulos_min</code> y
+          <code>cantidad_capitulos_max</code>; acepta <code>cantidad_capitulos</code> como entero o texto. En texto
+          solo considera números ligados a «capítulo(s)» para no mezclar duración u otros campos. Devuelve
+          <code>(min, max)</code> y, sin datos válidos, usa <code>5</code> y <code>10</code>.
         </p>
         <pre><code>"Entre 5 y 10 capítulos como máximo"  →  (5, 10)
+"5 capítulos de 1 minuto"            →  (5, 5)
 "7 capítulos"                        →  (7, 7)
 ""                                   →  (5, 10)</code></pre>
       </div>
